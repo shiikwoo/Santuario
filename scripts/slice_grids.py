@@ -2,18 +2,16 @@ import math
 from pathlib import Path
 from PIL import Image
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-RAW_DIR = BASE_DIR / "raw_grids"
-OUT_DIR = BASE_DIR / "assets"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RAW_DIR = REPO_ROOT / "raw_grids"
+OUT_DIR = REPO_ROOT / "assets"
 
-# Dimensões finais otimizadas para GitHub Pages
 TARGET_SIZES = {
     "chars": (256, 256),
     "cloths": (256, 256),
-    "skills": (512, 288),  # 16:9 compacto para banner de golpe
+    "skills": (512, 288),
 }
 
-# Remove 3% de cada borda da célula para evitar linhas/vazamentos do grid
 TRIM_MARGIN = 0.03
 
 
@@ -54,18 +52,23 @@ def process_grid(category: str, file_path: Path) -> int:
 
             out_path = out_cat_dir / f"{asset_id}.webp"
             crop.save(out_path, "WEBP", quality=85, method=6)
-            print(f"[OK] {out_path.relative_to(BASE_DIR)}")
+            print(f"[OK] {out_path.relative_to(REPO_ROOT)}")
             saved += 1
 
     return saved
 
 
 def main():
+    print(f"[DEBUG] REPO_ROOT: {REPO_ROOT}")
+    print(f"[DEBUG] RAW_DIR existe? {RAW_DIR.exists()} -> {RAW_DIR}")
+    if RAW_DIR.exists():
+        print("[DEBUG] Conteúdo de raw_grids:", [p.name for p in RAW_DIR.iterdir()])
+
     total_saved = 0
     for category in ("chars", "cloths", "skills"):
         cat_dir = RAW_DIR / category
         if not cat_dir.exists():
-            print(f"[INFO] Pasta de entrada não encontrada: {cat_dir.relative_to(BASE_DIR)}")
+            print(f"[INFO] Pasta de entrada não encontrada: {cat_dir.relative_to(REPO_ROOT)}")
             continue
 
         for file_path in sorted(cat_dir.iterdir()):
