@@ -1,10 +1,11 @@
-name: Slice Art Grids to WebP
+name: Slice Grids into WebP Assets
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'raw_grids/**'
-  workflow_dispatch:
+      - '.github/workflows/slice_grids.yml'
 
 permissions:
   contents: write
@@ -12,26 +13,81 @@ permissions:
 jobs:
   slice:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Install Pillow
-        run: pip install pillow
+        run: python -m pip install --upgrade pip && pip install Pillow
 
       - name: Slice grids into WebP assets
-        run: python scripts/slice_grids.py
+        run: |
+          mkdir -p assets/chars assets/cloths assets/skills
+          python - <<'EOF'
+          import os
+          from pathlib import Path
+          from PIL import Image
+
+          RAW_ROOT = Path("raw_grids")
+          OUT_ROOT = Path("assets")
+          CATEGORIES = ["chars", "cloths", "skills"]
+
+          def slice_grid_2x2(src_path: Path, dst_dir: Path):
+              names_part = src_path.stem
+              parts = [p.strip() for p in names_part.split("__") if p.strip()]
+              if not parts:
+                  return
+
+              with Image.open(src_path) as im:
+                  im = im.convert("RGBA")
+                  w, h = im.size
+                  half_w = w // 2
+                  half_h = h // 2
+
+                  # Ordem dos 4 quadrantes no grid 2x2:
+                  # 0: Superior Esquerdo | 1: Superior Direito
+                  # 2: Inferior Esquerdo | 3: Inferior Direito
+                  boxes = [
+                      (0, 0, half_w, half_h),
+                      (half_w, 0, w, half_h),
+                      (0, half_h, half_w, h),
+                      (half_w, half_h, w, h),
+                  ]
+
+                  for idx, slug in enumerate(parts[:4]):
+                      crop = im.crop(boxes[idx])
+                      out_file = dst_dir / f"{slug}.webp"
+                      crop.save(out_file, format="WEBP", quality=88, method=6)
+
+          for cat in CATEGORIES:
+              cat_raw_dir = RAW_ROOT / cat
+              cat_out_dir = OUT_ROOT / cat
+              cat_out_dir.mkdir(parents=True, exist_ok=True)
+
+              if not cat_raw_dir.exists():
+                  continue
+
+              for file_path in sorted(cat_raw_dir.iterdir()):
+                  if file_path.is_file() and file_path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+                      slice_grid_2x2(file_path, cat_out_dir)
+
+          print("Fatiamento concluído.")
+          EOF
 
       - name: Commit and push generated assets
         run: |
+          mkdir -p assets
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/
+          git add -A assets/
           if git diff --staged --quiet; then
             echo "Nenhuma imagem nova para commitar."
           else
