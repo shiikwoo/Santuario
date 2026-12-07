@@ -6,6 +6,7 @@ on:
     paths:
       - 'raw_grids/**'
       - '.github/workflows/slice_grids.yml'
+      - 'scripts/slice_grids.py'
 
 permissions:
   contents: write
@@ -31,56 +32,9 @@ jobs:
       - name: Slice grids into WebP assets
         run: |
           mkdir -p assets/chars assets/cloths assets/skills
-          python - <<'EOF'
-          import os
-          from pathlib import Path
-          from PIL import Image
-
-          RAW_ROOT = Path("raw_grids")
-          OUT_ROOT = Path("assets")
-          CATEGORIES = ["chars", "cloths", "skills"]
-
-          def slice_grid_2x2(src_path: Path, dst_dir: Path):
-              names_part = src_path.stem
-              parts = [p.strip() for p in names_part.split("__") if p.strip()]
-              if not parts:
-                  return
-
-              with Image.open(src_path) as im:
-                  im = im.convert("RGBA")
-                  w, h = im.size
-                  half_w = w // 2
-                  half_h = h // 2
-
-                  # Ordem dos 4 quadrantes no grid 2x2:
-                  # 0: Superior Esquerdo | 1: Superior Direito
-                  # 2: Inferior Esquerdo | 3: Inferior Direito
-                  boxes = [
-                      (0, 0, half_w, half_h),
-                      (half_w, 0, w, half_h),
-                      (0, half_h, half_w, h),
-                      (half_w, half_h, w, h),
-                  ]
-
-                  for idx, slug in enumerate(parts[:4]):
-                      crop = im.crop(boxes[idx])
-                      out_file = dst_dir / f"{slug}.webp"
-                      crop.save(out_file, format="WEBP", quality=88, method=6)
-
-          for cat in CATEGORIES:
-              cat_raw_dir = RAW_ROOT / cat
-              cat_out_dir = OUT_ROOT / cat
-              cat_out_dir.mkdir(parents=True, exist_ok=True)
-
-              if not cat_raw_dir.exists():
-                  continue
-
-              for file_path in sorted(cat_raw_dir.iterdir()):
-                  if file_path.is_file() and file_path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
-                      slice_grid_2x2(file_path, cat_out_dir)
-
-          print("Fatiamento concluído.")
-          EOF
+          python scripts/slice_grids.py
+          webp_count=$(find assets -type f -name '*.webp' | wc -l)
+          echo "Total de imagens .webp criadas/presentes em assets/: ${webp_count}"
 
       - name: Commit and push generated assets
         run: |
@@ -91,6 +45,10 @@ jobs:
           if git diff --staged --quiet; then
             echo "Nenhuma imagem nova para commitar."
           else
-            git commit -m "🎨 Auto-slice grids para assets WebP"
+            added_count=$(git diff --cached --name-only --diff-filter=A | grep -c '\.webp$' || true)
+            modified_count=$(git diff --cached --name-only --diff-filter=M | grep -c '\.webp$' || true)
+            total_staged=$(git diff --cached --name-only --diff-filter=AM | grep -c '\.webp$' || true)
+            echo "Resumo de imagens .webp no commit: ${total_staged} no total (${added_count} novas, ${modified_count} atualizadas)."
+            git commit -m "🎨 Auto-slice grids para assets WebP (${total_staged} imagens)"
             git push
           fi
