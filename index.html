@@ -71,6 +71,93 @@
         .font-epic { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.03em; }
         .hidden { display: none !important; }
 
+
+        /* =====================================================================
+           FEEDBACK VISUAL DE COMBATE ESTILO POKÉMON & SPRITES DO GITHUB
+           ===================================================================== */
+        .sprite-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            background: rgba(5, 8, 20, 0.9);
+            flex-shrink: 0;
+        }
+        .sprite-avatar-lg {
+            width: 78px;
+            height: 78px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid rgba(245, 197, 66, 0.45);
+            background: rgba(5, 8, 20, 0.9);
+            flex-shrink: 0;
+        }
+        .combat-card-relative {
+            position: relative;
+            overflow: hidden;
+        }
+        .combat-card-relative.hit-flash {
+            animation: hitShake 0.38s ease;
+            border-color: rgba(244, 63, 94, 0.85) !important;
+        }
+        .combat-card-relative.dodge-flash {
+            border-color: rgba(56, 189, 248, 0.85) !important;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+        }
+        .combat-card-relative.cosmo-flash {
+            border-color: rgba(168, 85, 247, 0.85) !important;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+        }
+        @keyframes hitShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-3px); }
+        }
+        .turn-fx-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 8px;
+            min-height: 22px;
+        }
+        .fx-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .fx-dmg      { background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.55); }
+        .fx-mitigated{ background: rgba(251, 191, 36, 0.2);  color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.55); }
+        .fx-dodge    { background: rgba(56, 189, 248, 0.2);  color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.55); }
+        .fx-cosmo    { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.55); }
+        .fx-status   { background: rgba(249, 115, 22, 0.22); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.55); }
+        .step-banner {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+        }
+        .skill-profile-box {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(245, 197, 66, 0.28);
+            border-radius: 10px;
+            padding: 9px 11px;
+            margin-top: 8px;
+            font-size: 11px;
+        }
+
         /* =====================================================================
            LAYOUT & PAINÉIS
            ===================================================================== */
@@ -510,6 +597,9 @@
                         <span id="hud-orichalcum" style="color: #c4b5fd;">0</span>
                     </div>
 
+                    <button onclick="openSaveModal()" class="btn" style="color: #7dd3fc;">
+                        💾 Save
+                    </button>
                     <button onclick="restAdvanceDay()" class="btn" style="color: #c7d2fe;">
                         ☽ Descansar
                     </button>
@@ -637,32 +727,19 @@
                 </div>
             </section>
 
-            <!-- ABA 5: JAMIEL & SAVE -->
-            <section id="view-jamiel" class="hidden grid-2">
+            <!-- ABA 5: JAMIEL -->
+            <section id="view-jamiel" class="hidden">
                 <div class="panel" style="padding: 18px;">
-                    <h2 class="font-epic" style="font-size: 17px; color: var(--cyan); margin-bottom: 4px;">Oficina de Mu em Jamiel</h2>
-                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
-                        O poder da armadura é <strong>100% proporcional à durabilidade</strong>. Custo por +1%: <strong>Bronze = 2</strong>, <strong>Prata = 5</strong>, <strong>Ouro = 10</strong> Pó Estelar. Aprimoramento com Oricalco concede +10% CP por nível (até +5).
-                    </p>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+                        <div>
+                            <h2 class="font-epic" style="font-size: 17px; color: var(--cyan); margin-bottom: 4px;">Oficina & Montanhas de Jamiel</h2>
+                            <p style="font-size: 12px; color: var(--text-muted);">
+                                Colete Pó Estelar sem desgaste de armadura, repare a durabilidade (<strong>Bronze = 2</strong>, <strong>Prata = 5</strong>, <strong>Ouro = 10</strong> Pó / +1%) e aprimore com Oricalco (+10% CP por nível, até +5).
+                            </p>
+                        </div>
+                        <button onclick="openSaveModal()" class="btn" style="color: #7dd3fc;">💾 Gerenciar Save</button>
+                    </div>
                     <div id="jamiel-content"></div>
-                </div>
-
-                <div class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 14px;">
-                    <div>
-                        <h2 class="font-epic" style="font-size: 17px; margin-bottom: 4px;">Sistema & Salvamento</h2>
-                        <p style="font-size: 12px; color: var(--text-muted);">Progresso salvo automaticamente no navegador. Exporte o JSON para transferir de dispositivo.</p>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                        <button onclick="exportSave()" class="btn" style="color: #7dd3fc;">Exportar Save (Copiar JSON)</button>
-                        <button onclick="toggleImportBox()" class="btn" style="color: var(--gold);">Importar Save</button>
-                    </div>
-                    <div id="import-box" class="hidden" style="display: flex; flex-direction: column; gap: 8px;">
-                        <textarea id="import-textarea" class="input-dark" rows="4" placeholder="Cole o JSON do save aqui..."></textarea>
-                        <button onclick="importSave()" class="btn btn-gold" style="align-self: flex-start;">Confirmar Importação</button>
-                    </div>
-                    <div style="padding-top: 12px; border-top: 1px solid rgba(148,163,184,0.15);">
-                        <button onclick="document.getElementById('reset-modal').classList.remove('hidden')" class="btn btn-danger">Reiniciar Jornada</button>
-                    </div>
                 </div>
             </section>
         </main>
@@ -703,9 +780,15 @@
             <!-- 1) TOPO: CARDS LADO A LADO (JOGADOR VS ADVERSÁRIO) -->
             <div class="grid-2" style="margin-bottom: 12px;">
                 <!-- Card Jogador -->
-                <div id="combat-player-box" class="card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                        <strong id="c-player-name" style="font-size: 14px; color: #fff;">Você</strong>
+                <div id="combat-player-box" class="card combat-card-relative">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+                        <div style="display: flex; align-items: center; gap: 9px;">
+                            <img id="c-player-sprite" class="sprite-avatar hidden" alt="Sprite Jogador">
+                            <div>
+                                <strong id="c-player-name" style="font-size: 14px; color: #fff;">Você</strong>
+                                <div id="c-player-sub" style="font-size: 10px; color: var(--text-muted);"></div>
+                            </div>
+                        </div>
                         <span id="c-player-dur" style="font-size: 11px; color: #7dd3fc; font-weight: 600;"></span>
                     </div>
                     <div style="margin-bottom: 7px;">
@@ -724,14 +807,22 @@
                     </div>
                     <!-- 5 Atributos Efetivos -->
                     <div id="c-player-stats" class="combat-stats-grid"></div>
+                    <!-- Feedback Visual Estilo Pokémon -->
+                    <div id="c-player-fx" class="turn-fx-strip"></div>
                     <!-- Buffs & Debuffs Ativos -->
                     <div id="c-player-badges" class="combat-badges-wrap"></div>
                 </div>
 
                 <!-- Card Adversário -->
-                <div class="card" style="border-color: rgba(244,63,94,0.35);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                        <strong id="c-enemy-name" style="font-size: 14px; color: #fecdd3;">Oponente</strong>
+                <div id="combat-enemy-box" class="card combat-card-relative" style="border-color: rgba(244,63,94,0.35);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+                        <div style="display: flex; align-items: center; gap: 9px;">
+                            <img id="c-enemy-sprite" class="sprite-avatar hidden" alt="Sprite Adversário">
+                            <div>
+                                <strong id="c-enemy-name" style="font-size: 14px; color: #fecdd3;">Oponente</strong>
+                                <div id="c-enemy-sub" style="font-size: 10px; color: var(--text-muted);"></div>
+                            </div>
+                        </div>
                         <span id="c-enemy-cp-tag" style="font-size: 11px; color: var(--gold); font-weight: 700;"></span>
                     </div>
                     <div style="margin-bottom: 7px;">
@@ -750,12 +841,18 @@
                     </div>
                     <!-- 5 Atributos Efetivos do Inimigo -->
                     <div id="c-enemy-stats" class="combat-stats-grid"></div>
+                    <!-- Feedback Visual Estilo Pokémon -->
+                    <div id="c-enemy-fx" class="turn-fx-strip"></div>
                     <!-- Buffs / Maldições / Status do Inimigo -->
                     <div id="c-enemy-badges" class="combat-badges-wrap"></div>
                 </div>
             </div>
 
-            <!-- 2) MEIO: BOTÕES DE AÇÃO DO JOGADOR -->
+            <!-- 2) MEIO: ETAPA DE PRIORIDADE & BOTÕES DE AÇÃO DO JOGADOR -->
+            <div id="combat-step-banner" class="step-banner hidden">
+                <span id="combat-step-text" style="color: #e0f2fe; font-weight: 600;">Executando etapa de prioridade...</span>
+                <button onclick="advancePendingCombatStep()" id="btn-next-step" class="btn btn-gold" style="padding: 6px 12px; font-size: 11px;">Próxima Ação ▶</button>
+            </div>
             <div id="combat-actions" class="grid-2" style="gap: 10px; margin-bottom: 12px;">
                 <button onclick="combatAction('attack')" class="btn" style="flex-direction: column; align-items: flex-start; padding: 11px 14px;">
                     <div style="width: 100%; display: flex; justify-content: space-between;">
@@ -817,6 +914,31 @@
             <h2 id="celeb-title" class="font-epic" style="font-size: 22px; margin: 8px 0;">Armadura Conquistada</h2>
             <p id="celeb-desc" style="font-size: 13px; color: #cbd5e1; margin-bottom: 20px;"></p>
             <button onclick="document.getElementById('celebration-modal').classList.add('hidden')" class="btn btn-gold" style="width: 100%; padding: 12px;">Continuar Jornada</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE SAVE & SISTEMA -->
+    <div id="save-modal" class="modal-backdrop hidden">
+        <div class="panel modal-box" style="max-width: 520px; border-color: rgba(56,189,248,0.45);">
+            <button onclick="closeSaveModal()" class="modal-close">✕</button>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--cyan); font-weight: 700;">Gerenciamento de Progresso</div>
+            <h2 class="font-epic" style="font-size: 20px; color: #fff; margin: 4px 0 8px;">Salvar, Exportar & Importar Jogo</h2>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+                Seu progresso é salvo automaticamente no navegador. Use as opções abaixo para forçar gravação, copiar um backup em JSON ou restaurar outro save.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+                <button onclick="manualSaveNow()" class="btn btn-gold">💾 Salvar Agora</button>
+                <button onclick="exportSave()" class="btn" style="color: #7dd3fc;">📋 Exportar Save (Copiar JSON)</button>
+                <button onclick="toggleImportBox()" class="btn" style="color: var(--gold);">📥 Importar Save</button>
+            </div>
+            <div id="import-box" class="hidden" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;">
+                <textarea id="import-textarea" class="input-dark" rows="4" placeholder="Cole o JSON do save aqui..."></textarea>
+                <button onclick="importSave()" class="btn btn-gold" style="align-self: flex-start;">Confirmar Importação</button>
+            </div>
+            <div style="padding-top: 12px; border-top: 1px solid rgba(148,163,184,0.15); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 11px; color: var(--text-muted);">Zona de risco</span>
+                <button onclick="closeSaveModal(); document.getElementById('reset-modal').classList.remove('hidden')" class="btn btn-danger">Reiniciar Jornada</button>
+            </div>
         </div>
     </div>
 
@@ -913,8 +1035,8 @@
         const RAW_KNIGHTS = {
             Ouro: [
                 // Fogo: Aiolos (1950), Aiolia (1800), Mu (1650)
-                ['Sagitário', 'Fogo', 'Aiolos', 'O Herói Lendário de Atena', 'Trovão Atômico', 'crit', 'Cavaleiro exemplar cujo espírito e flecha dourada guiam os defensores da justiça.', 3],
-                ['Leão', 'Fogo', 'Aiolia', 'O Leão Dourado da 5ª Casa', 'Relâmpago de Plasma', 'crit', 'Desfere cem milhões de golpes por segundo na velocidade da luz.', 2],
+                ['Sagitário', 'Fogo', 'Aiolos', 'O Herói Lendário de Atena', 'Trovão Atômico', 'atkDown', 'Cavaleiro exemplar cujo espírito e flecha dourada guiam os defensores da justiça.', 3],
+                ['Leão', 'Fogo', 'Aiolia', 'O Leão Dourado da 5ª Casa', 'Relâmpago de Plasma', 'atkDown', 'Desfere cem milhões de golpes por segundo na velocidade da luz.', 2],
                 ['Áries', 'Fogo', 'Mu', 'Guardião da 1ª Casa e Restaurador', 'Revolução Estelar', 'break', 'Mestre da telecinese em Jamiel, único capaz de restaurar armaduras.', 1],
                 // Terra: Shaka (1950), Shura (1800), Aldebaran (1650)
                 ['Virgem', 'Terra', 'Shaka', 'O Homem Mais Próximo de Deus', 'Tesouro do Céu', 'stun', 'Acumula Cosmo mantendo os olhos fechados; priva os adversários dos sentidos.', 3],
@@ -925,99 +1047,99 @@
                 ['Libra', 'Ar', 'Dohko', 'Mestre Ancião dos Cinco Picos', 'Cólera dos Cem Dragões', 'break', 'Sobrevivente da última Guerra Santa e guardião das doze armas de Libra.', 2],
                 ['Aquário', 'Ar', 'Camus', 'O Mago do Gelo e da Água', 'Execução Aurora', 'stun', 'Domina o ar congelante próximo ao Zero Absoluto com serenidade.', 1],
                 // Água: Milo (1950), Afrodite (1800), Máscara da Morte (1650)
-                ['Escorpião', 'Água', 'Milo', 'O Carrasco Escarlate da 8ª Casa', 'Agulha Escarlate', 'crit', 'Perfura os 15 pontos estelares culminando em Antares.', 3],
+                ['Escorpião', 'Água', 'Milo', 'O Carrasco Escarlate da 8ª Casa', 'Agulha Escarlate', 'atkDown', 'Perfura os 15 pontos estelares culminando em Antares.', 3],
                 ['Peixes', 'Água', 'Afrodite', 'O Guerreiro da Beleza Mortal', 'Rosas Diabólicas Reais', 'break', 'Guardião da 12ª Casa que utiliza rosas venenosas e sangrentas.', 2],
                 ['Câncer', 'Água', 'Máscara da Morte', 'Guardião do Yomotsu Hirasaka', 'Ondas do Inferno', 'stun', 'Envia as almas de seus oponentes diretamente para o mundo dos mortos.', 1]
             ],
             Prata: [
                 ['Lira', 'Ar', 'Orfeu', 'O Cavaleiro de Prata Lendário', 'Acorde Noturno', 'stun', 'Sua música cósmica tem o poder de enganar até os deuses do Submundo.', 10],
                 ['Cefeu', 'Ar', 'Daidalos', 'Mestre da Ilha de Andrômeda', 'Corrente Nebulosa de Cefeu', 'stun', 'Cavaleiro lendário respeitado até pelos Cavaleiros de Ouro.', 9],
-                ['Águia', 'Ar', 'Marin', 'Mestra do Santuário', 'Lampejo da Águia', 'crit', 'Guerreira ágil e disciplinada, mentora de aspirantes.', 8],
-                ['Grou', 'Ar', 'Yuzuriha', 'Guerreira de Jamiel', 'Chute Dançante do Grou', 'crit', 'Combina artes marciais aéreas com telecinese ancestral.', 6],
+                ['Águia', 'Ar', 'Marin', 'Mestra do Santuário', 'Lampejo da Águia', 'atkDown', 'Guerreira ágil e disciplinada, mentora de aspirantes.', 8],
+                ['Grou', 'Ar', 'Yuzuriha', 'Guerreira de Jamiel', 'Chute Dançante do Grou', 'atkDown', 'Combina artes marciais aéreas com telecinese ancestral.', 6],
                 ['Auriga', 'Ar', 'Capella', 'O Mestre dos Discos', 'Discos Mortais', 'break', 'Arremessa discos metálicos acoplados à armadura.', 5],
                 ['Corvo', 'Ar', 'Jamian', 'Comandante dos Corvos', 'Pluma Negra', 'stun', 'Controla bandos de corvos para imobilizar seus alvos.', 4],
                 ['Pavão', 'Ar', 'Shiva', 'Discípulo das Ilusões', 'Golpe das Mil Mãos', 'stun', 'Luta com movimentos hipnóticos e rajadas cortantes.', 3],
-                ['Flecha', 'Ar', 'Tremy', 'O Arqueiro Fantasma', 'Flechas Fantasmas', 'crit', 'Dispara rajadas de flechas ilusórias.', 2],
-                ['Mosca', 'Ar', 'Dio', 'O Predador Aéreo', 'Voo Mortal', 'crit', 'Ataca de ângulos elevados com rajadas cortantes.', 1],
+                ['Flecha', 'Ar', 'Tremy', 'O Arqueiro Fantasma', 'Flechas Fantasmas', 'atkDown', 'Dispara rajadas de flechas ilusórias.', 2],
+                ['Mosca', 'Ar', 'Dio', 'O Predador Aéreo', 'Voo Mortal', 'atkDown', 'Ataca de ângulos elevados com rajadas cortantes.', 1],
 
                 ['Lagarto', 'Terra', 'Misty', 'O Narcisista Invicto', 'Furacão das Trevas', 'break', 'Cria barreiras de pressão com as mãos, orgulhando-se de jamais ser ferido.', 10],
-                ['Ofiúco', 'Terra', 'Shaina', 'Amazona de Prata Indomável', 'Garras de Trovão', 'crit', 'Feroz e orgulhosa, golpeia com a velocidade de uma serpente.', 9],
+                ['Ofiúco', 'Terra', 'Shaina', 'Amazona de Prata Indomável', 'Garras de Trovão', 'atkDown', 'Feroz e orgulhosa, golpeia com a velocidade de uma serpente.', 9],
                 ['Perseu', 'Terra', 'Algol', 'Portador do Escudo da Medusa', 'Górgona Demoníaca', 'stun', 'Transforma em pedra qualquer guerreiro que encare seu escudo.', 8],
                 ['Hércules', 'Terra', 'Algethi', 'O Titã de Prata', 'Kornephoros', 'break', 'Possui a maior força bruta entre os Cavaleiros de Prata.', 5],
                 ['Cães de Caça', 'Terra', 'Asterion', 'O Rastreador Telepata', 'Ataque de Um Milhão de Fantasmas', 'break', 'Lê a mente de seus adversários durante o combate.', 4],
                 ['Boieiro', 'Terra', 'Arktos', 'O Guardião do Norte', 'Investida de Arcturus', 'stun', 'Defensor implacável das fronteiras montanhosas.', 1],
 
                 ['Altar', 'Fogo', 'Hakurei', 'Guardião do Altar Sagrado', 'Ondas dos Espíritos', 'break', 'Mestre sábio e protetor das chamas sagradas do Santuário.', 10],
-                ['Centauro', 'Fogo', 'Babel', 'O Senhor das Chamas', 'Turbilhão de Chamas', 'crit', 'Manipula o atrito do ar para incinerar seus oponentes.', 8],
+                ['Centauro', 'Fogo', 'Babel', 'O Senhor das Chamas', 'Turbilhão de Chamas', 'atkDown', 'Manipula o atrito do ar para incinerar seus oponentes.', 8],
                 ['Cão Maior', 'Fogo', 'Sirius', 'A Estrela Mais Brilhante', 'Grande Montanha Esmagadora', 'break', 'Concentra o calor estelar de Sirius em investidas devastadoras.', 6],
                 ['Cérbero', 'Fogo', 'Dante', 'Guardião das Correntes', 'Bola de Aço Infernal', 'stun', 'Empunha correntes com esferas de aço.', 4],
                 ['Triângulo', 'Fogo', 'Noesis', 'O Arquiteto Estelar', 'Prisma Incandescente', 'break', 'Canaliza energia solar em feixes triangulares.', 1],
 
-                ['Taça', 'Água', 'Suikyo', 'Portador da Água Curativa', 'Lanças de Gelo da Lótus', 'crit', 'Sua armadura reflete o futuro e cura ferimentos.', 10],
+                ['Taça', 'Água', 'Suikyo', 'Portador da Água Curativa', 'Lanças de Gelo da Lótus', 'atkDown', 'Sua armadura reflete o futuro e cura ferimentos.', 10],
                 ['Baleia', 'Água', 'Moses', 'O Gigante dos Mares', 'Força Explosiva da Baleia', 'stun', 'Esmaga inimigos com a força de uma maré.', 7],
                 ['Popa', 'Água', 'Lacaille', 'Navegador do Navio Argo', 'Maré Cortante', 'break', 'Forja lâminas de água sob pressão.', 4],
-                ['Vela', 'Água', 'Tsubaki', 'Timoneiro das Tempestades', 'Tormenta das Velas', 'crit', 'Invoca rajadas oceânicas no campo de batalha.', 1]
+                ['Vela', 'Água', 'Tsubaki', 'Timoneiro das Tempestades', 'Tormenta das Velas', 'atkDown', 'Invoca rajadas oceânicas no campo de batalha.', 1]
             ],
             Bronze: [
                 // Fogo: Ikki e Seiya no topo
-                ['Fênix', 'Fogo', 'Ikki', 'O Imortal da Ilha da Rainha da Morte', 'Ave Fênix', 'crit', 'Renasce das cinzas sempre mais forte, dominando chamas e ilusões.', 10],
-                ['Pégaso', 'Fogo', 'Seiya', 'O Cavaleiro dos Milagres', 'Meteoro de Pégaso', 'crit', 'Jamais desiste diante de oponentes mais fortes, elevando seu Cosmo ao infinito.', 9],
+                ['Fênix', 'Fogo', 'Ikki', 'O Imortal da Ilha da Rainha da Morte', 'Ave Fênix', 'atkDown', 'Renasce das cinzas sempre mais forte, dominando chamas e ilusões.', 10],
+                ['Pégaso', 'Fogo', 'Seiya', 'O Cavaleiro dos Milagres', 'Meteoro de Pégaso', 'atkDown', 'Jamais desiste diante de oponentes mais fortes, elevando seu Cosmo ao infinito.', 9],
                 ['Leão Menor', 'Fogo', 'Ban', 'O Rugido Flamejante', 'Ataque Explosivo do Leão', 'break', 'Desfere investidas incandescentes de pura força física.', 6],
                 ['Fornalha', 'Fogo', 'Hephaestus', 'O Ferreiro Cósmico', 'Brasa Ardente', 'break', 'Eleva a temperatura de seus punhos até derreter armaduras.', 4],
                 ['Coroa Austral', 'Fogo', 'Helios', 'Guardião da Coroa do Sul', 'Anel Solar', 'break', 'Irradia chamas douradas ao redor do corpo.', 3],
-                ['Cão Menor', 'Fogo', 'Procyon', 'A Chama Precursora', 'Avanço Flamejante', 'crit', 'Lança-se em combate envolto em faíscas.', 2],
+                ['Cão Menor', 'Fogo', 'Procyon', 'A Chama Precursora', 'Avanço Flamejante', 'atkDown', 'Lança-se em combate envolto em faíscas.', 2],
                 ['Cruz do Sul', 'Fogo', 'Kruz', 'O Cruzado Estelar', 'Cruzeiro Ardente', 'break', 'Traça uma cruz de fogo no ar.', 2],
                 ['Índio', 'Fogo', 'Aresios', 'O Lanceiro Flamejante', 'Lança de Fogo', 'break', 'Concentra chamas em sua palma.', 1],
-                ['Triângulo Austral', 'Fogo', 'Atria', 'A Chama do Sul', 'Tríade Solar', 'crit', 'Concentra três focos de calor em um único golpe.', 1],
+                ['Triângulo Austral', 'Fogo', 'Atria', 'A Chama do Sul', 'Tríade Solar', 'atkDown', 'Concentra três focos de calor em um único golpe.', 1],
 
                 // Terra: Shiryu no topo
                 ['Dragão', 'Terra', 'Shiryu', 'O Discípulo dos Cinco Picos', 'Cólera do Dragão', 'break', 'Portador do escudo e do punho mais resistentes, capaz de inverter a cachoeira de Rozan.', 10],
                 ['Ursa Maior', 'Terra', 'Geki', 'O Esmagador das Montanhas', 'Abraço do Urso', 'stun', 'Treinou estrangulando ursos gigantes nas Montanhas Rochosas.', 7],
-                ['Lobo', 'Terra', 'Nachi', 'O Caçador Solitário', 'Uivo Mortal', 'crit', 'Concentra a ferocidade da alcateia em ondas de choque.', 6],
+                ['Lobo', 'Terra', 'Nachi', 'O Caçador Solitário', 'Uivo Mortal', 'atkDown', 'Concentra a ferocidade da alcateia em ondas de choque.', 6],
                 ['Camaleão', 'Terra', 'June', 'A Amazona de Andrômeda', 'Chicote Camaleão', 'stun', 'Combate com chicote flexível e camuflagem tática.', 5],
-                ['Lince', 'Terra', 'Retsu', 'O Olhar das Montanhas', 'Garras do Lince', 'crit', 'Enxerga aberturas mínimas na guarda inimiga.', 4],
+                ['Lince', 'Terra', 'Retsu', 'O Olhar das Montanhas', 'Garras do Lince', 'atkDown', 'Enxerga aberturas mínimas na guarda inimiga.', 4],
                 ['Ursa Menor', 'Terra', 'Xiaoling', 'A Saintia da Estrela Polar', 'Estrela do Norte', 'stun', 'Utiliza golpes ágeis e disciplina marcial.', 4],
                 ['Cinzel', 'Terra', 'Michel', 'O Escultor de Pedra', 'Talho de Granito', 'break', 'Fragmenta a defesa inimiga.', 3],
-                ['Compasso', 'Terra', 'Kallias', 'O Geometra do Santuário', 'Círculo de Contenção', 'crit', 'Traça zonas de impacto precisas.', 3],
+                ['Compasso', 'Terra', 'Kallias', 'O Geometra do Santuário', 'Círculo de Contenção', 'atkDown', 'Traça zonas de impacto precisas.', 3],
                 ['Relógio', 'Terra', 'Chronis', 'O Guardião do Pêndulo', 'Pêndulo de Bronze', 'stun', 'Luta em cadência rítmica implacável.', 2],
-                ['Lebre', 'Terra', 'Pheidon', 'O Corredor das Planícies', 'Salto Sísmico', 'crit', 'Usa impulsos poderosos no solo.', 2],
+                ['Lebre', 'Terra', 'Pheidon', 'O Corredor das Planícies', 'Salto Sísmico', 'atkDown', 'Usa impulsos poderosos no solo.', 2],
                 ['Mesa', 'Terra', 'Petros', 'A Muralha do Sul', 'Bastião Rochoso', 'stun', 'Especialista em resistência absoluta.', 2],
-                ['Raposinha', 'Terra', 'Lykon', 'O Estrategista Astuto', 'Emboscada da Raposa', 'crit', 'Engana o inimigo com fintas rápidas.', 2],
+                ['Raposinha', 'Terra', 'Lykon', 'O Estrategista Astuto', 'Emboscada da Raposa', 'atkDown', 'Engana o inimigo com fintas rápidas.', 2],
                 ['Escultor', 'Terra', 'Phidias', 'O Moldador de Mármore', 'Cinzel de Mármore', 'break', 'Golpes pesados que desestabilizam.', 1],
                 ['Escudo', 'Terra', 'Aegis', 'O Defensor de Bronze', 'Impacto de Égide', 'stun', 'Usa o peso da armadura para repelir ataques.', 1],
-                ['Serpente', 'Terra', 'Ophion', 'O Constritor Silencioso', 'Bote da Serpente', 'crit', 'Golpeia com precisão venenosa.', 1],
+                ['Serpente', 'Terra', 'Ophion', 'O Constritor Silencioso', 'Bote da Serpente', 'atkDown', 'Golpeia com precisão venenosa.', 1],
                 ['Girafa', 'Terra', 'Kamelo', 'O Sentinela Elevado', 'Passo Colossal', 'stun', 'Usa alcance superior.', 1],
                 ['Esquadro', 'Terra', 'Norma', 'O Pilar da Ordem', 'Linha de Ruptura', 'break', 'Abre fissuras geométricas no terreno.', 1],
 
                 // Ar: Shun no topo
                 ['Andrômeda', 'Ar', 'Shun', 'O Portador das Correntes', 'Corrente Nebulosa', 'stun', 'Suas correntes criam defesa absoluta e tempestades cósmicas.', 10],
-                ['Unicórnio', 'Ar', 'Jabu', 'O Cavaleiro Leal', 'Galope do Unicórnio', 'crit', 'Ágil e determinado, desfere sequências velozes de chutes.', 8],
-                ['Cavalo Menor', 'Ar', 'Shoko', 'A Saintia de Atena', 'Meteoro de Equuleus', 'crit', 'Luta com coragem ardente e golpes rápidos.', 7],
+                ['Unicórnio', 'Ar', 'Jabu', 'O Cavaleiro Leal', 'Galope do Unicórnio', 'atkDown', 'Ágil e determinado, desfere sequências velozes de chutes.', 8],
+                ['Cavalo Menor', 'Ar', 'Shoko', 'A Saintia de Atena', 'Meteoro de Equuleus', 'atkDown', 'Luta com coragem ardente e golpes rápidos.', 7],
                 ['Cassiopeia', 'Ar', 'Erda', 'A Saintia Rebelde', 'Erupção Cósmica', 'break', 'Forte e destemida, esmaga inimigos com ondas de pressão.', 6],
                 ['Coroa Boreal', 'Ar', 'Katya', 'A Saintia do Vento Glacial', 'Joia de Lágrimas', 'stun', 'Canaliza ventos cortantes do norte.', 5],
                 ['Cabeleira de Berenice', 'Ar', 'Mei', 'O Portador dos Fios', 'Fios Dourados', 'stun', 'Manipula fios cósmicos invisíveis.', 4],
-                ['Sextante', 'Ar', 'Yulij', 'A Observadora das Estrelas', 'Medida Celestial', 'crit', 'Calcula trajetórias estelares.', 3],
+                ['Sextante', 'Ar', 'Yulij', 'A Observadora das Estrelas', 'Medida Celestial', 'atkDown', 'Calcula trajetórias estelares.', 3],
                 ['Pomba', 'Ar', 'Eirene', 'A Mensageira dos Ventos', 'Asas da Serenidade', 'stun', 'Desvia ataques com correntes de ar.', 3],
                 ['Microscópio', 'Ar', 'Nikias', 'O Analista de Pontos Vitais', 'Foco Atômico', 'break', 'Identifica microfissuras na armadura.', 2],
                 ['Octante', 'Ar', 'Orestes', 'O Guia do Polo Sul', 'Rumo dos Ventos', 'break', 'Usa correntes de ar direcionais.', 2],
                 ['Pintor', 'Ar', 'Apelles', 'O Artista do Cosmo', 'Traço Etéreo', 'stun', 'Desenha selos de vento no ar.', 2],
-                ['Retículo', 'Ar', 'Telemos', 'O Atirador de Precisão', 'Mira Cósmica', 'crit', 'Projéteis de vento certeiros.', 1],
-                ['Telescópio', 'Ar', 'Galeos', 'O Vigia dos Céus', 'Visão do Horizonte', 'crit', 'Antecipa ataques à distância.', 1],
+                ['Retículo', 'Ar', 'Telemos', 'O Atirador de Precisão', 'Mira Cósmica', 'atkDown', 'Projéteis de vento certeiros.', 1],
+                ['Telescópio', 'Ar', 'Galeos', 'O Vigia dos Céus', 'Visão do Horizonte', 'atkDown', 'Antecipa ataques à distância.', 1],
                 ['Tucano', 'Ar', 'Kratos', 'O Bico Cortante', 'Mergulho Aéreo', 'break', 'Executa ataques em queda livre.', 1],
-                ['Ave do Paraíso', 'Ar', 'Zephyros', 'O Dançarino das Nuvens', 'Pluma dos Ventos', 'crit', 'Movimenta-se como uma brisa.', 1],
+                ['Ave do Paraíso', 'Ar', 'Zephyros', 'O Dançarino das Nuvens', 'Pluma dos Ventos', 'atkDown', 'Movimenta-se como uma brisa.', 1],
                 ['Bomba de Ar', 'Ar', 'Pneuma', 'O Mestre do Vácuo', 'Vácuo Comprimido', 'stun', 'Retira o ar ao redor do inimigo.', 1],
 
                 // Água: Hyoga no topo
                 ['Cisne', 'Água', 'Hyoga', 'O Guerreiro da Sibéria', 'Pó de Diamante', 'stun', 'Congela a umidade do ar em cristais letais sob a tutela de Aquário.', 10],
                 ['Hidra', 'Água', 'Ichi', 'O Cavaleiro das Presas', 'Garras Venenosas da Hidra', 'break', 'Utiliza garras regenerativas embebidas em veneno.', 7],
-                ['Golfinho', 'Água', 'Mii', 'A Saintia Elegante', 'Redemoinho Celestial', 'crit', 'Controla a água com graça e precisão.', 6],
+                ['Golfinho', 'Água', 'Mii', 'A Saintia Elegante', 'Redemoinho Celestial', 'atkDown', 'Controla a água com graça e precisão.', 6],
                 ['Carina', 'Água', 'Atlas', 'A Quilha do Navio Argo', 'Impacto da Quilha', 'break', 'Avança rompendo ondas tempestuosas.', 4],
                 ['Erídano', 'Água', 'Phaeton', 'O Guardião do Rio Celestial', 'Torrente de Erídano', 'break', 'Invoca a força de um rio torrencial.', 3],
-                ['Dourado', 'Água', 'Thales', 'O Nadador Veloz', 'Corte Dourado', 'crit', 'Move-se com fluidez aquática.', 2],
-                ['Peixe Voador', 'Água', 'Nereus', 'O Saltador das Ondas', 'Salto das Marés', 'crit', 'Combina impulsos aquáticos com ataques rasantes.', 2],
+                ['Dourado', 'Água', 'Thales', 'O Nadador Veloz', 'Corte Dourado', 'atkDown', 'Move-se com fluidez aquática.', 2],
+                ['Peixe Voador', 'Água', 'Nereus', 'O Saltador das Ondas', 'Salto das Marés', 'atkDown', 'Combina impulsos aquáticos com ataques rasantes.', 2],
                 ['Peixe Austral', 'Água', 'Fomalhaut', 'Guardião da Foz Estelar', 'Correnteza Profunda', 'break', 'Dispara jatos de água comprimida.', 1],
                 ['Hidra Macho', 'Água', 'Hydrus', 'A Serpente dos Mares do Sul', 'Mordida Abissal', 'break', 'Golpes fluidos que corroem a resistência.', 1],
-                ['Bússola', 'Água', 'Rusk', 'O Navegador Fiel', 'Norte das Marés', 'crit', 'Guia seu Cosmo com precisão infalível.', 1]
+                ['Bússola', 'Água', 'Rusk', 'O Navegador Fiel', 'Norte das Marés', 'atkDown', 'Guia seu Cosmo com precisão infalível.', 1]
             ]
         };
 
@@ -1238,9 +1360,9 @@
             const [rank, name, star, sapuris, tier, starType, element, skillName, lore] = row;
             let power;
             if (tier === 'Bronze')      power = Math.round(130 + ((112 - rank) / 59) * (640 - 130));
-            else if (tier === 'Prata')  power = Math.round(680 + ((52 - rank) / 35) * (1680 - 680));
-            else if (tier === 'Ouro')   power = Math.round(1750 + ((16 - rank) / 11) * (3200 - 1750));
-            else power = { 4: 3400, 3: 3850, 2: 4300, 1: 4800 }[rank];
+            else if (tier === 'Prata')  power = Math.round(680 + ((52 - rank) / 35) * (1750 - 680));
+            else if (tier === 'Ouro')   power = Math.round(2400 + ((16 - rank) / 11) * (3900 - 2400));
+            else power = { 4: 4150, 3: 4550, 2: 5000, 1: 5600 }[rank];
 
             const debuff = tier === 'Divino'
                 ? DEBUFF_POOLS.Divino[rank]
@@ -1283,9 +1405,9 @@
         };
 
         const SANCTUARY_CHALLENGES = [
-            { id: 'sc_1', name: 'Soldado Raso', power: 60,  vigor: 15, stardust: [4, 6],   orichalcum: [1, 1], statGain: 2, desc: 'Patrulheiro do Santuário (60 CP). Primeiro teste de fogo.' },
-            { id: 'sc_2', name: 'Aspirante Rival', power: 80, vigor: 15, stardust: [6, 9],  orichalcum: [1, 2], statGain: 2, desc: 'Rival ambicioso da arena (80 CP).' },
-            { id: 'sc_3', name: 'Cassios', power: 100, vigor: 15, stardust: [8, 12], orichalcum: [2, 2], statGain: 3, desc: 'Gigante brutal do Coliseu (100 CP). Último degrau antes da Armadura de Bronze.' }
+            { id: 'sc_1', name: 'Soldado Raso', power: 60,  vigor: 15, stardust: [4, 6],   orichalcumChance: 0.30, orichalcumQty: 1, statGain: 2, desc: 'Patrulheiro do Santuário (60 CP). Chance de dropar 1 Oricalco (30%).' },
+            { id: 'sc_2', name: 'Aspirante Rival', power: 80, vigor: 15, stardust: [6, 9],  orichalcumChance: 0.45, orichalcumQty: 1, statGain: 2, desc: 'Rival ambicioso da arena (80 CP). Chance de dropar 1 Oricalco (45%).' },
+            { id: 'sc_3', name: 'Cassios', power: 100, vigor: 15, stardust: [8, 12], orichalcumChance: 0.60, orichalcumQty: 1, statGain: 3, desc: 'Gigante brutal do Coliseu (100 CP). Chance de dropar 1 Oricalco (60%).' }
         ];
 
         const SANCTUARY_EVENTS = [
@@ -1318,6 +1440,82 @@
         /* ==========================================================================
            7. ESTADO GLOBAL, SAVE E CÁLCULO PROPORCIONAL DE CP
            ========================================================================== */
+
+        /* ==========================================================================
+           IMAGENS DO GITHUB (CHARS, CLOTHS, SKILLS) COM FALLBACK AUTOMÁTICO
+           ========================================================================== */
+        const GITHUB_ASSETS = {
+            // Ajuste baseUrl se hospedar em outro caminho (ex: './assets/' ou 'https://raw.githubusercontent.com/usuario/repo/main/assets/')
+            baseUrl: './assets/',
+            charsDir: 'chars/',
+            clothsDir: 'cloths/',
+            skillsDir: 'skills/',
+            ext: '.png'
+        };
+
+        function slugifyAssetName(str) {
+            return (str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '_')
+                .replace(/^_+|_+$/g, '');
+        }
+
+        function getKnightSpriteUrl(cloth) {
+            if (!cloth) return '';
+            const slug = slugifyAssetName(cloth.name || cloth.id);
+            return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.charsDir}${slug}${GITHUB_ASSETS.ext}`;
+        }
+
+        function getClothSpriteUrl(cloth) {
+            if (!cloth) return '';
+            const slug = slugifyAssetName(cloth.name || cloth.id);
+            return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.clothsDir}${slug}${GITHUB_ASSETS.ext}`;
+        }
+
+        function getSpecterSpriteUrl(specter) {
+            if (!specter) return '';
+            const slug = slugifyAssetName(specter.name || specter.id);
+            return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.charsDir}${slug}${GITHUB_ASSETS.ext}`;
+        }
+
+        function getSkillSpriteUrl(skillName) {
+            if (!skillName) return '';
+            const slug = slugifyAssetName(skillName);
+            return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.skillsDir}${slug}${GITHUB_ASSETS.ext}`;
+        }
+
+        function renderSpriteImg(url, altText, className = 'sprite-avatar') {
+            if (!url) return '';
+            return `<img src="${url}" alt="${altText}" class="${className}" loading="lazy" onerror="this.style.display='none'">`;
+        }
+
+        function getSkillEffectMeta(effectCode) {
+            if (effectCode === 'break') {
+                return {
+                    code: 'break',
+                    title: 'Quebra de Defesa',
+                    shortLabel: 'Quebra de Defesa (-25% DEF / 2 turnos)',
+                    detail: 'Aplica Defesa Quebrada por 2 rodadas (100% ao acertar a técnica), reduzindo a resistência efetiva do alvo em 25%.'
+                };
+            }
+            if (effectCode === 'stun') {
+                return {
+                    code: 'stun',
+                    title: 'Atordoamento',
+                    shortLabel: 'Atordoamento (40% chance / 1 turno)',
+                    detail: 'Ao acertar a técnica, possui 40% de chance de deixar o alvo Atordoado, fazendo-o perder sua próxima ação.'
+                };
+            }
+            return {
+                code: 'atkDown',
+                title: 'Redução de Ataque',
+                shortLabel: 'Redução de Ataque (-25% ATK Físico/Cosmo / 2 turnos)',
+                detail: 'Ao acertar a técnica, aplica Redução de Ataque por 2 rodadas (100% ao acertar), reduzindo em 25% os ataques físicos e cósmicos do alvo.'
+            };
+        }
+
         const SAVE_KEY = 'santuario_guerra_santa_v4';
         let state = null;
         let selectedSignId = 'aries';
@@ -1870,7 +2068,7 @@
                             <div style="font-size:11px; color:#7dd3fc; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                                 <span>+${m.statGain} Atributo</span> •
                                 <span>${ICON_STARDUST} ${m.stardust[0]}~${m.stardust[1]}</span> •
-                                <span>${ICON_ORICHALCUM} ${m.orichalcum[0]}~${m.orichalcum[1]}</span>
+                                <span>${ICON_ORICHALCUM} ${Math.round(m.orichalcumChance * 100)}% chance (${m.orichalcumQty})</span>
                             </div>
                         </div>
                         <button onclick="startSanctuaryChallenge('${m.id}')" ${can ? '' : 'disabled'} class="btn" style="width:100%;">
@@ -2083,7 +2281,13 @@
                         <span class="badge buff-badge">★ ${c.clothBuff.label}</span>
                         ${res ? '<span class="badge resonance-badge">Ressonância Elemental (+15% CP Armadura)</span>' : ''}
                     </div>
-                    <h2 class="font-epic" style="font-size:21px;">${c.holderName} de ${c.name}</h2>
+                    <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
+                        ${renderSpriteImg(getKnightSpriteUrl(c), c.holderName, 'sprite-avatar-lg')}
+                        ${renderSpriteImg(getClothSpriteUrl(c), c.name, 'sprite-avatar-lg')}
+                        <div>
+                            <h2 class="font-epic" style="font-size:21px;">${c.holderName} de ${c.name}</h2>
+                        </div>
+                    </div>
                     <div style="font-size:12px; color:var(--text-muted);">${c.holderTitle}</div>
                 </div>
                 <p style="font-size:13px; color:#cbd5e1; margin:12px 0;">${c.lore}</p>
@@ -2094,8 +2298,18 @@
                         Bônus Base: +${c.bonuses.for} FOR, +${c.bonuses.cos} COS, +${c.bonuses.vel} VEL, +${c.bonuses.res} RES, +${c.bonuses.sen} SEN
                     </div>
                 </div>
-                <div style="font-size:12px; margin-bottom:14px;">
-                    <strong>Detentor Atual:</strong> ${c.holderPower} CP • HP ${c.holderHp} • Técnica: <strong style="color:var(--gold);">${c.skillName}</strong>
+                <div class="skill-profile-box" style="margin-bottom:14px;">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+                        ${renderSpriteImg(getSkillSpriteUrl(c.skillName), c.skillName, 'sprite-avatar')}
+                        <div>
+                            <div style="font-size:12px; color:var(--gold); font-weight:700;">Técnica Especial: ${c.skillName}</div>
+                            <div style="font-size:11px; color:#fde68a; font-weight:600;">Status / Efeito: ${getSkillEffectMeta(c.skillEffect).shortLabel}</div>
+                        </div>
+                    </div>
+                    <p style="font-size:11px; color:#cbd5e1; margin-bottom:6px;">${getSkillEffectMeta(c.skillEffect).detail}</p>
+                    <div style="font-size:11px; color:var(--text-muted);">
+                        <strong>Detentor Atual:</strong> ${c.holderPower} CP • HP ${c.holderHp}
+                    </div>
                 </div>
                 <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
                     ${owned ? `<button onclick="equipCloth('${c.id}'); closeProfileModal();" ${isEq ? 'disabled' : ''} class="btn btn-gold">${isEq ? 'Equipada' : 'Equipar Armadura'}</button>` : ''}
@@ -2118,7 +2332,12 @@
                         <span class="badge" style="background:rgba(88,28,135,0.5); color:#e9d5ff;">Rank #${e.rank} • Tier ${e.tier}</span>
                         ${elBadge(e.element)}
                     </div>
-                    <h2 class="font-epic" style="font-size:21px;">${e.name}</h2>
+                    <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
+                        ${renderSpriteImg(getSpecterSpriteUrl(e), e.name, 'sprite-avatar-lg')}
+                        <div>
+                            <h2 class="font-epic" style="font-size:21px;">${e.name}</h2>
+                        </div>
+                    </div>
                     <div style="font-size:12px; color:#d8b4fe;">${e.star} • ${e.sapuris}</div>
                 </div>
                 <p style="font-size:13px; color:#cbd5e1; margin:12px 0;">${e.lore}</p>
@@ -2152,12 +2371,85 @@
         }
 
         /* ==========================================================================
-           13. OFICINA DE JAMIEL (CUSTO ESCALADO POR TIER) & SAVE
+           13. OFICINA DE JAMIEL (REPARO, APRIMORAMENTO, COLETA DE PÓ) & SAVE MODAL
            ========================================================================== */
+        const JAMIEL_GATHER_ACTIVITIES = [
+            {
+                id: 'jamiel_dust_1',
+                name: 'Coleta nas Encostas de Jamiel',
+                vigorCost: 15,
+                stardustRange: [9, 15],
+                orichalcumChance: 0.15,
+                desc: 'Varre correntes cósmicas leves nas encostas de Jamiel sem desgastar sua armadura.'
+            },
+            {
+                id: 'jamiel_dust_2',
+                name: 'Lapidação com Mu',
+                vigorCost: 25,
+                stardustRange: [18, 28],
+                orichalcumChance: 0.30,
+                desc: 'Auxilia Mu na purificação de fragmentos estelares concentrados.'
+            },
+            {
+                id: 'jamiel_dust_3',
+                name: 'Expedição aos Picos Altos',
+                vigorCost: 35,
+                stardustRange: [28, 42],
+                orichalcumChance: 0.45,
+                desc: 'Sobe às altitudes geladas de Jamiel para recolher alta densidade de Pó Estelar.'
+            }
+        ];
+
+        function gatherJamielStardust(actId) {
+            const act = JAMIEL_GATHER_ACTIVITIES.find(a => a.id === actId);
+            if (!act || state.vigor < act.vigorCost) return;
+            state.vigor -= act.vigorCost;
+            const gainedDust = randInt(act.stardustRange[0], act.stardustRange[1]);
+            state.stardust += gainedDust;
+            let extraTxt = '';
+            if (Math.random() < act.orichalcumChance) {
+                state.orichalcum += 1;
+                extraTxt = ' e +1 Oricalco';
+            }
+            const msg = `${act.name}: +${gainedDust} Pó Estelar${extraTxt} (-${act.vigorCost} Vigor, 0% desgaste).`;
+            addLog(msg);
+            saveGame();
+            renderAll();
+            showToast(msg, 'success');
+        }
+
         function renderJamiel() {
             const box = document.getElementById('jamiel-content');
+            const gatherHtml = `
+                <div class="card" style="margin-bottom:14px; border-color: rgba(56,189,248,0.35);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <strong class="font-epic" style="font-size:14px; color:#7dd3fc;">Coleta de Pó Estelar em Jamiel</strong>
+                        <span class="badge" style="background:rgba(16,185,129,0.16); color:#6ee7b7;">Sem desgaste de armadura</span>
+                    </div>
+                    <p style="font-size:11px; color:var(--text-muted); margin-bottom:10px;">
+                        Gaste Vigor em atividades seguras em Jamiel para acumular Pó Estelar (e chance de Oricalco) para reparos e melhorias.
+                    </p>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        ${JAMIEL_GATHER_ACTIVITIES.map(act => {
+                            const can = state.vigor >= act.vigorCost;
+                            return `
+                                <button onclick="gatherJamielStardust('${act.id}')" ${can ? '' : 'disabled'} class="btn" style="justify-content:space-between; width:100%; text-align:left; padding:10px 12px;">
+                                    <div>
+                                        <div style="font-size:12px; font-weight:700; color:#fff;">${act.name} <span style="color:#6ee7b7; font-weight:600;">(-${act.vigorCost} Vigor)</span></div>
+                                        <div style="font-size:11px; color:var(--text-muted); font-weight:400;">${act.desc}</div>
+                                    </div>
+                                    <span style="display:inline-flex; align-items:center; gap:4px; color:#7dd3fc; font-size:11px; font-weight:700; white-space:nowrap; margin-left:8px;">
+                                        ${ICON_STARDUST} ${act.stardustRange[0]}~${act.stardustRange[1]} (${Math.round(act.orichalcumChance * 100)}% Or.)
+                                    </span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
             if (!state.equippedClothId || !state.ownedCloths[state.equippedClothId]) {
-                box.innerHTML = `<div class="card" style="text-align:center; font-size:12px; color:var(--text-muted);">Conquiste e equipe uma Armadura para usar a Oficina de Mu em Jamiel.</div>`;
+                box.innerHTML = gatherHtml + `<div class="card" style="text-align:center; font-size:12px; color:var(--text-muted);">Conquiste e equipe uma Armadura para reparar ou aprimorar em Jamiel.</div>`;
                 return;
             }
             const cloth = getClothById(state.equippedClothId);
@@ -2174,7 +2466,7 @@
             const upgCost = nextLevel * 3;
             const cpGainNext = Math.round(cloth.baseBonusCP * 0.10 * getDurabilityFactor(owned.durability));
 
-            box.innerHTML = `
+            box.innerHTML = gatherHtml + `
                 <div class="card" style="margin-bottom:12px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                         <strong class="font-epic" style="font-size:15px;">${cloth.name} (${cloth.rank})</strong>
@@ -2202,6 +2494,19 @@
                     </div>
                 </div>
             `;
+        }
+
+        function openSaveModal() {
+            document.getElementById('save-modal').classList.remove('hidden');
+        }
+
+        function closeSaveModal() {
+            document.getElementById('save-modal').classList.add('hidden');
+        }
+
+        function manualSaveNow() {
+            saveGame();
+            showToast('Jogo salvo com sucesso no navegador!', 'success');
         }
 
         function repairCloth(restorePct, cost) {
@@ -2252,7 +2557,7 @@
         }
 
         /* ==========================================================================
-           14. COMBATE TÁTICO: PRIORIDADE DE VELOCIDADE, NOVA IA E FÓRMULAS CLARAS
+           14. COMBATE TÁTICO: PRIORIDADE VELOCIDADE, ATK DOWN, PASSOS & FEEDBACK FX
            ========================================================================== */
         function startSanctuaryChallenge(id) {
             const m = SANCTUARY_CHALLENGES.find(x => x.id === id);
@@ -2263,7 +2568,8 @@
                 type: 'mission', title: `Desafio: ${m.name}`, subtitle: 'Treinamento do Santuário',
                 enemyName: m.name, enemyPower: m.power, enemyHp: Math.round(120 + m.power * 2.2),
                 enemyStats: distributeByElement(m.power, 'Terra'),
-                enemySkill: 'Golpe Poderoso', debuff: null, enemyBuff: null, mission: m
+                enemySkill: 'Golpe Poderoso', enemySprite: '',
+                debuff: null, enemyBuff: null, mission: m
             });
         }
 
@@ -2276,7 +2582,8 @@
                 enemyName: `${cloth.holderName} de ${cloth.name}`,
                 enemyPower: cloth.holderPower, enemyHp: cloth.holderHp,
                 enemyStats: { ...cloth.holderStats },
-                enemySkill: cloth.skillName, debuff: null, enemyBuff: cloth.clothBuff, cloth
+                enemySkill: cloth.skillName, enemySprite: getKnightSpriteUrl(cloth),
+                debuff: null, enemyBuff: cloth.clothBuff, cloth
             });
         }
 
@@ -2290,7 +2597,8 @@
                 subtitle: `${sp.star} • ${sp.sapuris}`,
                 enemyName: sp.name, enemyPower: sp.power, enemyHp: sp.hp,
                 enemyStats: { ...sp.stats },
-                enemySkill: sp.skillName, debuff: sp.debuff, enemyBuff: null, specter: sp
+                enemySkill: sp.skillName, enemySprite: getSpecterSpriteUrl(sp),
+                debuff: sp.debuff, enemyBuff: null, specter: sp
             });
         }
 
@@ -2318,52 +2626,107 @@
             if (clothBuff?.type === 'hpBonus') maxHp = Math.round(maxHp * (1 + clothBuff.val));
 
             const skillCost = 50 + (debuff?.skillCostAdd || 0);
+            const playerSpriteUrl = eqCloth ? getKnightSpriteUrl(eqCloth) : '';
+            const skillSpriteUrl = eqCloth ? getSkillSpriteUrl(eqCloth.skillName) : '';
 
             combatState = {
                 ...cfg, turn: 1, finished: false, resActive, skillCost,
+                pendingQueue: [],
+                awaitingStep: false,
                 player: {
                     hp: maxHp, maxHp, cosmo: 25, maxCosmo,
                     baseStats, stats: effStats, clothBuff,
                     durability: eqOwned ? eqOwned.durability : null,
                     buffDamage: false, defending: false,
+                    atkDownTurns: 0, defBreak: 0, stunned: false,
+                    spriteUrl: playerSpriteUrl,
+                    fx: [],
                     skillName: eqCloth ? eqCloth.skillName : 'Meteoro Básico',
-                    skillEffect: eqCloth ? eqCloth.skillEffect : 'crit'
+                    skillEffect: eqCloth ? eqCloth.skillEffect : 'atkDown',
+                    skillSpriteUrl
                 },
                 enemy: {
                     hp: cfg.enemyHp, maxHp: cfg.enemyHp, cosmo: 20, maxCosmo: 100,
                     baseStats: { ...cfg.enemyStats }, stats: { ...cfg.enemyStats },
                     buff: cfg.enemyBuff,
                     buffDamage: false, defending: false, defendCooldown: 0,
-                    defBreak: 0, stunned: false
+                    defBreak: 0, atkDownTurns: 0, stunned: false,
+                    spriteUrl: cfg.enemySprite || '',
+                    fx: []
                 },
                 logs: [`O confronto contra ${cfg.enemyName} (${cfg.enemyPower} CP) começou!`]
             };
             if (debuff) combatState.logs.push(`☠ Maldição ativa: ${debuff.name} (${debuff.desc}).`);
 
+            const pMeta = getSkillEffectMeta(combatState.player.skillEffect);
             document.getElementById('combat-title').textContent = cfg.title;
             document.getElementById('combat-subtitle').textContent = cfg.subtitle;
             document.getElementById('c-player-name').textContent = state.name;
+            document.getElementById('c-player-sub').textContent = `Técnica: ${pMeta.shortLabel}`;
             document.getElementById('c-enemy-name').textContent = cfg.enemyName;
+            document.getElementById('c-enemy-sub').textContent = `Técnica: ${cfg.enemySkill}`;
             document.getElementById('c-enemy-cp-tag').textContent = `${cfg.enemyPower} CP`;
             document.getElementById('c-skill-name').textContent = combatState.player.skillName;
             document.getElementById('c-skill-cost').textContent = `-${skillCost} Cosmo`;
 
+            const pImg = document.getElementById('c-player-sprite');
+            if (playerSpriteUrl) {
+                pImg.src = playerSpriteUrl;
+                pImg.classList.remove('hidden');
+                pImg.onerror = () => pImg.classList.add('hidden');
+            } else {
+                pImg.classList.add('hidden');
+            }
+
+            const eImg = document.getElementById('c-enemy-sprite');
+            if (cfg.enemySprite) {
+                eImg.src = cfg.enemySprite;
+                eImg.classList.remove('hidden');
+                eImg.onerror = () => eImg.classList.add('hidden');
+            } else {
+                eImg.classList.add('hidden');
+            }
+
+            document.getElementById('combat-step-banner').classList.add('hidden');
             document.getElementById('combat-actions').classList.remove('hidden');
             document.getElementById('combat-finish-wrap').classList.add('hidden');
             document.getElementById('combat-modal').classList.remove('hidden');
             updateCombatUI();
         }
 
-        function renderStatBoxes(containerId, effStats, baseStats, extraBuffFor = false, extraDebuffRes = false) {
+        function pushCombatFx(targetIsPlayer, cls, text) {
+            const actor = targetIsPlayer ? combatState.player : combatState.enemy;
+            actor.fx.push({ cls, text });
+            const boxId = targetIsPlayer ? 'combat-player-box' : 'combat-enemy-box';
+            const box = document.getElementById(boxId);
+            if (box) {
+                box.classList.remove('hit-flash', 'dodge-flash', 'cosmo-flash');
+                void box.offsetWidth;
+                if (cls === 'fx-dmg') box.classList.add('hit-flash');
+                else if (cls === 'fx-dodge') box.classList.add('dodge-flash');
+                else if (cls === 'fx-cosmo') box.classList.add('cosmo-flash');
+            }
+        }
+
+        function renderStatBoxes(containerId, effStats, baseStats, extraBuffFor = false, extraDebuffRes = false, atkDownActive = false) {
             const keys = [['for','FOR'],['cos','COS'],['vel','VEL'],['res','RES'],['sen','SEN']];
             document.getElementById(containerId).innerHTML = keys.map(([k, lbl]) => {
                 const eff = effStats[k];
                 const base = baseStats[k];
                 let cls = '';
-                if (eff < base || (k === 'res' && extraDebuffRes)) cls = 'stat-debuffed';
-                else if (eff > base || (k === 'for' && extraBuffFor)) cls = 'stat-buffed';
+                if (eff < base || (k === 'res' && extraDebuffRes) || ((k === 'for' || k === 'cos') && atkDownActive)) {
+                    cls = 'stat-debuffed';
+                } else if (eff > base || (k === 'for' && extraBuffFor)) {
+                    cls = 'stat-buffed';
+                }
                 return `<div class="c-stat-cell ${cls}"><span class="lbl">${lbl}</span><span class="val">${eff}</span></div>`;
             }).join('');
+        }
+
+        function renderFxStrip(containerId, fxList) {
+            document.getElementById(containerId).innerHTML = (fxList || [])
+                .map(item => `<span class="fx-tag ${item.cls}">${item.text}</span>`)
+                .join('');
         }
 
         function updateCombatUI() {
@@ -2373,7 +2736,7 @@
             const playerFaster = p.stats.vel >= e.stats.vel;
 
             document.getElementById('combat-turn-badge').textContent = `Turno ${combatState.turn}`;
-            document.getElementById('combat-speed-badge').textContent = playerFaster ? '⚡ Você age primeiro (VEL)' : '⚡ Inimigo age primeiro (VEL)';
+            document.getElementById('combat-speed-badge').textContent = playerFaster ? '⚡ Prioridade: Você (VEL)' : '⚡ Prioridade: Inimigo (VEL)';
             document.getElementById('miracle-banner').classList.toggle('hidden', !isMiracle);
             document.getElementById('combat-player-box').classList.toggle('miracle-active', isMiracle);
 
@@ -2388,33 +2751,50 @@
             document.getElementById('c-enemy-cosmo-text').textContent = `${e.cosmo}/${e.maxCosmo}`;
             document.getElementById('c-enemy-cosmo-bar').style.width = `${(e.cosmo / e.maxCosmo) * 100}%`;
 
-            // Atributos efetivos com destaque verde/vermelho
-            renderStatBoxes('c-player-stats', p.stats, p.baseStats, p.buffDamage || isMiracle, false);
-            renderStatBoxes('c-enemy-stats', e.stats, e.baseStats, e.buffDamage, e.defBreak > 0);
+            renderStatBoxes('c-player-stats', p.stats, p.baseStats, p.buffDamage || isMiracle, p.defBreak > 0, p.atkDownTurns > 0);
+            renderStatBoxes('c-enemy-stats', e.stats, e.baseStats, e.buffDamage, e.defBreak > 0, e.atkDownTurns > 0);
 
-            // Badges de Buffs e Debuffs do Jogador
+            renderFxStrip('c-player-fx', p.fx);
+            renderFxStrip('c-enemy-fx', e.fx);
+
             const pBadges = [];
             if (p.clothBuff) pBadges.push(`<span class="badge buff-badge">★ ${p.clothBuff.label}</span>`);
             if (combatState.resActive) pBadges.push(`<span class="badge resonance-badge">Ressonância (+10% Téc.)</span>`);
             if (p.buffDamage) pBadges.push(`<span class="badge buff-badge">Cosmo Elevado (+30%)</span>`);
+            if (p.defending) pBadges.push(`<span class="badge buff-badge">Defendendo (-55% Dano / +15% Esquiva)</span>`);
+            if (p.atkDownTurns > 0) pBadges.push(`<span class="badge debuff-badge">Ataque Reduzido (-25% ATK • ${p.atkDownTurns}t)</span>`);
+            if (p.defBreak > 0) pBadges.push(`<span class="badge debuff-badge">Defesa Quebrada (${p.defBreak}t)</span>`);
             if (combatState.debuff) pBadges.push(`<span class="badge debuff-badge">☠ ${combatState.debuff.name}: ${combatState.debuff.desc}</span>`);
             document.getElementById('c-player-badges').innerHTML = pBadges.join('');
 
-            // Badges do Inimigo
             const eBadges = [];
             if (e.buff) eBadges.push(`<span class="badge buff-badge">★ ${e.buff.label}</span>`);
             if (e.buffDamage) eBadges.push(`<span class="badge buff-badge">Cosmo Elevado (+30%)</span>`);
-            if (e.defBreak > 0) eBadges.push(`<span class="badge debuff-badge">Defesa Quebrada</span>`);
+            if (e.defending) eBadges.push(`<span class="badge buff-badge">Defendendo (-55% Dano / +15% Esquiva)</span>`);
+            if (e.atkDownTurns > 0) eBadges.push(`<span class="badge debuff-badge">Ataque Reduzido (-25% ATK • ${e.atkDownTurns}t)</span>`);
+            if (e.defBreak > 0) eBadges.push(`<span class="badge debuff-badge">Defesa Quebrada (${e.defBreak}t)</span>`);
             if (e.stunned) eBadges.push(`<span class="badge debuff-badge">Atordoado</span>`);
             document.getElementById('c-enemy-badges').innerHTML = eBadges.join('');
 
-            document.getElementById('btn-combat-skill').disabled = p.cosmo < combatState.skillCost;
+            const stepBanner = document.getElementById('combat-step-banner');
+            const actionsWrap = document.getElementById('combat-actions');
+            if (combatState.finished) {
+                stepBanner.classList.add('hidden');
+                actionsWrap.classList.add('hidden');
+            } else if (combatState.awaitingStep) {
+                stepBanner.classList.remove('hidden');
+                actionsWrap.classList.add('hidden');
+            } else {
+                stepBanner.classList.add('hidden');
+                actionsWrap.classList.remove('hidden');
+                document.getElementById('btn-combat-skill').disabled = p.cosmo < combatState.skillCost;
+            }
+
             const logEl = document.getElementById('combat-log');
             logEl.innerHTML = combatState.logs.map(l => `<div style="margin-bottom:4px;">${l}</div>`).join('');
             logEl.scrollTop = logEl.scrollHeight;
         }
 
-        // FÓRMULAS DE COMBATE EXATAS
         function calcDodgeChance(defVel, atkVel, dodgeBuffPct, isDefending) {
             const base = Math.max(0, Math.min(25, ((defVel - atkVel) / (atkVel + 100)) * 35));
             return base + dodgeBuffPct + (isDefending ? 15 : 0);
@@ -2425,39 +2805,35 @@
             return Math.min(0.95, base + critBuff + (isMiracle ? 0.15 : 0));
         }
 
-        function estimateDamage(atkStats, defStats, isSkill, defPen = 0) {
+        function estimateDamage(atkStats, defStats, isSkill, defPen = 0, atkDownActive = false) {
+            const atkMult = atkDownActive ? 0.75 : 1.0;
             const effRes = defStats.res * (1 - defPen);
             return isSkill
-                ? Math.max(15, (atkStats.cos * 2.35 + atkStats.for * 0.5) - (effRes * 0.45))
-                : Math.max(8, (atkStats.for * 1.45) - (effRes * 0.55));
+                ? Math.max(15, ((atkStats.cos * 2.35 + atkStats.for * 0.5) * atkMult) - (effRes * 0.45))
+                : Math.max(8, ((atkStats.for * 1.45) * atkMult) - (effRes * 0.55));
         }
 
-        // DECISÃO DA NOVA IA DO ADVERSÁRIO
         function decideEnemyAction() {
             const p = combatState.player;
             const e = combatState.enemy;
 
-            // 1. Checagem de K.O. (se puder finalizar, NUNCA defende)
-            const estNormal = estimateDamage(e.stats, p.stats, false) * (e.buffDamage ? 1.30 : 1);
-            const estSkill = estimateDamage(e.stats, p.stats, true) * (e.buffDamage ? 1.30 : 1);
+            const estNormal = estimateDamage(e.stats, p.stats, false, 0, e.atkDownTurns > 0) * (e.buffDamage ? 1.30 : 1);
+            const estSkill = estimateDamage(e.stats, p.stats, true, 0, e.atkDownTurns > 0) * (e.buffDamage ? 1.30 : 1);
             if (e.cosmo >= 50 && estSkill >= p.hp) return 'skill';
             if (estNormal >= p.hp) return 'attack';
 
-            // 2. Defesa/Esquiva da IA (somente se player.cosmo >= 50 e sem cooldown)
             if (p.cosmo >= 50 && e.defendCooldown === 0) {
                 const ratio = Math.min(1, (p.cosmo - 50) / 50);
-                const defendProb = 0.15 + ratio * 0.15; // 15% a 30%
+                const defendProb = 0.15 + ratio * 0.15;
                 if (Math.random() < defendProb) return 'defend';
             }
 
-            // 3. Se Cosmo >= 50: probabilidade crescente de usar Técnica Especial (45% a 85%)
             if (e.cosmo >= 50) {
                 const ratio = Math.min(1, (e.cosmo - 50) / 50);
                 const skillProb = 0.45 + ratio * 0.40;
                 return Math.random() < skillProb ? 'skill' : 'attack';
             }
 
-            // 4. Se Cosmo < 50: Atacar ou Concentrar Cosmo (+35), NUNCA se cosmo + 35 > 100
             if (e.cosmo + 35 <= 100 && Math.random() < 0.42) return 'burn';
             return 'attack';
         }
@@ -2466,10 +2842,12 @@
             const atk = isPlayer ? combatState.player : combatState.enemy;
             const def = isPlayer ? combatState.enemy : combatState.player;
             const atkName = isPlayer ? state.name : combatState.enemyName;
+            const defName = isPlayer ? combatState.enemyName : state.name;
             const db = combatState.debuff;
 
             if (!isPlayer && atk.stunned) {
                 atk.stunned = false;
+                pushCombatFx(false, 'fx-status', 'Perdeu Turno (Atordoado)');
                 combatState.logs.push(`${atkName} estava atordoado e perdeu o turno!`);
                 return;
             }
@@ -2483,43 +2861,52 @@
             if (sleepTurn) combatState.logs.push(`☠ ${db.name}: O sono profundo reduziu a eficácia da sua ação!`);
 
             if (action === 'defend') {
+                const prevCosmo = atk.cosmo;
                 const gain = Math.round(15 * cosmoGenMult) + (isMiracle ? 15 : 0);
                 atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
-                if (!isPlayer) atk.defendCooldown = 2; // Impede defender no próximo turno
-                combatState.logs.push(`${atkName} assumiu Postura Defensiva (-55% dano, +15% esquiva, +${gain} Cosmo).`);
+                const actualGain = atk.cosmo - prevCosmo;
+                if (!isPlayer) atk.defendCooldown = 2;
+                if (actualGain > 0) pushCombatFx(isPlayer, 'fx-cosmo', `+${actualGain} Cosmo`);
+                pushCombatFx(isPlayer, 'fx-mitigated', 'Postura Defensiva');
+                combatState.logs.push(`${atkName} assumiu Postura Defensiva (-55% dano, +15% esquiva, +${actualGain} Cosmo).`);
                 return;
             }
 
             if (action === 'burn') {
+                const prevCosmo = atk.cosmo;
                 const baseGain = isPlayer ? 40 : 35;
                 const gain = Math.round(baseGain * cosmoGenMult) + (isMiracle ? 15 : 0);
                 atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
+                const actualGain = atk.cosmo - prevCosmo;
                 atk.buffDamage = true;
-                combatState.logs.push(`${atkName} concentrou o Cosmo! (+${gain} Cosmo e +30% dano no próximo turno).`);
+                if (actualGain > 0) pushCombatFx(isPlayer, 'fx-cosmo', `+${actualGain} Cosmo`);
+                combatState.logs.push(`${atkName} concentrou o Cosmo! (+${actualGain} Cosmo e +30% dano no próximo turno).`);
                 return;
             }
 
-            // Ataque Normal ou Técnica Especial
             const isSkill = action === 'skill';
             if (isSkill) {
                 const cost = isPlayer ? combatState.skillCost : 50;
                 atk.cosmo = Math.max(0, atk.cosmo - cost);
+                pushCombatFx(isPlayer, 'fx-cosmo', `-${cost} Cosmo`);
             } else {
+                const prevCosmo = atk.cosmo;
                 const gain = Math.round(25 * cosmoGenMult) + (isMiracle ? 15 : 0);
                 atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
+                const actualGain = atk.cosmo - prevCosmo;
+                if (actualGain > 0) pushCombatFx(isPlayer, 'fx-cosmo', `+${actualGain} Cosmo`);
             }
 
-            // Checa Esquiva do Defensor
             const dodgeChance = calcDodgeChance(def.stats.vel, atk.stats.vel, defBuff?.type === 'dodge' ? defBuff.val : 0, def.defending);
             if (Math.random() * 100 < dodgeChance) {
                 atk.buffDamage = false;
-                combatState.logs.push(`💨 ${isPlayer ? combatState.enemyName : state.name} ESQUIVOU do golpe de ${atkName}!`);
+                pushCombatFx(!isPlayer, 'fx-dodge', 'Esquivou!');
+                combatState.logs.push(`💨 ${defName} ESQUIVOU do golpe de ${atkName}!`);
                 return;
             }
 
-            // Cálculo de Dano Base
             const defPen = (atkBuff?.type === 'defPen' ? atkBuff.val : 0) + (!isPlayer ? 0 : (def.defBreak > 0 ? 0.25 : 0));
-            let dmg = estimateDamage(atk.stats, def.stats, isSkill, defPen);
+            let dmg = estimateDamage(atk.stats, def.stats, isSkill, defPen, atk.atkDownTurns > 0);
             dmg *= (0.95 + Math.random() * 0.10) * actionMult;
 
             if (atk.buffDamage) dmg *= 1.30;
@@ -2529,20 +2916,23 @@
             if (!isSkill && atkBuff?.type === 'physDmg') dmg *= (1 + atkBuff.val);
             if (!isSkill && isPlayer && db?.physDmgPen) dmg *= (1 - db.physDmgPen);
 
-            // Crítico
             const critChance = calcCritChance(atk.stats.sen, atkBuff?.type === 'critChance' ? atkBuff.val : 0, isMiracle);
             const isCrit = Math.random() < critChance;
             if (isCrit) dmg *= (1.6 + (atkBuff?.type === 'critDmg' ? atkBuff.val : 0));
 
-            // Mitigações do Defensor
-            if (defBuff?.type === 'dmgReduce') dmg *= (1 - defBuff.val);
-            if (def.defending) dmg *= 0.45;
+            let wasReduced = false;
+            if (defBuff?.type === 'dmgReduce') { dmg *= (1 - defBuff.val); wasReduced = true; }
+            if (def.defending) { dmg *= 0.45; wasReduced = true; }
 
             dmg = Math.max(5, Math.round(dmg));
             def.hp -= dmg;
             atk.buffDamage = false;
 
-            // Drenagem de Vida
+            pushCombatFx(!isPlayer, 'fx-dmg', `-${dmg} HP${isCrit ? ' CRIT' : ''}`);
+            if (wasReduced) {
+                pushCombatFx(!isPlayer, 'fx-mitigated', 'Dano Reduzido');
+            }
+
             let healTxt = '';
             if (atkBuff?.type === 'lifesteal') {
                 const heal = Math.max(2, Math.round(dmg * atkBuff.val));
@@ -2550,14 +2940,23 @@
                 healTxt = ` (+${heal} HP drenado)`;
             }
 
-            // Efeito secundário de técnica do jogador
             let extra = '';
             if (isSkill && isPlayer) {
-                if (atk.skillEffect === 'break') { def.defBreak = 2; extra = ' Defesa quebrada!'; }
-                else if (atk.skillEffect === 'stun' && Math.random() < 0.40) { def.stunned = true; extra = ' Atordoado!'; }
+                if (atk.skillEffect === 'break') {
+                    def.defBreak = 2;
+                    extra = ' Defesa quebrada por 2 turnos!';
+                    pushCombatFx(!isPlayer, 'fx-status', 'Defesa Quebrada (2t)');
+                } else if (atk.skillEffect === 'stun' && Math.random() < 0.40) {
+                    def.stunned = true;
+                    extra = ' Atordoado!';
+                    pushCombatFx(!isPlayer, 'fx-status', 'Atordoado!');
+                } else if (atk.skillEffect === 'atkDown') {
+                    def.atkDownTurns = 2;
+                    extra = ' Ataque reduzido (-25% ATK) por 2 turnos!';
+                    pushCombatFx(!isPlayer, 'fx-status', 'ATK -25% (2t)');
+                }
             }
 
-            // Desgaste extra de armadura por golpe inimigo
             if (!isPlayer && db?.extraWear && state.equippedClothId && state.ownedCloths[state.equippedClothId]) {
                 state.ownedCloths[state.equippedClothId].durability = Math.max(0, state.ownedCloths[state.equippedClothId].durability - db.extraWear);
                 combatState.player.durability = state.ownedCloths[state.equippedClothId].durability;
@@ -2567,49 +2966,38 @@
             combatState.logs.push(`${isSkill ? '⚡ ' : ''}${atkName} usou ${moveName} causando ${dmg} de dano${isCrit ? ' (CRÍTICO!)' : ''}${def.defending ? ' (Defendido!)' : ''}${healTxt}.${extra}`);
         }
 
-        function combatAction(playerAction) {
-            if (!combatState || combatState.finished) return;
+        function finishTurnEndEffects() {
             const p = combatState.player;
             const e = combatState.enemy;
             const db = combatState.debuff;
 
-            if (playerAction === 'skill' && p.cosmo < combatState.skillCost) return;
-
-            const enemyAction = decideEnemyAction();
-
-            // Posturas defensivas ativam no início do turno antes de qualquer golpe
-            p.defending = (playerAction === 'defend');
-            e.defending = (enemyAction === 'defend');
-
-            // Prioridade de Turno pela Velocidade efetiva (VEL)
-            const order = (p.stats.vel >= e.stats.vel)
-                ? [{ isPlayer: true, action: playerAction }, { isPlayer: false, action: enemyAction }]
-                : [{ isPlayer: false, action: enemyAction }, { isPlayer: true, action: playerAction }];
-
-            for (const step of order) {
-                executeActorTurn(step.isPlayer, step.action);
-                if (e.hp <= 0) { endCombat(true); return; }
-                if (p.hp <= 0) { endCombat(false); return; }
-            }
-
-            // Efeitos de Fim de Turno (Buff de Cosmo da Armadura & Maldições da Sapuris)
             if (p.clothBuff?.type === 'cosmoRegen') {
+                const prev = p.cosmo;
                 p.cosmo = Math.min(p.maxCosmo, p.cosmo + p.clothBuff.val);
+                const diff = p.cosmo - prev;
+                if (diff > 0) pushCombatFx(true, 'fx-cosmo', `+${diff} Cosmo (Armadura)`);
             }
             if (db && p.hp > 0) {
                 if (db.hpDrainPct) {
                     const drain = Math.max(3, Math.round(p.maxHp * db.hpDrainPct));
                     p.hp -= drain;
+                    pushCombatFx(true, 'fx-dmg', `-${drain} HP (Maldição)`);
                     combatState.logs.push(`☠ ${db.name}: Você perdeu ${drain} HP pela maldição!`);
                 }
                 if (db.cosmoDrain) {
                     const lost = Math.min(p.cosmo, db.cosmoDrain);
                     p.cosmo -= lost;
-                    if (lost > 0) combatState.logs.push(`☠ ${db.name}: Drenou ${lost} de Cosmo!`);
+                    if (lost > 0) {
+                        pushCombatFx(true, 'fx-cosmo', `-${lost} Cosmo (Maldição)`);
+                        combatState.logs.push(`☠ ${db.name}: Drenou ${lost} de Cosmo!`);
+                    }
                 }
             }
 
+            if (p.defBreak > 0) p.defBreak -= 1;
             if (e.defBreak > 0) e.defBreak -= 1;
+            if (p.atkDownTurns > 0) p.atkDownTurns -= 1;
+            if (e.atkDownTurns > 0) e.atkDownTurns -= 1;
             if (e.defendCooldown > 0) e.defendCooldown -= 1;
             combatState.turn += 1;
 
@@ -2617,8 +3005,66 @@
             updateCombatUI();
         }
 
+        function advancePendingCombatStep() {
+            if (!combatState || combatState.finished) return;
+            const p = combatState.player;
+            const e = combatState.enemy;
+
+            if (combatState.pendingQueue.length > 0) {
+                const step = combatState.pendingQueue.shift();
+                executeActorTurn(step.isPlayer, step.action);
+                if (e.hp <= 0) { combatState.pendingQueue = []; combatState.awaitingStep = false; endCombat(true); return; }
+                if (p.hp <= 0) { combatState.pendingQueue = []; combatState.awaitingStep = false; endCombat(false); return; }
+
+                if (combatState.pendingQueue.length > 0) {
+                    const nextActorLabel = combatState.pendingQueue[0].isPlayer ? state.name : combatState.enemyName;
+                    document.getElementById('combat-step-text').textContent = `Aguardando próxima ação: ${nextActorLabel}`;
+                    combatState.awaitingStep = true;
+                    updateCombatUI();
+                    return;
+                }
+            }
+
+            combatState.awaitingStep = false;
+            finishTurnEndEffects();
+        }
+
+        function combatAction(playerAction) {
+            if (!combatState || combatState.finished || combatState.awaitingStep) return;
+            const p = combatState.player;
+            const e = combatState.enemy;
+
+            if (playerAction === 'skill' && p.cosmo < combatState.skillCost) return;
+
+            p.fx = [];
+            e.fx = [];
+
+            const enemyAction = decideEnemyAction();
+            p.defending = (playerAction === 'defend');
+            e.defending = (enemyAction === 'defend');
+
+            const order = (p.stats.vel >= e.stats.vel)
+                ? [{ isPlayer: true, action: playerAction }, { isPlayer: false, action: enemyAction }]
+                : [{ isPlayer: false, action: enemyAction }, { isPlayer: true, action: playerAction }];
+
+            const firstStep = order[0];
+            combatState.pendingQueue = [order[1]];
+            combatState.awaitingStep = true;
+
+            executeActorTurn(firstStep.isPlayer, firstStep.action);
+            if (e.hp <= 0) { combatState.pendingQueue = []; combatState.awaitingStep = false; endCombat(true); return; }
+            if (p.hp <= 0) { combatState.pendingQueue = []; combatState.awaitingStep = false; endCombat(false); return; }
+
+            const secondName = order[1].isPlayer ? state.name : combatState.enemyName;
+            document.getElementById('combat-step-text').textContent = `1ª etapa concluída. Próxima ação por prioridade: ${secondName}`;
+            updateCombatUI();
+        }
+
         function endCombat(victory) {
             combatState.finished = true;
+            combatState.awaitingStep = false;
+            combatState.pendingQueue = [];
+            document.getElementById('combat-step-banner').classList.add('hidden');
             document.getElementById('combat-actions').classList.add('hidden');
             document.getElementById('combat-finish-wrap').classList.remove('hidden');
 
@@ -2633,11 +3079,13 @@
                 if (combatState.type === 'mission') {
                     const m = combatState.mission;
                     const dust = randInt(m.stardust[0], m.stardust[1]);
-                    const ori = randInt(m.orichalcum[0], m.orichalcum[1]);
-                    state.stardust += dust; state.orichalcum += ori;
+                    const droppedOri = Math.random() < (m.orichalcumChance || 0) ? (m.orichalcumQty || 1) : 0;
+                    state.stardust += dust;
+                    state.orichalcum += droppedOri;
                     const k = ['for','cos','vel','res','sen'][randInt(0, 4)];
                     state.stats[k] += m.statGain;
-                    const msg = `VITÓRIA! +${dust} Pó Estelar, +${ori} Oricalco e +${m.statGain} ${k.toUpperCase()}.`;
+                    const oriMsg = droppedOri > 0 ? `+${droppedOri} Oricalco` : 'Sem drop de Oricalco';
+                    const msg = `VITÓRIA! +${dust} Pó Estelar, ${oriMsg} e +${m.statGain} ${k.toUpperCase()}.`;
                     combatState.logs.push(`🏆 ${msg}`); addLog(`Venceu ${m.name}: ${msg}`);
                 } else if (combatState.type === 'trial') {
                     const cloth = combatState.cloth;
