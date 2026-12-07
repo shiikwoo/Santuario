@@ -1,0 +1,2714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santuário: A Guerra Santa das 88 Constelações</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS & TEMA CÓSMICO
+           ===================================================================== */
+        :root {
+            --bg-deep: #050814;
+            --bg-panel: rgba(11, 17, 34, 0.88);
+            --bg-card: rgba(15, 23, 44, 0.90);
+            --border-subtle: rgba(148, 163, 184, 0.18);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --rank-color: #8ea4c8;
+            --rank-glow: rgba(142, 164, 200, 0.35);
+            --rank-bg: rgba(142, 164, 200, 0.14);
+            --gold: #f5c542;
+            --bronze: #cd7f32;
+            --silver: #cbd5e1;
+            --hades: #a855f7;
+            --hades-glow: rgba(168, 85, 247, 0.42);
+            --danger: #f43f5e;
+            --success: #10b981;
+            --cyan: #38bdf8;
+        }
+
+        body.rank-Aspirante { --rank-color: #8ea4c8; --rank-glow: rgba(142, 164, 200, 0.35); --rank-bg: rgba(142, 164, 200, 0.14); }
+        body.rank-Bronze    { --rank-color: #cd7f32; --rank-glow: rgba(205, 127, 50, 0.45); --rank-bg: rgba(205, 127, 50, 0.16); }
+        body.rank-Prata     { --rank-color: #cbd5e1; --rank-glow: rgba(203, 213, 225, 0.45); --rank-bg: rgba(203, 213, 225, 0.16); }
+        body.rank-Ouro      { --rank-color: #f5c542; --rank-glow: rgba(245, 197, 66, 0.55); --rank-bg: rgba(245, 197, 66, 0.16); }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.45;
+            background-image:
+                radial-gradient(circle at 12% 15%, rgba(30, 58, 138, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(88, 28, 135, 0.22) 0%, transparent 50%);
+        }
+
+        .starfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(1.5px 1.5px at 26% 62%, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1px 1px at 44% 20%, rgba(186,230,253,0.85), transparent),
+                radial-gradient(1.5px 1.5px at 66% 76%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1px 1px at 80% 12%, rgba(254,240,138,0.8), transparent),
+                radial-gradient(1px 1px at 92% 46%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1.5px 1.5px at 32% 88%, rgba(196,181,253,0.55), transparent),
+                radial-gradient(1px 1px at 70% 36%, rgba(255,255,255,0.45), transparent);
+            background-size: 360px 360px;
+            opacity: 0.7;
+        }
+
+        .font-epic { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.03em; }
+        .hidden { display: none !important; }
+
+        /* =====================================================================
+           LAYOUT & PAINÉIS
+           ===================================================================== */
+        .app-wrap {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 14px 48px;
+        }
+
+        .panel {
+            background: var(--bg-panel);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 14px;
+            padding: 14px;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .rank-border { border-color: var(--rank-color); box-shadow: 0 0 18px var(--rank-glow); }
+        .rank-text   { color: var(--rank-color); }
+        .rank-badge  { background: var(--rank-bg); color: var(--rank-color); border: 1px solid var(--rank-color); }
+
+        button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98));
+            color: #f1f5f9;
+        }
+        .btn:hover:not(:disabled) {
+            border-color: var(--rank-color);
+            box-shadow: 0 0 14px var(--rank-glow);
+            transform: translateY(-1px);
+        }
+        .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b, #facc15);
+            color: #090d16;
+            border: none;
+            font-weight: 700;
+        }
+        .btn-gold:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 0 18px rgba(245, 197, 66, 0.45); }
+
+        .btn-hades {
+            background: linear-gradient(135deg, rgba(107, 33, 168, 0.65), rgba(35, 10, 58, 0.95));
+            border: 1px solid rgba(192, 132, 252, 0.5);
+            color: #f3e8ff;
+        }
+        .btn-hades:hover:not(:disabled) {
+            border-color: #e879f9;
+            box-shadow: 0 0 16px var(--hades-glow);
+        }
+
+        .btn-danger {
+            background: rgba(136, 19, 55, 0.55);
+            border: 1px solid rgba(244, 63, 94, 0.5);
+            color: #fecdd3;
+        }
+
+        /* Badges & Elementos */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .el-Fogo  { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+        .el-Terra { background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+        .el-Ar    { background: rgba(6, 182, 212, 0.15); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.45); }
+        .el-Água  { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45); }
+
+        .buff-badge {
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.45);
+        }
+        .debuff-badge {
+            background: rgba(244, 63, 94, 0.18);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.5);
+        }
+
+        .resonance-badge {
+            background: linear-gradient(135deg, rgba(245, 197, 66, 0.22), rgba(251, 146, 60, 0.22));
+            border: 1px solid rgba(245, 197, 66, 0.75);
+            color: #fde68a;
+            box-shadow: 0 0 12px rgba(245, 197, 66, 0.35);
+            animation: pulseGlow 2.4s infinite ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 8px rgba(245, 197, 66, 0.28); }
+            50% { box-shadow: 0 0 18px rgba(245, 197, 66, 0.75); }
+        }
+
+        /* Barras de Progresso */
+        .bar-track {
+            width: 100%;
+            height: 8px;
+            background: #1e293b;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+        }
+        .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+        .ico { width: 15px; height: 15px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+
+        /* =====================================================================
+           HEADER & NAVEGAÇÃO
+           ===================================================================== */
+        .hud-header { padding: 16px; margin-bottom: 14px; }
+        .hud-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+        .hud-identity { display: flex; align-items: center; gap: 12px; }
+        .hud-emblem {
+            width: 48px; height: 48px; border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+        .hud-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--text-muted); }
+        .hud-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+        .resource-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 11px;
+            padding: 6px 10px;
+            font-size: 12px; font-weight: 700;
+        }
+
+        .hud-goals {
+            margin-top: 12px; padding-top: 12px;
+            border-top: 1px solid rgba(148, 163, 184, 0.14);
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;
+            font-size: 12px;
+        }
+        .goal-box {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            border-radius: 11px;
+            padding: 8px 12px;
+        }
+
+        .nav-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            padding: 6px;
+            margin-bottom: 16px;
+        }
+        .tab-btn {
+            padding: 10px 8px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .tab-btn:hover { color: #f8fafc; background: rgba(255,255,255,0.04); }
+        .tab-btn.active {
+            background: var(--rank-bg);
+            color: var(--rank-color);
+            border-bottom: 2px solid var(--rank-color);
+        }
+
+        /* Grids Responsivos */
+        .grid-sanctuary { display: grid; grid-template-columns: 5fr 7fr; gap: 16px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+        /* Composição de Poder */
+        .cp-breakdown {
+            background: rgba(8, 13, 28, 0.85);
+            border: 1px solid rgba(245, 197, 66, 0.28);
+            border-radius: 13px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+        .cp-row {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 12px; padding: 4px 0;
+            border-bottom: 1px dashed rgba(148, 163, 184, 0.12);
+        }
+        .cp-row:last-child { border-bottom: none; }
+
+        /* Masmorra de Hades */
+        .dungeon-hero {
+            background: linear-gradient(135deg, rgba(59, 7, 100, 0.55), rgba(15, 23, 42, 0.92));
+            border: 1px solid rgba(192, 132, 252, 0.5);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .debuff-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(159, 18, 57, 0.28);
+            border: 1px solid rgba(244, 63, 94, 0.55);
+            color: #fda4af;
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Combate: Grid de Atributos nos Cards */
+        .combat-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(148, 163, 184, 0.15);
+        }
+        .c-stat-cell {
+            background: rgba(5, 8, 20, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 8px;
+            padding: 5px 2px;
+            text-align: center;
+        }
+        .c-stat-cell .lbl { font-size: 9px; color: var(--text-muted); font-weight: 700; display: block; }
+        .c-stat-cell .val { font-size: 12px; font-weight: 700; color: #f8fafc; }
+        .c-stat-cell.stat-buffed { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.12); }
+        .c-stat-cell.stat-buffed .val { color: #4ade80; }
+        .c-stat-cell.stat-debuffed { border-color: rgba(244, 63, 94, 0.6); background: rgba(244, 63, 94, 0.14); }
+        .c-stat-cell.stat-debuffed .val { color: #fb7185; }
+
+        .combat-badges-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        /* Inputs e Modais */
+        .input-dark {
+            width: 100%;
+            background: rgba(9, 14, 28, 0.95);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 11px;
+            padding: 10px 12px;
+            color: #f1f5f9;
+            font-size: 13px;
+            outline: none;
+        }
+        .input-dark:focus { border-color: var(--gold); }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(3, 6, 16, 0.88);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+        .modal-box {
+            width: 100%;
+            max-width: 720px;
+            max-height: 94vh;
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px; right: 14px;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: rgba(30, 41, 59, 0.9);
+            color: #cbd5e1;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+        }
+        .modal-close:hover { background: rgba(51, 65, 85, 1); color: #fff; }
+
+        /* Toasts */
+        #toast-container {
+            position: fixed;
+            bottom: 16px; right: 16px;
+            z-index: 80;
+            display: flex; flex-direction: column; gap: 8px;
+            max-width: 340px; width: calc(100% - 32px);
+            pointer-events: none;
+        }
+        .toast {
+            pointer-events: auto;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 12px; font-weight: 500;
+            background: rgba(10, 15, 30, 0.96);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transition: opacity 0.3s;
+        }
+
+        .scroll-box { max-height: 220px; overflow-y: auto; padding-right: 4px; }
+        .scroll-tall { max-height: 58vh; overflow-y: auto; padding-right: 4px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #050814; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+
+        .miracle-active {
+            border-color: var(--gold) !important;
+            box-shadow: 0 0 22px rgba(245, 197, 66, 0.55) !important;
+        }
+
+        .creation-wrap {
+            position: relative; z-index: 10;
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-sanctuary, .grid-3 { grid-template-columns: 1fr; }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .nav-bar { grid-template-columns: repeat(2, 1fr); }
+            .nav-bar .tab-btn:last-child { grid-column: span 2; }
+            .grid-2, .grid-4 { grid-template-columns: 1fr; }
+            .hud-top { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body class="rank-Aspirante">
+    <div class="starfield"></div>
+    <div id="toast-container"></div>
+
+    <!-- =======================================================================
+         TELA DE CRIAÇÃO DO CAVALEIRO
+         ======================================================================= -->
+    <div id="creation-screen" class="creation-wrap hidden">
+        <div class="panel" style="max-width: 680px; width: 100%; padding: 26px;">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h1 class="font-epic" style="font-size: 28px; color: var(--gold);">SANTUÁRIO</h1>
+                <p style="font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px;">
+                    A Guerra Santa das 88 Constelações
+                </p>
+                <p style="font-size: 13px; color: #cbd5e1; margin-top: 10px;">
+                    Evolua de Aspirante até conquistar a <strong style="color: var(--gold);">Armadura de Ouro do seu Signo</strong> e derrote os <strong style="color: #d8b4fe;">112 Inimigos do Exército de Hades</strong> em uma masmorra sequencial desafiadora.
+                </p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div>
+                    <label for="input-knight-name" style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">Nome do Cavaleiro</label>
+                    <input type="text" id="input-knight-name" class="input-dark" maxlength="24" placeholder="Ex: Tenma, Regulus, Lyra...">
+                </div>
+
+                <div>
+                    <label style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">Signo Guardião (Define seu Elemento e Armadura de Ouro Destinada)</label>
+                    <div id="zodiac-grid" class="grid-4" style="gap: 8px;"></div>
+                </div>
+
+                <div id="zodiac-preview" class="card" style="font-size: 12px;"></div>
+
+                <button onclick="startNewJourney()" class="btn btn-gold" style="width: 100%; padding: 13px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;">
+                    Despertar o Cosmo e Iniciar Jornada
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         INTERFACE PRINCIPAL DO JOGO
+         ======================================================================= -->
+    <div id="game-app" class="app-wrap hidden">
+        <header class="panel hud-header rank-border">
+            <div class="hud-top">
+                <div class="hud-identity">
+                    <div class="hud-emblem rank-badge" id="hud-emblem">★</div>
+                    <div>
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+                            <h1 id="hud-name" class="font-epic" style="font-size: 19px; color: #fff;">Cavaleiro</h1>
+                            <span id="hud-rank" class="badge rank-badge">Aspirante</span>
+                            <span id="hud-sign-el" class="badge el-Fogo">Fogo</span>
+                            <span class="badge" style="background: rgba(30,41,59,0.9); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25);">
+                                Dia <strong id="hud-day" style="color: var(--gold); margin-left: 3px;">1</strong>
+                            </span>
+                        </div>
+                        <div class="hud-meta">
+                            <span>Signo: <strong id="hud-sign" style="color: #f1f5f9;">-</strong></span>
+                            <span>Armadura: <strong id="hud-cloth" class="rank-text">Nenhuma</strong></span>
+                            <span>Poder Total: <strong id="hud-cp" style="color: var(--gold);">50 CP</strong></span>
+                            <span id="hud-resonance-badge" class="badge resonance-badge hidden">Ressonância Elemental</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-right">
+                    <div style="min-width: 135px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                            <span style="color: var(--text-muted); text-transform: uppercase;">Vigor Diário</span>
+                            <strong id="hud-vigor-text" style="color: #6ee7b7;">100/100</strong>
+                        </div>
+                        <div class="bar-track">
+                            <div id="hud-vigor-bar" class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #10b981, #2dd4bf);"></div>
+                        </div>
+                    </div>
+
+                    <div class="resource-pill" title="Pó Estelar (Reparo de Armadura em Jamiel)">
+                        <span id="hud-stardust-icon"></span>
+                        <span id="hud-stardust" style="color: #7dd3fc;">0</span>
+                    </div>
+                    <div class="resource-pill" title="Oricalco (Aprimoramento de Armadura em Jamiel)">
+                        <span id="hud-orichalcum-icon"></span>
+                        <span id="hud-orichalcum" style="color: #c4b5fd;">0</span>
+                    </div>
+
+                    <button onclick="restAdvanceDay()" class="btn" style="color: #c7d2fe;">
+                        ☽ Descansar
+                    </button>
+                </div>
+            </div>
+
+            <div class="hud-goals">
+                <div class="goal-box">
+                    <span><strong style="color: var(--gold);">Meta 1:</strong> <span id="goal-gold-text">Armadura de Ouro</span></span>
+                    <strong id="goal-gold-status" style="color: var(--gold);">Em andamento</strong>
+                </div>
+                <div class="goal-box">
+                    <span><strong style="color: #c084fc;">Meta 2:</strong> Destruir Exército de Hades</span>
+                    <strong id="goal-hades-status" style="color: #d8b4fe;">0 / 112 Derrotados</strong>
+                </div>
+            </div>
+        </header>
+
+        <nav class="panel nav-bar">
+            <button onclick="switchTab('sanctuary')" id="tab-sanctuary" class="tab-btn active">Perfil & Treino</button>
+            <button onclick="switchTab('armors')" id="tab-armors" class="tab-btn">Armaduras & Desafios</button>
+            <button onclick="switchTab('hades')" id="tab-hades" class="tab-btn" style="color: #d8b4fe;">Guerra Santa</button>
+            <button onclick="switchTab('encyclopedia')" id="tab-encyclopedia" class="tab-btn">Enciclopédia</button>
+            <button onclick="switchTab('jamiel')" id="tab-jamiel" class="tab-btn">Jamiel & Save</button>
+        </nav>
+
+        <main>
+            <!-- ABA 1: PERFIL & TREINO -->
+            <section id="view-sanctuary" class="grid-sanctuary">
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div class="panel" style="padding: 18px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <h2 class="font-epic" style="font-size: 16px;">Perfil & Composição de Poder</h2>
+                            <span id="speed-milestone" class="badge" style="background: rgba(99,102,241,0.18); color: #a5b4fc; border: 1px solid rgba(129,140,248,0.35);">Sub-sônico</span>
+                        </div>
+
+                        <div id="cp-breakdown-card" class="cp-breakdown"></div>
+                        <div id="stats-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                        <div id="equipped-cloth-panel" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(148,163,184,0.15);"></div>
+                    </div>
+
+                    <div class="panel" style="padding: 16px;">
+                        <h3 class="font-epic" style="font-size: 14px; margin-bottom: 10px; color: var(--gold);">Crônicas do Santuário</h3>
+                        <div id="sanctuary-log" class="scroll-box" style="font-size: 12px; color: #cbd5e1;"></div>
+                    </div>
+                </div>
+
+                <div class="panel" style="padding: 18px;">
+                    <div style="margin-bottom: 14px;">
+                        <h2 class="font-epic" style="font-size: 16px;">Treinamento Estratégico</h2>
+                        <p id="training-tier-hint" style="font-size: 12px; color: var(--text-muted); margin-top: 3px;"></p>
+                    </div>
+                    <div id="training-grid" class="grid-2"></div>
+                </div>
+            </section>
+
+            <!-- ABA 2: ARMADURAS & DESAFIOS -->
+            <section id="view-armors" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
+                <div id="destiny-banner" class="panel" style="padding: 18px; border-color: rgba(245,197,66,0.45);"></div>
+
+                <div class="panel" style="padding: 18px;">
+                    <h2 class="font-epic" style="font-size: 17px; color: var(--gold); margin-bottom: 4px;">Conquista de Armaduras (Portões de Patente)</h2>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+                        Todas as armaduras do mesmo Tier têm o mesmo CP Base (Bronze 40 • Prata 160 • Ouro 420), mas cada uma oferece um <strong>Buff Único de Combate</strong>. Armaduras do elemento do seu Signo ativam a <strong>Ressonância Elemental (+15% CP da Armadura)</strong>.
+                    </p>
+                    <div id="trials-grid" class="grid-3"></div>
+                </div>
+
+                <div class="panel" style="padding: 18px;">
+                    <h2 class="font-epic" style="font-size: 16px; margin-bottom: 4px;">Desafios Iniciais do Santuário (Aspirante)</h2>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+                        Enfrente adversários graduais (15 Vigor) para ganhar atributos, Pó Estelar e Oricalco antes de conquistar sua Armadura de Bronze.
+                    </p>
+                    <div id="missions-grid" class="grid-3"></div>
+                </div>
+            </section>
+
+            <!-- ABA 3: GUERRA SANTA -->
+            <section id="view-hades" class="hidden">
+                <div id="hades-locked-panel" class="panel hidden" style="padding: 32px; text-align: center; border-color: rgba(168,85,247,0.4);">
+                    <div style="font-size: 36px; margin-bottom: 10px;">🔒</div>
+                    <h2 class="font-epic" style="font-size: 20px; color: #fff; margin-bottom: 8px;">A Guerra Santa Ainda Não Começou</h2>
+                    <p style="font-size: 13px; color: #cbd5e1; max-width: 500px; margin: 0 auto 18px;">
+                        Conquiste sua primeira <strong>Armadura de Bronze</strong> na aba Armaduras & Desafios para liberar o Tier Bronze da Masmorra de Hades (#112 ao #53).
+                    </p>
+                    <button onclick="switchTab('armors')" class="btn btn-gold">Ir para Armaduras & Desafios</button>
+                </div>
+
+                <div id="hades-active-panel" class="hidden">
+                    <div id="dungeon-current-card" class="dungeon-hero"></div>
+
+                    <div class="panel" style="padding: 18px;">
+                        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+                            <div>
+                                <h2 class="font-epic" style="font-size: 16px; color: #d8b4fe;">Masmorra do Exército de Hades</h2>
+                                <p style="font-size: 12px; color: var(--text-muted);">Os 112 inimigos são liberados um a um do #112 ao #1. Clique em qualquer espectro para abrir seu card.</p>
+                            </div>
+                            <div id="hades-tier-filters" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                        </div>
+                        <div id="hades-grid" class="grid-3 scroll-tall"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABA 4: ENCICLOPÉDIA -->
+            <section id="view-encyclopedia" class="hidden">
+                <div class="panel" style="padding: 18px;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(148,163,184,0.15);">
+                        <div>
+                            <h2 class="font-epic" style="font-size: 17px;">Enciclopédia do Santuário & Submundo</h2>
+                            <p style="font-size: 12px; color: var(--text-muted);">Clique em qualquer Cavaleiro ou Espectro para visualizar o card completo.</p>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button onclick="setEncSubTab('knights')" id="enc-tab-knights" class="btn">88 Cavaleiros</button>
+                            <button onclick="setEncSubTab('specters')" id="enc-tab-specters" class="btn">112 Espectros</button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                        <input type="text" id="enc-search" class="input-dark" style="flex: 1; min-width: 220px;" oninput="renderEncyclopedia()" placeholder="Buscar por nome, constelação, estrela ou sapuris...">
+                        <div id="enc-filters" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+                    </div>
+
+                    <div id="enc-grid" class="grid-3 scroll-tall"></div>
+                </div>
+            </section>
+
+            <!-- ABA 5: JAMIEL & SAVE -->
+            <section id="view-jamiel" class="hidden grid-2">
+                <div class="panel" style="padding: 18px;">
+                    <h2 class="font-epic" style="font-size: 17px; color: var(--cyan); margin-bottom: 4px;">Oficina de Mu em Jamiel</h2>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
+                        O poder da armadura é <strong>100% proporcional à durabilidade</strong>. Custo por +1%: <strong>Bronze = 2</strong>, <strong>Prata = 5</strong>, <strong>Ouro = 10</strong> Pó Estelar. Aprimoramento com Oricalco concede +10% CP por nível (até +5).
+                    </p>
+                    <div id="jamiel-content"></div>
+                </div>
+
+                <div class="panel" style="padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+                    <div>
+                        <h2 class="font-epic" style="font-size: 17px; margin-bottom: 4px;">Sistema & Salvamento</h2>
+                        <p style="font-size: 12px; color: var(--text-muted);">Progresso salvo automaticamente no navegador. Exporte o JSON para transferir de dispositivo.</p>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <button onclick="exportSave()" class="btn" style="color: #7dd3fc;">Exportar Save (Copiar JSON)</button>
+                        <button onclick="toggleImportBox()" class="btn" style="color: var(--gold);">Importar Save</button>
+                    </div>
+                    <div id="import-box" class="hidden" style="display: flex; flex-direction: column; gap: 8px;">
+                        <textarea id="import-textarea" class="input-dark" rows="4" placeholder="Cole o JSON do save aqui..."></textarea>
+                        <button onclick="importSave()" class="btn btn-gold" style="align-self: flex-start;">Confirmar Importação</button>
+                    </div>
+                    <div style="padding-top: 12px; border-top: 1px solid rgba(148,163,184,0.15);">
+                        <button onclick="document.getElementById('reset-modal').classList.remove('hidden')" class="btn btn-danger">Reiniciar Jornada</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- =======================================================================
+         MODAL DE CARD DETALHADO (CAVALEIRO / ESPECTRO)
+         ======================================================================= -->
+    <div id="profile-modal" class="modal-backdrop hidden">
+        <div id="profile-modal-box" class="panel modal-box">
+            <button onclick="closeProfileModal()" class="modal-close">✕</button>
+            <div id="profile-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL DE COMBATE TÁTICO REPAGINADO
+         Ordem: 1) Cards Topo (HP/Cosmo/Atributos/Buffs/Debuffs) -> 2) Ações -> 3) Log Rodapé
+         ======================================================================= -->
+    <div id="combat-modal" class="modal-backdrop hidden">
+        <div class="panel modal-box" style="max-width: 820px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid rgba(148,163,184,0.16);">
+                <div>
+                    <div id="combat-subtitle" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-weight: 700;">Combate Tático</div>
+                    <h2 id="combat-title" class="font-epic" style="font-size: 18px; color: #fff;">Arena</h2>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span id="combat-speed-badge" class="badge" style="background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4);">Prioridade VEL</span>
+                    <span id="combat-turn-badge" class="badge" style="background: #1e293b; color: #cbd5e1;">Turno 1</span>
+                </div>
+            </div>
+
+            <!-- Banner Milagre do 7º Sentido -->
+            <div id="miracle-banner" class="hidden" style="margin-bottom: 10px; padding: 7px 12px; border-radius: 10px; background: rgba(245,197,66,0.16); border: 1px solid rgba(245,197,66,0.65); text-align: center; font-size: 12px; font-weight: 700; color: #fde047;">
+                ★ MILAGRE DO 7º SENTIDO ATIVO! (+20% Dano, +15% Crítico e +15 Cosmo/turno)
+            </div>
+
+            <!-- 1) TOPO: CARDS LADO A LADO (JOGADOR VS ADVERSÁRIO) -->
+            <div class="grid-2" style="margin-bottom: 12px;">
+                <!-- Card Jogador -->
+                <div id="combat-player-box" class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong id="c-player-name" style="font-size: 14px; color: #fff;">Você</strong>
+                        <span id="c-player-dur" style="font-size: 11px; color: #7dd3fc; font-weight: 600;"></span>
+                    </div>
+                    <div style="margin-bottom: 7px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 2px;">
+                            <span style="color: var(--text-muted);">HP</span>
+                            <strong id="c-player-hp-text" style="color: #6ee7b7;">100/100</strong>
+                        </div>
+                        <div class="bar-track"><div id="c-player-hp-bar" class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #10b981, #4ade80);"></div></div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 2px;">
+                            <span style="color: var(--text-muted);">Cosmo</span>
+                            <strong id="c-player-cosmo-text" style="color: #7dd3fc;">0/100</strong>
+                        </div>
+                        <div class="bar-track"><div id="c-player-cosmo-bar" class="bar-fill" style="width: 0%; background: linear-gradient(90deg, #0284c7, #38bdf8);"></div></div>
+                    </div>
+                    <!-- 5 Atributos Efetivos -->
+                    <div id="c-player-stats" class="combat-stats-grid"></div>
+                    <!-- Buffs & Debuffs Ativos -->
+                    <div id="c-player-badges" class="combat-badges-wrap"></div>
+                </div>
+
+                <!-- Card Adversário -->
+                <div class="card" style="border-color: rgba(244,63,94,0.35);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong id="c-enemy-name" style="font-size: 14px; color: #fecdd3;">Oponente</strong>
+                        <span id="c-enemy-cp-tag" style="font-size: 11px; color: var(--gold); font-weight: 700;"></span>
+                    </div>
+                    <div style="margin-bottom: 7px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 2px;">
+                            <span style="color: var(--text-muted);">HP</span>
+                            <strong id="c-enemy-hp-text" style="color: #fda4af;">100/100</strong>
+                        </div>
+                        <div class="bar-track"><div id="c-enemy-hp-bar" class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #e11d48, #fb7185);"></div></div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 2px;">
+                            <span style="color: var(--text-muted);">Cosmo</span>
+                            <strong id="c-enemy-cosmo-text" style="color: #d8b4fe;">0/100</strong>
+                        </div>
+                        <div class="bar-track"><div id="c-enemy-cosmo-bar" class="bar-fill" style="width: 0%; background: linear-gradient(90deg, #9333ea, #e879f9);"></div></div>
+                    </div>
+                    <!-- 5 Atributos Efetivos do Inimigo -->
+                    <div id="c-enemy-stats" class="combat-stats-grid"></div>
+                    <!-- Buffs / Maldições / Status do Inimigo -->
+                    <div id="c-enemy-badges" class="combat-badges-wrap"></div>
+                </div>
+            </div>
+
+            <!-- 2) MEIO: BOTÕES DE AÇÃO DO JOGADOR -->
+            <div id="combat-actions" class="grid-2" style="gap: 10px; margin-bottom: 12px;">
+                <button onclick="combatAction('attack')" class="btn" style="flex-direction: column; align-items: flex-start; padding: 11px 14px;">
+                    <div style="width: 100%; display: flex; justify-content: space-between;">
+                        <strong>Atacar (Golpe Físico)</strong>
+                        <span style="color: #7dd3fc;">+25 Cosmo</span>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Golpe direto baseado em FOR.</span>
+                </button>
+                <button onclick="combatAction('burn')" class="btn" style="flex-direction: column; align-items: flex-start; padding: 11px 14px;">
+                    <div style="width: 100%; display: flex; justify-content: space-between;">
+                        <strong>Queimar o Cosmo</strong>
+                        <span style="color: #7dd3fc;">+40 Cosmo</span>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Concentra energia (+30% dano no próximo turno).</span>
+                </button>
+                <button id="btn-combat-skill" onclick="combatAction('skill')" class="btn" style="flex-direction: column; align-items: flex-start; padding: 11px 14px;">
+                    <div style="width: 100%; display: flex; justify-content: space-between;">
+                        <strong id="c-skill-name" style="color: var(--gold);">Meteoro Básico</strong>
+                        <span id="c-skill-cost" style="color: #fda4af;">-50 Cosmo</span>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Técnica especial baseada em COS e FOR.</span>
+                </button>
+                <button onclick="combatAction('defend')" class="btn" style="flex-direction: column; align-items: flex-start; padding: 11px 14px;">
+                    <div style="width: 100%; display: flex; justify-content: space-between;">
+                        <strong>Defender / Esquivar</strong>
+                        <span style="color: #7dd3fc;">+15 Cosmo</span>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Ativa primeiro: -55% dano recebido e +15% esquiva.</span>
+                </button>
+            </div>
+
+            <div id="combat-finish-wrap" class="hidden" style="text-align: center; margin-bottom: 12px;">
+                <button onclick="closeCombatModal()" class="btn btn-gold" style="padding: 11px 26px; font-size: 13px;">Retornar ao Santuário</button>
+            </div>
+
+            <!-- 3) FINAL DA PÁGINA: LOG DE BATALHA -->
+            <div>
+                <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 4px; font-weight: 700;">Registro de Combate</div>
+                <div id="combat-log" class="card scroll-box" style="height: 125px; font-size: 12px; background: rgba(5,8,20,0.92);"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE EVENTO ALEATÓRIO -->
+    <div id="event-modal" class="modal-backdrop hidden">
+        <div class="panel modal-box" style="max-width: 500px; border-color: rgba(129,140,248,0.45);">
+            <div style="font-size: 11px; text-transform: uppercase; color: #a5b4fc; font-weight: 700;">Evento do Santuário</div>
+            <h3 id="event-title" class="font-epic" style="font-size: 18px; margin: 4px 0 10px;">Evento</h3>
+            <p id="event-desc" style="font-size: 13px; color: #cbd5e1; margin-bottom: 16px;"></p>
+            <div id="event-choices" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CELEBRAÇÃO -->
+    <div id="celebration-modal" class="modal-backdrop hidden">
+        <div class="panel modal-box" style="max-width: 440px; text-align: center; border: 2px solid rgba(245,197,66,0.75);">
+            <div style="font-size: 40px; margin-bottom: 8px;">👑</div>
+            <div id="celeb-kicker" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); font-weight: 700;">Conquista!</div>
+            <h2 id="celeb-title" class="font-epic" style="font-size: 22px; margin: 8px 0;">Armadura Conquistada</h2>
+            <p id="celeb-desc" style="font-size: 13px; color: #cbd5e1; margin-bottom: 20px;"></p>
+            <button onclick="document.getElementById('celebration-modal').classList.add('hidden')" class="btn btn-gold" style="width: 100%; padding: 12px;">Continuar Jornada</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE RESET -->
+    <div id="reset-modal" class="modal-backdrop hidden">
+        <div class="panel modal-box" style="max-width: 380px; text-align: center; border-color: rgba(244,63,94,0.5);">
+            <h3 class="font-epic" style="font-size: 18px; margin-bottom: 8px;">Reiniciar Jornada?</h3>
+            <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 18px;">Todo o progresso salvo localmente será apagado permanentemente.</p>
+            <div style="display: flex; justify-content: center; gap: 10px;">
+                <button onclick="document.getElementById('reset-modal').classList.add('hidden')" class="btn">Cancelar</button>
+                <button onclick="confirmResetJourney()" class="btn btn-danger">Sim, Reiniciar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. ÍCONES SVG INLINE (PÓ ESTELAR & ORICALCO)
+           ========================================================================== */
+        const ICON_STARDUST = `<svg class="ico" viewBox="0 0 24 24" fill="none" aria-label="Pó Estelar">
+            <defs><linearGradient id="sdG" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#fde047"/></linearGradient></defs>
+            <path d="M12 2L14.3 8.7L21 11L14.3 13.3L12 20L9.7 13.3L3 11L9.7 8.7L12 2Z" fill="url(#sdG)"/>
+            <circle cx="19" cy="5" r="1.6" fill="#fde047"/><circle cx="5.5" cy="18.5" r="1.3" fill="#7dd3fc"/>
+        </svg>`;
+
+        const ICON_ORICHALCUM = `<svg class="ico" viewBox="0 0 24 24" fill="none" aria-label="Oricalco">
+            <defs><linearGradient id="orG" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+            <polygon points="12,2 20,8 17,21 7,21 4,8" fill="url(#orG)" stroke="#e9d5ff" stroke-width="1.2"/>
+            <polyline points="4,8 12,11 20,8" stroke="#f3e8ff" stroke-width="1" fill="none"/>
+            <line x1="12" y1="11" x2="12" y2="21" stroke="#f3e8ff" stroke-width="1"/>
+        </svg>`;
+
+        /* ==========================================================================
+           2. SIGNOS ZODIACAIS & DISTRIBUIÇÃO ELEMENTAL
+           ========================================================================== */
+        const ZODIAC_SIGNS = [
+            { id: 'aries',       name: 'Áries',       element: 'Fogo',  bonusText: '+3 COS, +2 SEN', bonus: { for: 0, cos: 3, vel: 0, res: 0, sen: 2 } },
+            { id: 'touro',       name: 'Touro',       element: 'Terra', bonusText: '+3 FOR, +2 RES', bonus: { for: 3, cos: 0, vel: 0, res: 2, sen: 0 } },
+            { id: 'gemeos',      name: 'Gêmeos',      element: 'Ar',    bonusText: '+3 COS, +2 VEL', bonus: { for: 0, cos: 3, vel: 2, res: 0, sen: 0 } },
+            { id: 'cancer',      name: 'Câncer',      element: 'Água',  bonusText: '+3 SEN, +2 COS', bonus: { for: 0, cos: 2, vel: 0, res: 0, sen: 3 } },
+            { id: 'leao',        name: 'Leão',        element: 'Fogo',  bonusText: '+3 VEL, +2 FOR', bonus: { for: 2, cos: 0, vel: 3, res: 0, sen: 0 } },
+            { id: 'virgem',      name: 'Virgem',      element: 'Terra', bonusText: '+3 SEN, +2 COS', bonus: { for: 0, cos: 2, vel: 0, res: 0, sen: 3 } },
+            { id: 'libra',       name: 'Libra',       element: 'Ar',    bonusText: '+1 em todos',    bonus: { for: 1, cos: 1, vel: 1, res: 1, sen: 1 } },
+            { id: 'escorpiao',   name: 'Escorpião',   element: 'Água',  bonusText: '+3 VEL, +2 SEN', bonus: { for: 0, cos: 0, vel: 3, res: 0, sen: 2 } },
+            { id: 'sagitario',   name: 'Sagitário',   element: 'Fogo',  bonusText: '+2 FOR, +2 COS, +1 VEL', bonus: { for: 2, cos: 2, vel: 1, res: 0, sen: 0 } },
+            { id: 'capricornio', name: 'Capricórnio', element: 'Terra', bonusText: '+3 FOR, +2 VEL', bonus: { for: 3, cos: 0, vel: 2, res: 0, sen: 0 } },
+            { id: 'aquario',     name: 'Aquário',     element: 'Ar',    bonusText: '+3 COS, +2 RES', bonus: { for: 0, cos: 3, vel: 0, res: 2, sen: 0 } },
+            { id: 'peixes',      name: 'Peixes',      element: 'Água',  bonusText: '+2 COS, +2 VEL, +1 SEN', bonus: { for: 0, cos: 2, vel: 2, res: 0, sen: 1 } }
+        ];
+
+        const EL_WEIGHTS = {
+            Fogo:  { for: 0.24, cos: 0.25, vel: 0.19, res: 0.15, sen: 0.17 },
+            Terra: { for: 0.25, cos: 0.16, vel: 0.15, res: 0.26, sen: 0.18 },
+            Ar:    { for: 0.17, cos: 0.23, vel: 0.26, res: 0.15, sen: 0.19 },
+            Água:  { for: 0.17, cos: 0.25, vel: 0.18, res: 0.19, sen: 0.21 }
+        };
+
+        function distributeByElement(totalCP, element) {
+            const w = EL_WEIGHTS[element] || EL_WEIGHTS.Fogo;
+            const s = {
+                for: Math.round(totalCP * w.for),
+                cos: Math.round(totalCP * w.cos),
+                vel: Math.round(totalCP * w.vel),
+                res: Math.round(totalCP * w.res),
+                sen: Math.round(totalCP * w.sen)
+            };
+            const diff = totalCP - (s.for + s.cos + s.vel + s.res + s.sen);
+            s.cos += diff;
+            return s;
+        }
+
+        /* ==========================================================================
+           3. BUFFS ÚNICOS DE ARMADURA & AS 88 CONSTELAÇÕES PADRONIZADAS
+           - Bronze: 40 CP base | Prata: 160 CP base | Ouro: 420 CP base
+           - Equilíbrio idêntico por elemento dentro de cada Tier
+           ========================================================================== */
+        const CLOTH_BUFF_POOL = [
+            { type: 'skillDmg',   val: 0.15, label: '+15% Dano de Técnica' },
+            { type: 'critChance', val: 0.12, label: '+12% Chance de Crítico' },
+            { type: 'dodge',      val: 10,   label: '+10% Esquiva' },
+            { type: 'dmgReduce',  val: 0.12, label: '+12% Redução de Dano' },
+            { type: 'cosmoRegen', val: 10,   label: '+10 Cosmo por Turno' },
+            { type: 'defPen',     val: 0.18, label: '+18% Penetração de Defesa' },
+            { type: 'lifesteal',  val: 0.10, label: '+10% Drenagem de Vida' },
+            { type: 'critDmg',    val: 0.20, label: '+20% Dano Crítico' },
+            { type: 'physDmg',    val: 0.14, label: '+14% Dano Físico' },
+            { type: 'hpBonus',    val: 0.15, label: '+15% HP Máximo' }
+        ];
+
+        const TIER_BASE_CLOTH_CP = { Bronze: 40, Prata: 160, Ouro: 420 };
+        const REPAIR_COST_PER_PCT = { Bronze: 2, Prata: 5, Ouro: 10 };
+
+        // Famosos marcados com fama alta para liderarem o topo do seu elemento
+        const RAW_KNIGHTS = {
+            Ouro: [
+                // Fogo: Aiolos (1950), Aiolia (1800), Mu (1650)
+                ['Sagitário', 'Fogo', 'Aiolos', 'O Herói Lendário de Atena', 'Trovão Atômico', 'crit', 'Cavaleiro exemplar cujo espírito e flecha dourada guiam os defensores da justiça.', 3],
+                ['Leão', 'Fogo', 'Aiolia', 'O Leão Dourado da 5ª Casa', 'Relâmpago de Plasma', 'crit', 'Desfere cem milhões de golpes por segundo na velocidade da luz.', 2],
+                ['Áries', 'Fogo', 'Mu', 'Guardião da 1ª Casa e Restaurador', 'Revolução Estelar', 'break', 'Mestre da telecinese em Jamiel, único capaz de restaurar armaduras.', 1],
+                // Terra: Shaka (1950), Shura (1800), Aldebaran (1650)
+                ['Virgem', 'Terra', 'Shaka', 'O Homem Mais Próximo de Deus', 'Tesouro do Céu', 'stun', 'Acumula Cosmo mantendo os olhos fechados; priva os adversários dos sentidos.', 3],
+                ['Capricórnio', 'Terra', 'Shura', 'O Cavaleiro Mais Fiel a Atena', 'Excalibur', 'break', 'Seus braços possuem o fio da espada sagrada capaz de cortar qualquer defesa.', 2],
+                ['Touro', 'Terra', 'Aldebaran', 'O Touro Dourado da 2ª Casa', 'Grande Chifre', 'stun', 'Cavaleiro de força física descomunal e coração nobre.', 1],
+                // Ar: Saga (1950), Dohko (1800), Camus (1650)
+                ['Gêmeos', 'Ar', 'Saga', 'A Encarnação de Deus e do Demônio', 'Explosão Galáctica', 'break', 'Dono de um Cosmo capaz de estilhaçar galáxias na 3ª Casa.', 3],
+                ['Libra', 'Ar', 'Dohko', 'Mestre Ancião dos Cinco Picos', 'Cólera dos Cem Dragões', 'break', 'Sobrevivente da última Guerra Santa e guardião das doze armas de Libra.', 2],
+                ['Aquário', 'Ar', 'Camus', 'O Mago do Gelo e da Água', 'Execução Aurora', 'stun', 'Domina o ar congelante próximo ao Zero Absoluto com serenidade.', 1],
+                // Água: Milo (1950), Afrodite (1800), Máscara da Morte (1650)
+                ['Escorpião', 'Água', 'Milo', 'O Carrasco Escarlate da 8ª Casa', 'Agulha Escarlate', 'crit', 'Perfura os 15 pontos estelares culminando em Antares.', 3],
+                ['Peixes', 'Água', 'Afrodite', 'O Guerreiro da Beleza Mortal', 'Rosas Diabólicas Reais', 'break', 'Guardião da 12ª Casa que utiliza rosas venenosas e sangrentas.', 2],
+                ['Câncer', 'Água', 'Máscara da Morte', 'Guardião do Yomotsu Hirasaka', 'Ondas do Inferno', 'stun', 'Envia as almas de seus oponentes diretamente para o mundo dos mortos.', 1]
+            ],
+            Prata: [
+                ['Lira', 'Ar', 'Orfeu', 'O Cavaleiro de Prata Lendário', 'Acorde Noturno', 'stun', 'Sua música cósmica tem o poder de enganar até os deuses do Submundo.', 10],
+                ['Cefeu', 'Ar', 'Daidalos', 'Mestre da Ilha de Andrômeda', 'Corrente Nebulosa de Cefeu', 'stun', 'Cavaleiro lendário respeitado até pelos Cavaleiros de Ouro.', 9],
+                ['Águia', 'Ar', 'Marin', 'Mestra do Santuário', 'Lampejo da Águia', 'crit', 'Guerreira ágil e disciplinada, mentora de aspirantes.', 8],
+                ['Grou', 'Ar', 'Yuzuriha', 'Guerreira de Jamiel', 'Chute Dançante do Grou', 'crit', 'Combina artes marciais aéreas com telecinese ancestral.', 6],
+                ['Auriga', 'Ar', 'Capella', 'O Mestre dos Discos', 'Discos Mortais', 'break', 'Arremessa discos metálicos acoplados à armadura.', 5],
+                ['Corvo', 'Ar', 'Jamian', 'Comandante dos Corvos', 'Pluma Negra', 'stun', 'Controla bandos de corvos para imobilizar seus alvos.', 4],
+                ['Pavão', 'Ar', 'Shiva', 'Discípulo das Ilusões', 'Golpe das Mil Mãos', 'stun', 'Luta com movimentos hipnóticos e rajadas cortantes.', 3],
+                ['Flecha', 'Ar', 'Tremy', 'O Arqueiro Fantasma', 'Flechas Fantasmas', 'crit', 'Dispara rajadas de flechas ilusórias.', 2],
+                ['Mosca', 'Ar', 'Dio', 'O Predador Aéreo', 'Voo Mortal', 'crit', 'Ataca de ângulos elevados com rajadas cortantes.', 1],
+
+                ['Lagarto', 'Terra', 'Misty', 'O Narcisista Invicto', 'Furacão das Trevas', 'break', 'Cria barreiras de pressão com as mãos, orgulhando-se de jamais ser ferido.', 10],
+                ['Ofiúco', 'Terra', 'Shaina', 'Amazona de Prata Indomável', 'Garras de Trovão', 'crit', 'Feroz e orgulhosa, golpeia com a velocidade de uma serpente.', 9],
+                ['Perseu', 'Terra', 'Algol', 'Portador do Escudo da Medusa', 'Górgona Demoníaca', 'stun', 'Transforma em pedra qualquer guerreiro que encare seu escudo.', 8],
+                ['Hércules', 'Terra', 'Algethi', 'O Titã de Prata', 'Kornephoros', 'break', 'Possui a maior força bruta entre os Cavaleiros de Prata.', 5],
+                ['Cães de Caça', 'Terra', 'Asterion', 'O Rastreador Telepata', 'Ataque de Um Milhão de Fantasmas', 'break', 'Lê a mente de seus adversários durante o combate.', 4],
+                ['Boieiro', 'Terra', 'Arktos', 'O Guardião do Norte', 'Investida de Arcturus', 'stun', 'Defensor implacável das fronteiras montanhosas.', 1],
+
+                ['Altar', 'Fogo', 'Hakurei', 'Guardião do Altar Sagrado', 'Ondas dos Espíritos', 'break', 'Mestre sábio e protetor das chamas sagradas do Santuário.', 10],
+                ['Centauro', 'Fogo', 'Babel', 'O Senhor das Chamas', 'Turbilhão de Chamas', 'crit', 'Manipula o atrito do ar para incinerar seus oponentes.', 8],
+                ['Cão Maior', 'Fogo', 'Sirius', 'A Estrela Mais Brilhante', 'Grande Montanha Esmagadora', 'break', 'Concentra o calor estelar de Sirius em investidas devastadoras.', 6],
+                ['Cérbero', 'Fogo', 'Dante', 'Guardião das Correntes', 'Bola de Aço Infernal', 'stun', 'Empunha correntes com esferas de aço.', 4],
+                ['Triângulo', 'Fogo', 'Noesis', 'O Arquiteto Estelar', 'Prisma Incandescente', 'break', 'Canaliza energia solar em feixes triangulares.', 1],
+
+                ['Taça', 'Água', 'Suikyo', 'Portador da Água Curativa', 'Lanças de Gelo da Lótus', 'crit', 'Sua armadura reflete o futuro e cura ferimentos.', 10],
+                ['Baleia', 'Água', 'Moses', 'O Gigante dos Mares', 'Força Explosiva da Baleia', 'stun', 'Esmaga inimigos com a força de uma maré.', 7],
+                ['Popa', 'Água', 'Lacaille', 'Navegador do Navio Argo', 'Maré Cortante', 'break', 'Forja lâminas de água sob pressão.', 4],
+                ['Vela', 'Água', 'Tsubaki', 'Timoneiro das Tempestades', 'Tormenta das Velas', 'crit', 'Invoca rajadas oceânicas no campo de batalha.', 1]
+            ],
+            Bronze: [
+                // Fogo: Ikki e Seiya no topo
+                ['Fênix', 'Fogo', 'Ikki', 'O Imortal da Ilha da Rainha da Morte', 'Ave Fênix', 'crit', 'Renasce das cinzas sempre mais forte, dominando chamas e ilusões.', 10],
+                ['Pégaso', 'Fogo', 'Seiya', 'O Cavaleiro dos Milagres', 'Meteoro de Pégaso', 'crit', 'Jamais desiste diante de oponentes mais fortes, elevando seu Cosmo ao infinito.', 9],
+                ['Leão Menor', 'Fogo', 'Ban', 'O Rugido Flamejante', 'Ataque Explosivo do Leão', 'break', 'Desfere investidas incandescentes de pura força física.', 6],
+                ['Fornalha', 'Fogo', 'Hephaestus', 'O Ferreiro Cósmico', 'Brasa Ardente', 'break', 'Eleva a temperatura de seus punhos até derreter armaduras.', 4],
+                ['Coroa Austral', 'Fogo', 'Helios', 'Guardião da Coroa do Sul', 'Anel Solar', 'break', 'Irradia chamas douradas ao redor do corpo.', 3],
+                ['Cão Menor', 'Fogo', 'Procyon', 'A Chama Precursora', 'Avanço Flamejante', 'crit', 'Lança-se em combate envolto em faíscas.', 2],
+                ['Cruz do Sul', 'Fogo', 'Kruz', 'O Cruzado Estelar', 'Cruzeiro Ardente', 'break', 'Traça uma cruz de fogo no ar.', 2],
+                ['Índio', 'Fogo', 'Aresios', 'O Lanceiro Flamejante', 'Lança de Fogo', 'break', 'Concentra chamas em sua palma.', 1],
+                ['Triângulo Austral', 'Fogo', 'Atria', 'A Chama do Sul', 'Tríade Solar', 'crit', 'Concentra três focos de calor em um único golpe.', 1],
+
+                // Terra: Shiryu no topo
+                ['Dragão', 'Terra', 'Shiryu', 'O Discípulo dos Cinco Picos', 'Cólera do Dragão', 'break', 'Portador do escudo e do punho mais resistentes, capaz de inverter a cachoeira de Rozan.', 10],
+                ['Ursa Maior', 'Terra', 'Geki', 'O Esmagador das Montanhas', 'Abraço do Urso', 'stun', 'Treinou estrangulando ursos gigantes nas Montanhas Rochosas.', 7],
+                ['Lobo', 'Terra', 'Nachi', 'O Caçador Solitário', 'Uivo Mortal', 'crit', 'Concentra a ferocidade da alcateia em ondas de choque.', 6],
+                ['Camaleão', 'Terra', 'June', 'A Amazona de Andrômeda', 'Chicote Camaleão', 'stun', 'Combate com chicote flexível e camuflagem tática.', 5],
+                ['Lince', 'Terra', 'Retsu', 'O Olhar das Montanhas', 'Garras do Lince', 'crit', 'Enxerga aberturas mínimas na guarda inimiga.', 4],
+                ['Ursa Menor', 'Terra', 'Xiaoling', 'A Saintia da Estrela Polar', 'Estrela do Norte', 'stun', 'Utiliza golpes ágeis e disciplina marcial.', 4],
+                ['Cinzel', 'Terra', 'Michel', 'O Escultor de Pedra', 'Talho de Granito', 'break', 'Fragmenta a defesa inimiga.', 3],
+                ['Compasso', 'Terra', 'Kallias', 'O Geometra do Santuário', 'Círculo de Contenção', 'crit', 'Traça zonas de impacto precisas.', 3],
+                ['Relógio', 'Terra', 'Chronis', 'O Guardião do Pêndulo', 'Pêndulo de Bronze', 'stun', 'Luta em cadência rítmica implacável.', 2],
+                ['Lebre', 'Terra', 'Pheidon', 'O Corredor das Planícies', 'Salto Sísmico', 'crit', 'Usa impulsos poderosos no solo.', 2],
+                ['Mesa', 'Terra', 'Petros', 'A Muralha do Sul', 'Bastião Rochoso', 'stun', 'Especialista em resistência absoluta.', 2],
+                ['Raposinha', 'Terra', 'Lykon', 'O Estrategista Astuto', 'Emboscada da Raposa', 'crit', 'Engana o inimigo com fintas rápidas.', 2],
+                ['Escultor', 'Terra', 'Phidias', 'O Moldador de Mármore', 'Cinzel de Mármore', 'break', 'Golpes pesados que desestabilizam.', 1],
+                ['Escudo', 'Terra', 'Aegis', 'O Defensor de Bronze', 'Impacto de Égide', 'stun', 'Usa o peso da armadura para repelir ataques.', 1],
+                ['Serpente', 'Terra', 'Ophion', 'O Constritor Silencioso', 'Bote da Serpente', 'crit', 'Golpeia com precisão venenosa.', 1],
+                ['Girafa', 'Terra', 'Kamelo', 'O Sentinela Elevado', 'Passo Colossal', 'stun', 'Usa alcance superior.', 1],
+                ['Esquadro', 'Terra', 'Norma', 'O Pilar da Ordem', 'Linha de Ruptura', 'break', 'Abre fissuras geométricas no terreno.', 1],
+
+                // Ar: Shun no topo
+                ['Andrômeda', 'Ar', 'Shun', 'O Portador das Correntes', 'Corrente Nebulosa', 'stun', 'Suas correntes criam defesa absoluta e tempestades cósmicas.', 10],
+                ['Unicórnio', 'Ar', 'Jabu', 'O Cavaleiro Leal', 'Galope do Unicórnio', 'crit', 'Ágil e determinado, desfere sequências velozes de chutes.', 8],
+                ['Cavalo Menor', 'Ar', 'Shoko', 'A Saintia de Atena', 'Meteoro de Equuleus', 'crit', 'Luta com coragem ardente e golpes rápidos.', 7],
+                ['Cassiopeia', 'Ar', 'Erda', 'A Saintia Rebelde', 'Erupção Cósmica', 'break', 'Forte e destemida, esmaga inimigos com ondas de pressão.', 6],
+                ['Coroa Boreal', 'Ar', 'Katya', 'A Saintia do Vento Glacial', 'Joia de Lágrimas', 'stun', 'Canaliza ventos cortantes do norte.', 5],
+                ['Cabeleira de Berenice', 'Ar', 'Mei', 'O Portador dos Fios', 'Fios Dourados', 'stun', 'Manipula fios cósmicos invisíveis.', 4],
+                ['Sextante', 'Ar', 'Yulij', 'A Observadora das Estrelas', 'Medida Celestial', 'crit', 'Calcula trajetórias estelares.', 3],
+                ['Pomba', 'Ar', 'Eirene', 'A Mensageira dos Ventos', 'Asas da Serenidade', 'stun', 'Desvia ataques com correntes de ar.', 3],
+                ['Microscópio', 'Ar', 'Nikias', 'O Analista de Pontos Vitais', 'Foco Atômico', 'break', 'Identifica microfissuras na armadura.', 2],
+                ['Octante', 'Ar', 'Orestes', 'O Guia do Polo Sul', 'Rumo dos Ventos', 'break', 'Usa correntes de ar direcionais.', 2],
+                ['Pintor', 'Ar', 'Apelles', 'O Artista do Cosmo', 'Traço Etéreo', 'stun', 'Desenha selos de vento no ar.', 2],
+                ['Retículo', 'Ar', 'Telemos', 'O Atirador de Precisão', 'Mira Cósmica', 'crit', 'Projéteis de vento certeiros.', 1],
+                ['Telescópio', 'Ar', 'Galeos', 'O Vigia dos Céus', 'Visão do Horizonte', 'crit', 'Antecipa ataques à distância.', 1],
+                ['Tucano', 'Ar', 'Kratos', 'O Bico Cortante', 'Mergulho Aéreo', 'break', 'Executa ataques em queda livre.', 1],
+                ['Ave do Paraíso', 'Ar', 'Zephyros', 'O Dançarino das Nuvens', 'Pluma dos Ventos', 'crit', 'Movimenta-se como uma brisa.', 1],
+                ['Bomba de Ar', 'Ar', 'Pneuma', 'O Mestre do Vácuo', 'Vácuo Comprimido', 'stun', 'Retira o ar ao redor do inimigo.', 1],
+
+                // Água: Hyoga no topo
+                ['Cisne', 'Água', 'Hyoga', 'O Guerreiro da Sibéria', 'Pó de Diamante', 'stun', 'Congela a umidade do ar em cristais letais sob a tutela de Aquário.', 10],
+                ['Hidra', 'Água', 'Ichi', 'O Cavaleiro das Presas', 'Garras Venenosas da Hidra', 'break', 'Utiliza garras regenerativas embebidas em veneno.', 7],
+                ['Golfinho', 'Água', 'Mii', 'A Saintia Elegante', 'Redemoinho Celestial', 'crit', 'Controla a água com graça e precisão.', 6],
+                ['Carina', 'Água', 'Atlas', 'A Quilha do Navio Argo', 'Impacto da Quilha', 'break', 'Avança rompendo ondas tempestuosas.', 4],
+                ['Erídano', 'Água', 'Phaeton', 'O Guardião do Rio Celestial', 'Torrente de Erídano', 'break', 'Invoca a força de um rio torrencial.', 3],
+                ['Dourado', 'Água', 'Thales', 'O Nadador Veloz', 'Corte Dourado', 'crit', 'Move-se com fluidez aquática.', 2],
+                ['Peixe Voador', 'Água', 'Nereus', 'O Saltador das Ondas', 'Salto das Marés', 'crit', 'Combina impulsos aquáticos com ataques rasantes.', 2],
+                ['Peixe Austral', 'Água', 'Fomalhaut', 'Guardião da Foz Estelar', 'Correnteza Profunda', 'break', 'Dispara jatos de água comprimida.', 1],
+                ['Hidra Macho', 'Água', 'Hydrus', 'A Serpente dos Mares do Sul', 'Mordida Abissal', 'break', 'Golpes fluidos que corroem a resistência.', 1],
+                ['Bússola', 'Água', 'Rusk', 'O Navegador Fiel', 'Norte das Marés', 'crit', 'Guia seu Cosmo com precisão infalível.', 1]
+            ]
+        };
+
+        const CONSTELLATIONS = [];
+        const HOLDER_RANGES = {
+            Bronze: [115, 220],
+            Prata:  [620, 820],
+            Ouro:   [1650, 1950] // 3 por elemento: 1650, 1800, 1950
+        };
+
+        ['Bronze', 'Prata', 'Ouro'].forEach(rank => {
+            const baseBonusCP = TIER_BASE_CLOTH_CP[rank];
+            const [minH, maxH] = HOLDER_RANGES[rank];
+            let globalIdx = 1;
+
+            ['Fogo', 'Terra', 'Ar', 'Água'].forEach(el => {
+                // Ordena por fama crescente para que o mais famoso fique no topo (maxH)
+                const group = RAW_KNIGHTS[rank]
+                    .filter(r => r[1] === el)
+                    .sort((a, b) => a[7] - b[7]);
+
+                group.forEach((row, idx) => {
+                    const [name, element, holderName, holderTitle, skillName, skillEffect, lore] = row;
+                    let holderPower;
+                    if (rank === 'Ouro') {
+                        holderPower = [1650, 1800, 1950][idx] || 1800;
+                    } else {
+                        const frac = group.length > 1 ? idx / (group.length - 1) : 1;
+                        holderPower = Math.round(minH + frac * (maxH - minH));
+                    }
+                    // Buff único distinto por armadura dentro do elemento
+                    const clothBuff = CLOTH_BUFF_POOL[idx % CLOTH_BUFF_POOL.length];
+                    const holderStats = distributeByElement(holderPower, element);
+                    const bonuses = distributeByElement(baseBonusCP, element);
+
+                    CONSTELLATIONS.push({
+                        id: `${rank.toLowerCase()}_${globalIdx++}`,
+                        name, rank, element, holderName, holderTitle, skillName, skillEffect, lore,
+                        clothBuff,
+                        clothDesc: `Armadura de ${rank} de ${name} (${element}). CP Base padronizado: +${baseBonusCP} CP. Buff Único: ${clothBuff.label}.`,
+                        holderPower, holderStats,
+                        holderHp: Math.round(130 + holderPower * 2.45),
+                        baseBonusCP, bonuses
+                    });
+                });
+            });
+        });
+
+        /* ==========================================================================
+           4. DEBUFFS DAS SAPURIS (ESCALONADOS POR TIER)
+           ========================================================================== */
+        const DEBUFF_POOLS = {
+            Bronze: [
+                { name: 'Veneno do Submundo', desc: '-5% HP por turno', hpDrainPct: 0.05 },
+                { name: 'Peso das Trevas', desc: '-12% VEL em combate', statPen: { vel: 0.12 } },
+                { name: 'Frio do Cocytos', desc: '-15% geração de Cosmo', cosmoGenPen: 0.15 },
+                { name: 'Corrosão Sombria', desc: '+1% desgaste extra por golpe', extraWear: 1 },
+                { name: 'Fadiga Espectral', desc: '-10% FOR em combate', statPen: { for: 0.10 } },
+                { name: 'Névoa de Aqueronte', desc: '-15% SEN em combate', statPen: { sen: 0.15 } }
+            ],
+            Prata: [
+                { name: 'Miasma do Tártaro', desc: '-7% HP/turno e -10% RES', hpDrainPct: 0.07, statPen: { res: 0.10 } },
+                { name: 'Selo de Cosmo', desc: '+10 custo de Cosmo em técnicas', skillCostAdd: 10 },
+                { name: 'Prisão Gravitacional', desc: '-18% VEL e -12% FOR', statPen: { vel: 0.18, for: 0.12 } },
+                { name: 'Quebra-Armadura', desc: '2x desgaste e -12% RES', wearMult: 2, statPen: { res: 0.12 } },
+                { name: 'Ilusão Espectral', desc: '-15% dano físico causado', physDmgPen: 0.15 }
+            ],
+            Ouro: [
+                { name: 'Pressão do Castelo de Hades', desc: '-10% em todos os atributos', allStatPen: 0.10 },
+                { name: 'Marionete Cósmica', desc: '-22% VEL e drena 12 Cosmo/turno', statPen: { vel: 0.22 }, cosmoDrain: 12 },
+                { name: 'Chamas do Inferno', desc: '-9% HP/turno e -15% RES', hpDrainPct: 0.09, statPen: { res: 0.15 } },
+                { name: 'Destruição da Sapuris', desc: '-18% RES e -15% FOR', statPen: { res: 0.18, for: 0.15 } }
+            ],
+            Divino: {
+                4: { name: 'Réquiem de Pandora', desc: '-14% todos atributos e drena 14 Cosmo/turno', allStatPen: 0.14, cosmoDrain: 14 },
+                3: { name: 'Sono Eterno de Hypnos', desc: '-25% VEL e Sono a cada 3 turnos', statPen: { vel: 0.25 }, sleepEvery: 3 },
+                2: { name: 'Toque de Thanatos', desc: '3x desgaste, -11% HP/turno e -18% RES', wearMult: 3, hpDrainPct: 0.11, statPen: { res: 0.18 } },
+                1: { name: 'Grande Eclipse de Hades', desc: '-18% todos atributos, -11% HP/turno e drena 16 Cosmo/turno', allStatPen: 0.18, hpDrainPct: 0.11, cosmoDrain: 16 }
+            }
+        };
+
+        /* ==========================================================================
+           5. EXÉRCITO DE HADES: 112 INIMIGOS CALIBRADOS (JAMIEL +5 E RESSONÂNCIA)
+           - Bronze (#112-#53): 130 -> 640 CP
+           - Prata  (#52-#17):  680 -> 1680 CP
+           - Ouro   (#16-#5):   1750 -> 3200 CP
+           - Divino (#4-#1):    3400, 3850, 4300, 4800 CP
+           ========================================================================== */
+        const RAW_HADES_BASE = [
+            [1, 'Hades', 'Imperador do Submundo', 'Sapuris Suprema de Hades', 'Divino', 'Divina', 'Fogo', 'Grande Eclipse', 'O Deus da Morte e soberano absoluto do Submundo.'],
+            [2, 'Thanatos', 'Deus da Morte', 'Sapuris Divina de Thanatos', 'Divino', 'Divina', 'Fogo', 'Terrível Providência', 'Deus gêmeo implacável que traz a morte instantânea.'],
+            [3, 'Hypnos', 'Deus do Sono', 'Sapuris Divina de Hypnos', 'Divino', 'Divina', 'Ar', 'Sono Eterno', 'Deus gêmeo calculista que aprisiona mentes em sono eterno.'],
+            [4, 'Pandora', 'Comandante Geral do Submundo', 'Tridente da Comandante', 'Divino', 'Divina', 'Água', 'Réquiem das Trevas', 'Líder terrena das 108 Estrelas Malignas.'],
+
+            [5, 'Radamanthys', 'Estrela Celeste da Fúria', 'Sapuris de Wyvern', 'Ouro', 'Celeste', 'Fogo', 'Destruição Máxima', 'Juiz do Inferno de força avassaladora.'],
+            [6, 'Minos', 'Estrela Celeste da Nobreza', 'Sapuris de Grifo', 'Ouro', 'Celeste', 'Ar', 'Marionete Cósmica', 'Juiz do Inferno que controla corpos com fios invisíveis.'],
+            [7, 'Aiacos', 'Estrela Celeste da Valentia', 'Sapuris de Garuda', 'Ouro', 'Celeste', 'Ar', 'Voo da Garuda', 'Juiz do Inferno de velocidade estonteante.'],
+            [8, 'Kagaho', 'Estrela Celeste da Violência', 'Sapuris de Benu', 'Ouro', 'Celeste', 'Fogo', 'Explosão da Coroa Solar', 'Espectro solitário cujas chamas negras rivalizam com Ouro.'],
+            [9, 'Suikyo (Espectro)', 'Estrela Celeste da Valentia (Antigo)', 'Sapuris de Garuda', 'Ouro', 'Celeste', 'Água', 'Lanças de Gelo Negras', 'Antigo Cavaleiro de Prata sob o estandarte de Hades.'],
+            [10, 'Vermeer', 'Estrela Celeste da Nobreza (Antigo)', 'Sapuris de Grifo', 'Ouro', 'Celeste', 'Ar', 'Marionete Cósmica', 'Juiz implacável da Guerra Santa anterior.'],
+            [11, 'Violate', 'Estrela Celeste da Solidão', 'Sapuris de Behemoth', 'Ouro', 'Celeste', 'Terra', 'Sombra Real', 'Guerreira de força titânica e lealdade absoluta.'],
+            [12, 'Lune', 'Estrela Celeste da Excelência', 'Sapuris de Balron', 'Ouro', 'Celeste', 'Fogo', 'Chicote de Fogo', 'Juiz substituto da 1ª Prisão do Inferno.'],
+            [13, 'Faraó', 'Estrela Celeste da Besta', 'Sapuris de Esfinge', 'Ouro', 'Celeste', 'Terra', 'Balança da Maldição', 'Guardião da 2ª Prisão que pesa corações com sua harpa.'],
+            [14, 'Valentine', 'Estrela Celeste da Lamentação', 'Sapuris de Harpia', 'Ouro', 'Celeste', 'Ar', 'Avarice da Vida', 'Fiel subordinado de Radamanthys e guardião do Cocytos.'],
+            [15, 'Myu', 'Estrela Celeste da Encantação', 'Sapuris de Papillon', 'Ouro', 'Celeste', 'Ar', 'Erupção Fada', 'Espectro metamórfico com poderes telecinéticos extraordinários.'],
+            [16, 'Sylphid', 'Estrela Celeste da Vitória', 'Sapuris de Basilisco', 'Ouro', 'Celeste', 'Ar', 'Aniquilação de Asas', 'Defensor incansável do Muro das Lamentações.']
+        ];
+
+        const SILVER_SPECTERS = [
+            ['Gordon', 'Estrela Celeste do Cárcere', 'Sapuris de Minotauro', 'Celeste', 'Terra', 'Grande Machado Esmagador'],
+            ['Queen', 'Estrela Celeste do Demônio', 'Sapuris de Alraune', 'Celeste', 'Terra', 'Guilhotina das Flores'],
+            ['Veronica', 'Estrela Celeste da Pesquisa', 'Sapuris de Nasu', 'Celeste', 'Água', 'Enterro na Floresta'],
+            ['Byaku', 'Estrela Celeste do Espírito', 'Sapuris de Necromante', 'Celeste', 'Fogo', 'Chamas dos Mortos'],
+            ['Phlegyas', 'Estrela Celeste da Culpa', 'Sapuris de Lycaon', 'Celeste', 'Fogo', 'Uivo do Inferno'],
+            ['Stand', 'Estrela Celeste da Feiura', 'Sapuris de Besouro Mortal', 'Celeste', 'Terra', 'Muralha Esmagadora'],
+            ['Rock', 'Estrela Celeste da Esquina', 'Sapuris de Golem', 'Celeste', 'Terra', 'Avalanche Rolante'],
+            ['Ivan', 'Estrela Celeste da Derrota', 'Sapuris de Troll', 'Celeste', 'Terra', 'Porrete do Submundo'],
+            ['Caronte', 'Estrela Celeste do Intervalo', 'Sapuris de Aqueronte', 'Celeste', 'Água', 'Remo Giratório'],
+            ['Fyodor', 'Estrela Celeste da Ferida', 'Sapuris de Mandrágora', 'Celeste', 'Terra', 'Grito Estrangulador'],
+            ['Gregor', 'Estrela Celeste do Retiro', 'Sapuris de Genbu', 'Celeste', 'Terra', 'Casco Inquebrável'],
+            ['Tokusa', 'Estrela Celeste da Habilidade', 'Sapuris de Hanuman', 'Celeste', 'Ar', 'Chama Espiritual'],
+            ['Partita', 'Estrela Celeste da Liderança', 'Sapuris de Coruja', 'Celeste', 'Ar', 'Tempestade da Coruja'],
+            ['Yoma', 'Estrela Celeste do Caos', 'Sapuris de Mefistófeles', 'Celeste', 'Ar', 'Quarto Maravilhoso'],
+            ['Rhadaman', 'Estrela Celeste da Astúcia', 'Sapuris de Quimera', 'Celeste', 'Fogo', 'Sopro da Quimera'],
+            ['Kaos', 'Estrela Celeste da Ociosidade', 'Sapuris de Hidra Negra', 'Celeste', 'Água', 'Veneno do Estige'],
+            ['Mordred', 'Estrela Celeste da Espada', 'Sapuris de Cavaleiro Negro', 'Celeste', 'Terra', 'Lâmina Maldita'],
+            ['Samael', 'Estrela Celeste do Destino', 'Sapuris de Serpente Alada', 'Celeste', 'Ar', 'Asas do Veneno'],
+            ['Drako', 'Estrela Celeste do Poder', 'Sapuris de Dragão das Trevas', 'Celeste', 'Fogo', 'Fúria Abissal'],
+            ['Nyxar', 'Estrela Celeste da Noite', 'Sapuris de Pantera Sombria', 'Celeste', 'Terra', 'Garras da Noite'],
+            ['Valkor', 'Estrela Celeste da Bravura', 'Sapuris de Grifo Menor', 'Celeste', 'Ar', 'Mergulho Sombrio'],
+            ['Zargon', 'Estrela Celeste da Fome', 'Sapuris de Cerbero Negro', 'Celeste', 'Fogo', 'Mordida Infernal'],
+            ['Malphas', 'Estrela Celeste da Sabedoria', 'Sapuris de Corvo Abissal', 'Celeste', 'Ar', 'Plumas Cortantes'],
+            ['Belial', 'Estrela Celeste da Ruína', 'Sapuris de Demônio Alado', 'Celeste', 'Fogo', 'Chama da Ruína'],
+            ['Niobe', 'Estrela Terrestre da Escuridão', 'Sapuris de Deep', 'Terrestre', 'Terra', 'Fragrância Profunda'],
+            ['Giganto', 'Estrela Terrestre da Violência', 'Sapuris de Ciclope', 'Terrestre', 'Terra', 'Punho Gigante'],
+            ['Raimi', 'Estrela Terrestre da Ocultação', 'Sapuris de Verme', 'Terrestre', 'Terra', 'Tentáculos de Verme'],
+            ['Cube', 'Estrela Terrestre da Sombra', 'Sapuris de Dullahan', 'Terrestre', 'Ar', 'Mensageiro da Morte'],
+            ['Wimber', 'Estrela Terrestre da Inspeção', 'Sapuris de Morcego', 'Terrestre', 'Ar', 'Sonar do Pesadelo'],
+            ['Ox', 'Estrela Terrestre da Corrida', 'Sapuris de Górgona', 'Terrestre', 'Terra', 'Olhar Petrificante'],
+            ['Miles', 'Estrela Terrestre da Inferioridade', 'Sapuris de Elfo', 'Terrestre', 'Ar', 'Maldição Natural'],
+            ['Cheshire', 'Estrela Terrestre da Besta', 'Sapuris de Cat Sith', 'Terrestre', 'Terra', 'Garras Felinas'],
+            ['Edward', 'Estrela Terrestre do Voo', 'Sapuris de Sílfide', 'Terrestre', 'Ar', 'Lâmina de Vento'],
+            ['Luco', 'Estrela Terrestre da Cura Sombria', 'Sapuris de Dríade', 'Terrestre', 'Terra', 'Raízes da Maldição'],
+            ['Atavaka', 'Estrela Terrestre da Liderança', 'Sapuris de Demônio', 'Terrestre', 'Fogo', 'Roda das Almas'],
+            ['Earheart', 'Estrela Terrestre da Noite', 'Sapuris de Vampiro', 'Terrestre', 'Água', 'Dreno Carmesim']
+        ];
+        SILVER_SPECTERS.forEach((r, i) => {
+            RAW_HADES_BASE.push([17 + i, r[0], r[1], r[2], 'Prata', r[3], r[4], r[5], `Espectro intermediário das legiões de Hades (${r[1]}).`]);
+        });
+
+        const BRONZE_SPECTERS = [
+            ['Kageboshi', 'Estrela Terrestre da Reclusão', 'Sapuris de Sombra', 'Ar', 'Fio das Trevas'],
+            ['Gargoyle', 'Estrela Terrestre da Pedra', 'Sapuris de Gárgula', 'Terra', 'Pele de Granito'],
+            ['Sirenus', 'Estrela Terrestre do Canto', 'Sapuris de Sereia Negra', 'Água', 'Canto Abissal'],
+            ['Banshee', 'Estrela Terrestre do Lamento', 'Sapuris de Banshee', 'Ar', 'Lamento Mortal'],
+            ['Manticore', 'Estrela Terrestre da Fera', 'Sapuris de Mantícora', 'Fogo', 'Cauda Venenosa'],
+            ['Krakenis', 'Estrela Terrestre do Abismo', 'Sapuris de Leviatã Menor', 'Água', 'Tentáculo Abissal'],
+            ['Fenriris', 'Estrela Terrestre da Caça', 'Sapuris de Lobo Infernal', 'Terra', 'Presas Sombrias'],
+            ['Vesper', 'Estrela Terrestre do Crepúsculo', 'Sapuris de Mariposa Negra', 'Ar', 'Pó Crepuscular'],
+            ['Zelos', 'Estrela Terrestre da Estranheza', 'Sapuris de Sapo', 'Água', 'Salto Esmagador'],
+            ['Markino', 'Estrela Terrestre da Escuridão Menor', 'Sapuris de Esqueleto', 'Terra', 'Foice de Osso'],
+            ['Kiew', 'Estrela Terrestre da Vigília', 'Sapuris de Dullahan Menor', 'Ar', 'Corte Sombrio'],
+            ['Nergal', 'Estrela Terrestre da Praga', 'Sapuris de Escaravelho', 'Terra', 'Enxame Negro'],
+            ['Amon', 'Estrela Terrestre da Chama Fraca', 'Sapuris de Salamandra Negra', 'Fogo', 'Brasa Sombria'],
+            ['Dagon', 'Estrela Terrestre do Lodo', 'Sapuris de Tritão Abissal', 'Água', 'Onda Turva'],
+            ['Gorgos', 'Estrela Terrestre da Fúria Menor', 'Sapuris de Javali Infernal', 'Terra', 'Investida Bruta'],
+            ['Vex', 'Estrela Terrestre da Traição', 'Sapuris de Escorpião Negro', 'Água', 'Ferrão Oculto'],
+            ['Moros', 'Estrela Terrestre do Agouro', 'Sapuris de Coruja Negra', 'Ar', 'Garras Noturnas'],
+            ['Skoll', 'Estrela Terrestre da Perseguição', 'Sapuris de Chacal', 'Terra', 'Bote Veloz'],
+            ['Hati', 'Estrela Terrestre da Emboscada', 'Sapuris de Hiena', 'Terra', 'Mordida Furtiva'],
+            ['Pyros', 'Estrela Terrestre da Cinza', 'Sapuris de Ímpio', 'Fogo', 'Chuva de Cinzas'],
+            ['Umbra', 'Estrela Terrestre da Penumbra', 'Sapuris de Espectro Errante', 'Ar', 'Toque Gélido'],
+            ['Nyxis', 'Estrela Terrestre do Silêncio', 'Sapuris de Aranha Negra', 'Terra', 'Teia Sombria'],
+            ['Cocytus', 'Estrela Terrestre do Frio', 'Sapuris de Serpente Gélida', 'Água', 'Sopro Gelado'],
+            ['Styx', 'Estrela Terrestre da Corrente', 'Sapuris de Enguia Abissal', 'Água', 'Choque Negro'],
+            ['Lethe', 'Estrela Terrestre do Esquecimento', 'Sapuris de Névoa', 'Ar', 'Bruma da Perdição'],
+            ['Phobos', 'Estrela Terrestre do Medo', 'Sapuris de Demônio Menor', 'Fogo', 'Grito de Pavor'],
+            ['Deimos', 'Estrela Terrestre do Terror', 'Sapuris de Pesadelo', 'Fogo', 'Sombra Ardente'],
+            ['Keres', 'Estrela Terrestre da Batalha', 'Sapuris de Abutre', 'Ar', 'Rasante Mortal'],
+            ['Erebus', 'Estrela Terrestre da Caverna', 'Sapuris de Toupeira Gigante', 'Terra', 'Tremor Subterrâneo'],
+            ['Alecto', 'Estrela Terrestre da Raiva', 'Sapuris de Fúria Menor', 'Fogo', 'Chicote Rubro'],
+            ['Tisiphone', 'Estrela Terrestre da Vingança', 'Sapuris de Víbora', 'Terra', 'Presa Tóxica'],
+            ['Megaera', 'Estrela Terrestre da Inveja', 'Sapuris de Harpia Menor', 'Ar', 'Vendaval Negro'],
+            ['Charon II', 'Estrela Terrestre da Travessia', 'Sapuris de Barqueiro', 'Água', 'Golpe de Remo'],
+            ['Orthus', 'Estrela Terrestre da Guarda', 'Sapuris de Cão Bicéfalo', 'Fogo', 'Mordida Dupla'],
+            ['Echidna', 'Estrela Terrestre do Veneno', 'Sapuris de Lâmia', 'Água', 'Ácido Abissal'],
+            ['Empusa', 'Estrela Terrestre da Ilusão', 'Sapuris de Fantasma', 'Ar', 'Miragem Sombria'],
+            ['Mormo', 'Estrela Terrestre do Susto', 'Sapuris de Ogro Menor', 'Terra', 'Clava Pesada'],
+            ['Lamia', 'Estrela Terrestre da Sede', 'Sapuris de Sanguessuga', 'Água', 'Dreno Vital'],
+            ['Tartarus', 'Estrela Terrestre do Poço', 'Sapuris de Carcereiro', 'Terra', 'Corrente de Ferro'],
+            ['Acheron', 'Estrela Terrestre da Dor', 'Sapuris de Lamento', 'Água', 'Onda Fúnebre'],
+            ['Phlegethon', 'Estrela Terrestre da Lava', 'Sapuris de Magma', 'Fogo', 'Jato de Escória'],
+            ['Geryon', 'Estrela Terrestre da Força', 'Sapuris de Gigante Menor', 'Terra', 'Esmagamento'],
+            ['Antaeus', 'Estrela Terrestre do Solo', 'Sapuris de Titã Menor', 'Terra', 'Pisão Sísmico'],
+            ['Scylla', 'Estrela Terrestre do Recife', 'Sapuris de Besta Marinha', 'Água', 'Garras das Ondas'],
+            ['Charybdis', 'Estrela Terrestre do Vórtice', 'Sapuris de Redemoinho', 'Água', 'Sucção Abissal'],
+            ['Talos', 'Estrela Terrestre do Bronze Negro', 'Sapuris de Autômato', 'Fogo', 'Punho de Ferro'],
+            ['Phorcys', 'Estrela Terrestre da Espuma', 'Sapuris de Caranguejo Negro', 'Água', 'Pinça Esmagadora'],
+            ['Ceto', 'Estrela Terrestre do Monstro', 'Sapuris de Tubarão Abissal', 'Água', 'Investida Marina'],
+            ['Ladon', 'Estrela Terrestre da Vigília II', 'Sapuris de Serpente Negra', 'Terra', 'Cauda Cortante'],
+            ['Nemea', 'Estrela Terrestre da Pele', 'Sapuris de Leão Negro', 'Fogo', 'Rugido Sombrio'],
+            ['Erymanth', 'Estrela Terrestre da Serra', 'Sapuris de Javali Negro', 'Terra', 'Chifrada Brutal'],
+            ['Stymphal', 'Estrela Terrestre da Pena', 'Sapuris de Ave de Bronze', 'Ar', 'Penas Metálicas'],
+            ['Cretan', 'Estrela Terrestre do Chifre', 'Sapuris de Touro Negro', 'Terra', 'Atropelo'],
+            ['Diomedes', 'Estrela Terrestre da Fúria', 'Sapuris de Corcel Negro', 'Fogo', 'Coice Flamejante'],
+            ['Gorgon', 'Estrela Terrestre da Escama', 'Sapuris de Serpente de Pedra', 'Terra', 'Olhar Frio'],
+            ['Harpia II', 'Estrela Terrestre da Rajada', 'Sapuris de Falcão Negro', 'Ar', 'Corte Aéreo'],
+            ['Goblin', 'Estrela Terrestre da Horda', 'Sapuris de Trasgo', 'Terra', 'Golpe Desleal'],
+            ['Imp', 'Estrela Terrestre da Faísca', 'Sapuris de Diabrete', 'Fogo', 'Chama Fraca'],
+            ['Wraith', 'Estrela Terrestre do Sussurro', 'Sapuris de Alma Penada', 'Ar', 'Sopro Frio'],
+            ['Skeleton', 'Estrela Terrestre da Vanguarda', 'Sapuris de Soldado Esqueleto', 'Terra', 'Corte Enferrujado']
+        ];
+        BRONZE_SPECTERS.forEach((r, i) => {
+            RAW_HADES_BASE.push([53 + i, r[0], r[1], r[2], 'Bronze', 'Terrestre', r[3], r[4], `Espectro da vanguarda de Hades (${r[1]}).`]);
+        });
+
+        const HADES_ARMY = RAW_HADES_BASE.map(row => {
+            const [rank, name, star, sapuris, tier, starType, element, skillName, lore] = row;
+            let power;
+            if (tier === 'Bronze')      power = Math.round(130 + ((112 - rank) / 59) * (640 - 130));
+            else if (tier === 'Prata')  power = Math.round(680 + ((52 - rank) / 35) * (1680 - 680));
+            else if (tier === 'Ouro')   power = Math.round(1750 + ((16 - rank) / 11) * (3200 - 1750));
+            else power = { 4: 3400, 3: 3850, 2: 4300, 1: 4800 }[rank];
+
+            const debuff = tier === 'Divino'
+                ? DEBUFF_POOLS.Divino[rank]
+                : DEBUFF_POOLS[tier][rank % DEBUFF_POOLS[tier].length];
+
+            const stats = distributeByElement(power, element);
+
+            // Recompensas de Pó Estelar calibradas para que o reparo consuma parcela relevante
+            const stardustReward = tier === 'Divino' ? 75 : tier === 'Ouro' ? 45 : tier === 'Prata' ? 22 : 9;
+            return {
+                id: `hades_${rank}`,
+                rank, name, star, sapuris, tier, starType, element, skillName, lore,
+                debuff,
+                power, stats,
+                hp: Math.round(145 + power * 2.5),
+                rewards: {
+                    stardust: stardustReward,
+                    orichalcum: tier === 'Divino' ? 10 : tier === 'Ouro' ? 5 : tier === 'Prata' ? 2 : 1,
+                    statGain: tier === 'Divino' ? 16 : tier === 'Ouro' ? 12 : tier === 'Prata' ? 7 : 4
+                }
+            };
+        });
+
+        /* ==========================================================================
+           6. TREINOS, DESAFIOS INICIAIS E EVENTOS
+           ========================================================================== */
+        const TRAINING_TEMPLATES = [
+            { id: 'waterfall',  name: 'Treino na Cachoeira',      cost: 20, weights: { for: 0.6, res: 0.4 }, desc: 'Foco em Força e Resistência.' },
+            { id: 'meditation', name: 'Meditação sob as Estrelas', cost: 20, weights: { cos: 0.6, sen: 0.4 }, desc: 'Foco em Cosmo e 7º Sentido.' },
+            { id: 'stairs',     name: 'Corrida nas Escadarias',   cost: 20, weights: { vel: 0.65, res: 0.35 }, desc: 'Foco em Velocidade e Resistência.' },
+            { id: 'tactics',    name: 'Estudo Tático de Combate', cost: 25, weights: { for: 0.35, cos: 0.35, vel: 0.30 }, desc: 'Evolução equilibrada de combate.' },
+            { id: 'coliseum',   name: 'Treino Extremo no Coliseu', cost: 25, weights: { for: 0.2, cos: 0.2, vel: 0.2, res: 0.2, sen: 0.2 }, desc: 'Sessão completa em todos os atributos.' }
+        ];
+
+        const TRAINING_DAILY_CP = {
+            Aspirante: [12, 15],
+            Bronze:    [22, 28],
+            Prata:     [42, 52],
+            Ouro:      [80, 96]
+        };
+
+        const SANCTUARY_CHALLENGES = [
+            { id: 'sc_1', name: 'Soldado Raso', power: 60,  vigor: 15, stardust: [4, 6],   orichalcum: [1, 1], statGain: 2, desc: 'Patrulheiro do Santuário (60 CP). Primeiro teste de fogo.' },
+            { id: 'sc_2', name: 'Aspirante Rival', power: 80, vigor: 15, stardust: [6, 9],  orichalcum: [1, 2], statGain: 2, desc: 'Rival ambicioso da arena (80 CP).' },
+            { id: 'sc_3', name: 'Cassios', power: 100, vigor: 15, stardust: [8, 12], orichalcum: [2, 2], statGain: 3, desc: 'Gigante brutal do Coliseu (100 CP). Último degrau antes da Armadura de Bronze.' }
+        ];
+
+        const SANCTUARY_EVENTS = [
+            {
+                title: 'Conselho de um Cavaleiro de Ouro',
+                desc: 'Um veterano das Doze Casas observa sua dedicação ao entardecer.',
+                choices: [
+                    { label: 'Estudar o fluxo do Cosmo (+3 COS, +2 SEN)', apply: s => { s.stats.cos += 3; s.stats.sen += 2; return 'Você elevou seu Cosmo (+3 COS, +2 SEN).'; } },
+                    { label: 'Aprimorar golpes físicos (+3 FOR, +2 VEL)', apply: s => { s.stats.for += 3; s.stats.vel += 2; return 'Seus golpes ficaram mais precisos (+3 FOR, +2 VEL).'; } }
+                ]
+            },
+            {
+                title: 'Chuva de Meteoros no Santuário',
+                desc: 'Fragmentos estelares iluminam o céu noturno sobre o Coliseu.',
+                choices: [
+                    { label: 'Recolher Pó Estelar (+12 Pó Estelar, +1 Oricalco)', apply: s => { s.stardust += 12; s.orichalcum += 1; return 'Coletou 12 Pó Estelar e 1 Oricalco!'; } },
+                    { label: 'Meditar sob a constelação (+3 SEN, +2 COS)', apply: s => { s.stats.sen += 3; s.stats.cos += 2; return 'Seu 7º Sentido ressoou (+3 SEN, +2 COS).'; } }
+                ]
+            },
+            {
+                title: 'Mensageiro de Jamiel',
+                desc: 'Kiki chega das montanhas de Jamiel trazendo suprimentos enviados por Mu.',
+                choices: [
+                    { label: 'Aceitar Oricalco (+2 Oricalco)', apply: s => { s.orichalcum += 2; return 'Recebeu 2 fragmentos de Oricalco.'; } },
+                    { label: 'Aceitar Pó Estelar (+16 Pó Estelar)', apply: s => { s.stardust += 16; return 'Recebeu 16 unidades de Pó Estelar.'; } }
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           7. ESTADO GLOBAL, SAVE E CÁLCULO PROPORCIONAL DE CP
+           ========================================================================== */
+        const SAVE_KEY = 'santuario_guerra_santa_v4';
+        let state = null;
+        let selectedSignId = 'aries';
+        let hadesTierFilter = 'Bronze';
+        let encSubTab = 'knights';
+        let encFilter1 = 'Todas';
+        let encFilter2 = 'Todos';
+        let combatState = null;
+
+        function createDefaultState(name, signId) {
+            const sign = ZODIAC_SIGNS.find(z => z.id === signId) || ZODIAC_SIGNS[0];
+            return {
+                name: name.trim() || 'Cavaleiro',
+                signId: sign.id,
+                signName: sign.name,
+                signElement: sign.element,
+                day: 1,
+                vigor: 100,
+                maxVigor: 100,
+                stardust: 15,
+                orichalcum: 2,
+                stats: {
+                    for: 10 + sign.bonus.for,
+                    cos: 10 + sign.bonus.cos,
+                    vel: 10 + sign.bonus.vel,
+                    res: 10 + sign.bonus.res,
+                    sen: 5 + sign.bonus.sen
+                },
+                ownedCloths: {},
+                equippedClothId: null,
+                defeatedHades: {},
+                logs: [`Dia 1: ${name.trim() || 'Cavaleiro'} chegou ao Santuário sob o signo de ${sign.name} (${sign.element}) com 50 CP.`]
+            };
+        }
+
+        function saveGame() {
+            if (!state) return;
+            try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        function loadGame() {
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.name && parsed.stats) {
+                        state = parsed;
+                        if (!state.defeatedHades) state.defeatedHades = {};
+                        return true;
+                    }
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        function getClothById(id) { return CONSTELLATIONS.find(c => c.id === id) || null; }
+        function getDestinyGoldCloth() { return CONSTELLATIONS.find(c => c.rank === 'Ouro' && c.name === state.signName) || CONSTELLATIONS.find(c => c.rank === 'Ouro'); }
+        function hasAnyCloth() { return Object.keys(state.ownedCloths).length > 0; }
+        function hasRankCloth(rank) { return Object.keys(state.ownedCloths).some(id => getClothById(id)?.rank === rank); }
+
+        function getCurrentRank() {
+            if (state.equippedClothId) {
+                const c = getClothById(state.equippedClothId);
+                if (c) return c.rank;
+            }
+            if (hasRankCloth('Ouro')) return 'Ouro';
+            if (hasRankCloth('Prata')) return 'Prata';
+            if (hasRankCloth('Bronze')) return 'Bronze';
+            return 'Aspirante';
+        }
+
+        // Desgaste 100% proporcional: durabilidade / 100
+        function getDurabilityFactor(dur) {
+            return Math.max(0, Math.min(1, dur / 100));
+        }
+
+        function getDurabilityColor(dur) {
+            if (dur >= 75) return '#38bdf8';
+            if (dur >= 45) return '#fbbf24';
+            return '#fb7185';
+        }
+
+        function isElementalResonanceActive(clothId = state?.equippedClothId) {
+            if (!state || !clothId) return false;
+            const c = getClothById(clothId);
+            return c ? c.element === state.signElement : false;
+        }
+
+        function getCPBreakdown() {
+            const cpAttributes = Math.round(state.stats.for + state.stats.cos + state.stats.vel + state.stats.res + state.stats.sen);
+            if (!state.equippedClothId || !state.ownedCloths[state.equippedClothId]) {
+                return {
+                    cpAttributes, cpClothBase: 0, cpClothUpgrade: 0, cpClothTotal: 0,
+                    cpResonance: 0, cpTotal: cpAttributes, durFactor: 1, durability: 100, level: 0, resonanceActive: false
+                };
+            }
+            const cloth = getClothById(state.equippedClothId);
+            const owned = state.ownedCloths[cloth.id];
+            const durFactor = getDurabilityFactor(owned.durability);
+            const rawBase = cloth.baseBonusCP;
+            const cpClothBase = rawBase * durFactor;
+            const cpClothUpgrade = rawBase * (owned.level * 0.10) * durFactor;
+            const cpClothTotal = Math.round(cpClothBase + cpClothUpgrade);
+            const resonanceActive = cloth.element === state.signElement;
+            const cpResonance = resonanceActive ? Math.round(cpClothTotal * 0.15) : 0;
+            const cpTotal = cpAttributes + cpClothTotal + cpResonance;
+
+            return {
+                cpAttributes,
+                cpClothBase: Math.round(cpClothBase),
+                cpClothUpgrade: Math.round(cpClothUpgrade),
+                cpClothTotal,
+                cpResonance,
+                cpTotal,
+                durFactor,
+                durability: owned.durability,
+                level: owned.level,
+                resonanceActive
+            };
+        }
+
+        function getTotalStats() {
+            const b = getCPBreakdown();
+            if (!state.equippedClothId || !state.ownedCloths[state.equippedClothId]) {
+                return { ...state.stats };
+            }
+            const cloth = getClothById(state.equippedClothId);
+            const owned = state.ownedCloths[cloth.id];
+            const mult = getDurabilityFactor(owned.durability) * (1 + owned.level * 0.10) * (b.resonanceActive ? 1.15 : 1.0);
+            return {
+                for: Math.round(state.stats.for + cloth.bonuses.for * mult),
+                cos: Math.round(state.stats.cos + cloth.bonuses.cos * mult),
+                vel: Math.round(state.stats.vel + cloth.bonuses.vel * mult),
+                res: Math.round(state.stats.res + cloth.bonuses.res * mult),
+                sen: Math.round(state.stats.sen + cloth.bonuses.sen * mult)
+            };
+        }
+
+        function getTierDefeatedCount(tier) {
+            return HADES_ARMY.filter(e => e.tier === tier && state.defeatedHades[e.id]).length;
+        }
+
+        function getNextDungeonTarget() {
+            for (let r = 112; r >= 1; r--) {
+                if (!state.defeatedHades[`hades_${r}`]) return HADES_ARMY.find(e => e.rank === r);
+            }
+            return null;
+        }
+
+        function isSpecterUnlocked(specter) {
+            if (!hasAnyCloth()) return false;
+            if (specter.tier === 'Prata' && !hasRankCloth('Prata')) return false;
+            if (specter.tier === 'Ouro' && !hasRankCloth('Ouro')) return false;
+            if (specter.tier === 'Divino' && getTierDefeatedCount('Ouro') < 12) return false;
+            if (specter.rank === 112) return true;
+            return !!state.defeatedHades[`hades_${specter.rank + 1}`];
+        }
+
+        function getSpeedMilestone(vel) {
+            if (vel >= 500) return 'Velocidade da Luz';
+            if (vel >= 220) return 'Velocidade do Som (Mach 2–5)';
+            if (vel >= 65)  return 'Mach 1 (Bronze)';
+            return 'Sub-sônico';
+        }
+
+        function addLog(msg) {
+            state.logs.unshift(`Dia ${state.day}: ${msg}`);
+            if (state.logs.length > 35) state.logs.pop();
+        }
+
+        function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+        function elBadge(el) { return `<span class="badge el-${el}">${el}</span>`; }
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const borders = { info: '#38bdf8', success: '#10b981', warn: '#f59e0b', error: '#f43f5e' };
+            const el = document.createElement('div');
+            el.className = 'toast';
+            el.style.borderColor = borders[type] || borders.info;
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+        }
+
+        /* ==========================================================================
+           8. CRIAÇÃO DO PERSONAGEM
+           ========================================================================== */
+        function renderCreationScreen() {
+            const grid = document.getElementById('zodiac-grid');
+            grid.innerHTML = ZODIAC_SIGNS.map(z => `
+                <button type="button" onclick="selectZodiac('${z.id}')" class="card"
+                    style="text-align: left; padding: 10px; ${selectedSignId === z.id ? 'border-color: var(--gold); background: rgba(245,197,66,0.14);' : ''}">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong style="font-size: 12px;">${z.name}</strong>
+                        <span class="badge el-${z.element}" style="font-size: 10px; padding: 1px 6px;">${z.element}</span>
+                    </div>
+                    <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">${z.bonusText}</div>
+                </button>
+            `).join('');
+            const cur = ZODIAC_SIGNS.find(z => z.id === selectedSignId);
+            document.getElementById('zodiac-preview').innerHTML = `
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                    <strong style="color: var(--gold);">Signo de ${cur.name}</strong> ${elBadge(cur.element)}
+                </div>
+                <p style="color: #cbd5e1;">
+                    Você iniciará com <strong>50 CP</strong> (${cur.bonusText}). Seu objetivo final é conquistar a <strong style="color: var(--gold);">Armadura de Ouro de ${cur.name}</strong> e derrotar Hades. Armaduras do elemento <strong>${cur.element}</strong> ativam a <strong>Ressonância Elemental</strong>!
+                </p>
+            `;
+        }
+
+        function selectZodiac(id) { selectedSignId = id; renderCreationScreen(); }
+
+        function startNewJourney() {
+            const nameInput = document.getElementById('input-knight-name').value.trim();
+            if (!nameInput) { showToast('Digite o nome do seu Cavaleiro.', 'warn'); return; }
+            state = createDefaultState(nameInput, selectedSignId);
+            saveGame();
+            document.getElementById('creation-screen').classList.add('hidden');
+            document.getElementById('game-app').classList.remove('hidden');
+            renderAll();
+            showToast(`Bem-vindo ao Santuário, ${state.name}!`, 'success');
+        }
+
+        /* ==========================================================================
+           9. NAVEGAÇÃO & RENDERIZAÇÃO GERAL
+           ========================================================================== */
+        function switchTab(tab) {
+            ['sanctuary', 'armors', 'hades', 'encyclopedia', 'jamiel'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+                document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+            });
+            if (tab === 'armors') renderArmorsTab();
+            if (tab === 'hades') renderHadesTab();
+            if (tab === 'encyclopedia') renderEncyclopedia();
+            if (tab === 'jamiel') renderJamiel();
+        }
+
+        function renderAll() {
+            if (!state) return;
+            const rank = getCurrentRank();
+            const cp = getCPBreakdown();
+            document.body.className = `rank-${rank}`;
+
+            document.getElementById('hud-name').textContent = state.name;
+            document.getElementById('hud-rank').textContent = rank;
+            document.getElementById('hud-day').textContent = state.day;
+            document.getElementById('hud-sign').textContent = state.signName;
+            document.getElementById('hud-cp').textContent = `${cp.cpTotal} CP`;
+            document.getElementById('hud-stardust-icon').innerHTML = ICON_STARDUST;
+            document.getElementById('hud-orichalcum-icon').innerHTML = ICON_ORICHALCUM;
+            document.getElementById('hud-stardust').textContent = state.stardust;
+            document.getElementById('hud-orichalcum').textContent = state.orichalcum;
+
+            const signEl = document.getElementById('hud-sign-el');
+            signEl.className = `badge el-${state.signElement}`;
+            signEl.textContent = state.signElement;
+
+            const eqCloth = state.equippedClothId ? getClothById(state.equippedClothId) : null;
+            const eqOwned = state.equippedClothId ? state.ownedCloths[state.equippedClothId] : null;
+            document.getElementById('hud-cloth').textContent = eqCloth ? `${eqCloth.name} (${eqCloth.rank}${eqOwned.level > 0 ? ' +' + eqOwned.level : ''})` : 'Nenhuma';
+            document.getElementById('hud-resonance-badge').classList.toggle('hidden', !cp.resonanceActive);
+
+            const vPct = Math.round((state.vigor / state.maxVigor) * 100);
+            document.getElementById('hud-vigor-text').textContent = `${state.vigor}/${state.maxVigor}`;
+            document.getElementById('hud-vigor-bar').style.width = `${vPct}%`;
+
+            const destiny = getDestinyGoldCloth();
+            const hasDestiny = !!state.ownedCloths[destiny.id];
+            document.getElementById('goal-gold-text').textContent = `Armadura de Ouro de ${destiny.name}`;
+            document.getElementById('goal-gold-status').textContent = hasDestiny ? 'Conquistada!' : 'Em andamento';
+            document.getElementById('goal-gold-status').style.color = hasDestiny ? '#34d399' : 'var(--gold)';
+
+            const defCount = Object.keys(state.defeatedHades).length;
+            document.getElementById('goal-hades-status').textContent = state.defeatedHades['hades_1']
+                ? `Hades Derrotado! (${defCount}/112)`
+                : `${defCount} / 112 Derrotados`;
+
+            renderSanctuary();
+            renderArmorsTab();
+            renderHadesTab();
+            renderEncyclopedia();
+            renderJamiel();
+        }
+
+        function renderSanctuary() {
+            const cp = getCPBreakdown();
+            const total = getTotalStats();
+            const rank = getCurrentRank();
+            document.getElementById('speed-milestone').textContent = getSpeedMilestone(total.vel);
+
+            const eqCloth = state.equippedClothId ? getClothById(state.equippedClothId) : null;
+            const eqOwned = state.equippedClothId ? state.ownedCloths[state.equippedClothId] : null;
+            const durText = eqOwned ? ` (${eqOwned.durability}% eficácia)` : '';
+
+            document.getElementById('cp-breakdown-card').innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:11px; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Composição do Poder Total</span>
+                    <strong style="font-size:18px; color:var(--gold);">${cp.cpTotal} CP</strong>
+                </div>
+                <div class="cp-row">
+                    <span style="color:#cbd5e1;">Atributos Base</span>
+                    <strong>${cp.cpAttributes} CP</strong>
+                </div>
+                <div class="cp-row">
+                    <span style="color:#cbd5e1;">Armadura ${eqCloth ? `(Base +${cp.cpClothBase} | Jamiel +${cp.level}: +${cp.cpClothUpgrade})${durText}` : '(Nenhuma)'}</span>
+                    <strong class="rank-text">+${cp.cpClothTotal} CP</strong>
+                </div>
+                <div class="cp-row">
+                    <span style="color:#cbd5e1;">Ressonância Elemental (${state.signElement})</span>
+                    <strong style="color:${cp.resonanceActive ? '#fde047' : '#64748b'};">
+                        ${cp.resonanceActive ? `+${cp.cpResonance} CP (Ativa)` : '0 CP (Inativa)'}
+                    </strong>
+                </div>
+            `;
+
+            const maxRef = Math.max(100, ...Object.values(total));
+            const statDefs = [
+                ['for', 'Força (FOR)', '#f43f5e'],
+                ['cos', 'Cosmo (COS)', '#38bdf8'],
+                ['vel', 'Velocidade (VEL)', '#facc15'],
+                ['res', 'Resistência (RES)', '#10b981'],
+                ['sen', '7º Sentido (SEN)', '#a855f7']
+            ];
+            document.getElementById('stats-list').innerHTML = statDefs.map(([k, lbl, col]) => {
+                const base = state.stats[k];
+                const tot = total[k];
+                const diff = tot - base;
+                const pct = Math.min(100, Math.round((tot / maxRef) * 100));
+                return `
+                    <div>
+                        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
+                            <span style="color:#cbd5e1;">${lbl}</span>
+                            <strong>${tot} ${diff > 0 ? `<span class="rank-text" style="font-size:11px;">(Base ${base} +${diff})</span>` : ''}</strong>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${col};"></div></div>
+                    </div>
+                `;
+            }).join('');
+
+            const eqPanel = document.getElementById('equipped-cloth-panel');
+            if (eqCloth && eqOwned) {
+                const col = getDurabilityColor(eqOwned.durability);
+                eqPanel.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; margin-bottom:6px;">
+                        <strong class="rank-text">${eqCloth.name} (${eqCloth.rank}${eqOwned.level > 0 ? ' +' + eqOwned.level : ''})</strong>
+                        ${elBadge(eqCloth.element)}
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:3px;">
+                        <span style="color:var(--text-muted);">Durabilidade (Poder Proporcional):</span>
+                        <strong style="color:${col};">${eqOwned.durability}%</strong>
+                    </div>
+                    <div class="bar-track" style="margin-bottom:8px;"><div class="bar-fill" style="width:${eqOwned.durability}%; background:${col};"></div></div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                        <span class="badge buff-badge">★ ${eqCloth.clothBuff.label}</span>
+                        <span style="font-size:11px; color:var(--text-muted);">Técnica: <strong style="color:var(--gold);">${eqCloth.skillName}</strong></span>
+                    </div>
+                `;
+            } else {
+                eqPanel.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Nenhuma armadura equipada. Treine até ~115 CP para desafiar seu primeiro Cavaleiro de Bronze!</div>`;
+            }
+
+            const [dMin, dMax] = TRAINING_DAILY_CP[rank];
+            document.getElementById('training-tier-hint').textContent = `Patente atual (${rank}): ~${dMin} a ${dMax} CP por dia de treino completo (100 Vigor).`;
+            document.getElementById('training-grid').innerHTML = TRAINING_TEMPLATES.map(tr => {
+                const can = state.vigor >= tr.cost;
+                const estMin = Math.max(1, Math.round(dMin * (tr.cost / 100)));
+                const estMax = Math.max(estMin + 1, Math.round(dMax * (tr.cost / 100)));
+                return `
+                    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                <strong style="font-size:13px;">${tr.name}</strong>
+                                <span class="badge" style="background:#1e293b; color:#6ee7b7;">-${tr.cost} Vigor</span>
+                            </div>
+                            <p style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">${tr.desc}</p>
+                            <div style="font-size:11px; color:var(--gold); font-weight:600;">Ganho estimado: +${estMin}~${estMax} CP em atributos</div>
+                        </div>
+                        <button onclick="doTraining('${tr.id}')" ${can ? '' : 'disabled'} class="btn" style="width:100%;">
+                            ${can ? 'Executar Treino' : 'Vigor Insuficiente'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('sanctuary-log').innerHTML = state.logs.map(l => `<div style="padding:5px 0; border-bottom:1px solid rgba(148,163,184,0.1);">${l}</div>`).join('');
+        }
+
+        function doTraining(id) {
+            const tr = TRAINING_TEMPLATES.find(t => t.id === id);
+            if (!tr || state.vigor < tr.cost) return;
+            state.vigor -= tr.cost;
+
+            const rank = getCurrentRank();
+            const [dMin, dMax] = TRAINING_DAILY_CP[rank];
+            const totalGain = randInt(
+                Math.max(1, Math.round(dMin * (tr.cost / 100))),
+                Math.max(2, Math.round(dMax * (tr.cost / 100)))
+            );
+
+            const keys = Object.keys(tr.weights);
+            const gains = {};
+            let remaining = totalGain;
+            keys.forEach((k, idx) => {
+                if (idx === keys.length - 1) gains[k] = remaining;
+                else {
+                    const part = Math.min(remaining, Math.max(0, Math.round(totalGain * tr.weights[k])));
+                    gains[k] = part;
+                    remaining -= part;
+                }
+                if (gains[k] > 0) state.stats[k] += gains[k];
+            });
+
+            const parts = Object.entries(gains).filter(([, v]) => v > 0).map(([k, v]) => `+${v} ${k.toUpperCase()}`);
+            if (Math.random() < 0.30) {
+                const dust = randInt(2, 5);
+                state.stardust += dust;
+                parts.push(`+${dust} Pó Estelar`);
+            }
+            const msg = `${tr.name}: ${parts.join(', ')}.`;
+            addLog(msg);
+            saveGame(); renderAll();
+            showToast(msg, 'success');
+        }
+
+        function restAdvanceDay() {
+            state.day += 1;
+            state.vigor = state.maxVigor;
+            addLog('Você descansou no Santuário. Vigor restaurado a 100.');
+            saveGame(); renderAll();
+            if (Math.random() < 0.40) triggerRandomEvent();
+            else showToast(`Dia ${state.day} iniciado. Vigor restaurado!`, 'info');
+        }
+
+        function triggerRandomEvent() {
+            const ev = SANCTUARY_EVENTS[randInt(0, SANCTUARY_EVENTS.length - 1)];
+            document.getElementById('event-title').textContent = ev.title;
+            document.getElementById('event-desc').textContent = ev.desc;
+            const wrap = document.getElementById('event-choices');
+            wrap.innerHTML = '';
+            ev.choices.forEach(ch => {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.style.width = '100%';
+                btn.style.justifyContent = 'flex-start';
+                btn.textContent = ch.label;
+                btn.onclick = () => {
+                    const res = ch.apply(state);
+                    addLog(`Evento (${ev.title}): ${res}`);
+                    saveGame(); renderAll();
+                    document.getElementById('event-modal').classList.add('hidden');
+                    showToast(res, 'success');
+                };
+                wrap.appendChild(btn);
+            });
+            document.getElementById('event-modal').classList.remove('hidden');
+        }
+
+        /* ==========================================================================
+           10. ABA ARMADURAS & DESAFIOS
+           ========================================================================== */
+        function renderArmorsTab() {
+            const bronzeCleared = getTierDefeatedCount('Bronze');
+            const silverCleared = getTierDefeatedCount('Prata');
+            const destiny = getDestinyGoldCloth();
+            const hasDestiny = !!state.ownedCloths[destiny.id];
+            const goldUnlocked = silverCleared >= 36;
+
+            document.getElementById('destiny-banner').innerHTML = `
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+                    <div>
+                        <div style="font-size:11px; text-transform:uppercase; color:var(--gold); font-weight:700;">Destino Principal do Cavaleiro</div>
+                        <h3 class="font-epic" style="font-size:18px; margin:3px 0;">Armadura de Ouro de ${destiny.name} — Detentor: ${destiny.holderName}</h3>
+                        <div style="font-size:12px; color:#cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                            ${elBadge(destiny.element)}
+                            <span>Detentor: <strong style="color:var(--gold);">${destiny.holderPower} CP</strong></span> •
+                            <span>Armadura: <strong>+${destiny.baseBonusCP} CP</strong></span> •
+                            <span class="badge buff-badge">★ ${destiny.clothBuff.label}</span>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button onclick="openKnightCard('${destiny.id}')" class="btn">Ver Card</button>
+                        ${hasDestiny
+                            ? `<span class="badge" style="background:rgba(16,185,129,0.2); color:#34d399; border:1px solid #10b981; padding:8px 14px;">Conquistada!</span>`
+                            : `<button onclick="startClothTrial('${destiny.id}')" ${goldUnlocked ? '' : 'disabled'} class="btn btn-gold">
+                                ${goldUnlocked ? 'Desafiar ' + destiny.holderName : `Vença 36 Espectros de Prata (${silverCleared}/36)`}
+                               </button>`
+                        }
+                    </div>
+                </div>
+            `;
+
+            const gates = [
+                {
+                    rank: 'Bronze', unlocked: true,
+                    gateText: 'Disponível (Detentores: 115–220 CP em cada elemento • Armadura: +40 CP)',
+                    defaultId: CONSTELLATIONS.find(c => c.rank === 'Bronze' && c.element === state.signElement)?.id || 'bronze_1'
+                },
+                {
+                    rank: 'Prata', unlocked: bronzeCleared >= 60,
+                    gateText: `Vença 60 Espectros de Bronze (${bronzeCleared}/60) • Detentores: 620–820 CP • Armadura: +160 CP`,
+                    defaultId: CONSTELLATIONS.find(c => c.rank === 'Prata' && c.element === state.signElement)?.id || 'prata_1'
+                },
+                {
+                    rank: 'Ouro', unlocked: silverCleared >= 36,
+                    gateText: `Vença 36 Espectros de Prata (${silverCleared}/36) • Detentores: 1650–1950 CP • Armadura: +420 CP`,
+                    defaultId: destiny.id
+                }
+            ];
+
+            document.getElementById('trials-grid').innerHTML = gates.map(g => {
+                const list = CONSTELLATIONS.filter(c => c.rank === g.rank).sort((a, b) => a.holderPower - b.holderPower);
+                const opts = list.map(c => {
+                    const star = c.element === state.signElement ? ' ★' : '';
+                    const own = state.ownedCloths[c.id] ? ' [Sua]' : '';
+                    return `<option value="${c.id}" ${c.id === g.defaultId ? 'selected' : ''}>${c.name} (${c.holderName} • ${c.holderPower} CP • ${c.element})${star}${own}</option>`;
+                }).join('');
+                return `
+                    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                                <strong class="font-epic" style="font-size:14px;">Armaduras de ${g.rank}</strong>
+                                <span class="badge" style="background:${g.unlocked ? 'rgba(16,185,129,0.2)' : 'rgba(51,65,85,0.8)'}; color:${g.unlocked ? '#34d399' : '#94a3b8'};">
+                                    ${g.unlocked ? 'Liberado' : '🔒 Bloqueado'}
+                                </span>
+                            </div>
+                            <p style="font-size:11px; color:${g.unlocked ? '#94a3b8' : '#fbbf24'}; margin-bottom:8px;">${g.gateText}</p>
+                            <label style="display:block; font-size:10px; color:var(--text-muted); margin-bottom:4px;">Detentor (★ = Ressonância Elemental):</label>
+                            <select id="select-trial-${g.rank}" class="input-dark" style="font-size:12px; padding:8px;">${opts}</select>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <button onclick="openKnightCard(document.getElementById('select-trial-${g.rank}').value)" class="btn">Card</button>
+                            <button onclick="startClothTrial(document.getElementById('select-trial-${g.rank}').value)" ${g.unlocked ? '' : 'disabled'} class="btn" style="flex:1;">
+                                Desafiar Detentor
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('missions-grid').innerHTML = SANCTUARY_CHALLENGES.map(m => {
+                const can = state.vigor >= m.vigor;
+                return `
+                    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                <strong style="font-size:13px;">${m.name}</strong>
+                                <span style="font-size:12px; font-weight:700; color:var(--gold);">${m.power} CP</span>
+                            </div>
+                            <p style="font-size:11px; color:var(--text-muted); margin-bottom:6px;">${m.desc}</p>
+                            <div style="font-size:11px; color:#7dd3fc; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <span>+${m.statGain} Atributo</span> •
+                                <span>${ICON_STARDUST} ${m.stardust[0]}~${m.stardust[1]}</span> •
+                                <span>${ICON_ORICHALCUM} ${m.orichalcum[0]}~${m.orichalcum[1]}</span>
+                            </div>
+                        </div>
+                        <button onclick="startSanctuaryChallenge('${m.id}')" ${can ? '' : 'disabled'} class="btn" style="width:100%;">
+                            ${can ? `Enfrentar (-${m.vigor} Vigor)` : 'Vigor Insuficiente'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* ==========================================================================
+           11. ABA GUERRA SANTA (MASMORRA SEQUENCIAL #112 -> #1)
+           ========================================================================== */
+        function setHadesTier(tier) { hadesTierFilter = tier; renderHadesTab(); }
+
+        function renderHadesTab() {
+            const unlocked = hasAnyCloth();
+            document.getElementById('hades-locked-panel').classList.toggle('hidden', unlocked);
+            document.getElementById('hades-active-panel').classList.toggle('hidden', !unlocked);
+            if (!unlocked) return;
+
+            const nextTarget = getNextDungeonTarget();
+            const hero = document.getElementById('dungeon-current-card');
+
+            if (!nextTarget) {
+                hero.innerHTML = `
+                    <div style="text-align:center;">
+                        <h2 class="font-epic" style="font-size:22px; color:var(--gold);">Vitória Total na Guerra Santa!</h2>
+                        <p style="font-size:13px; color:#e2e8f0; margin-top:6px;">Todos os 112 inimigos do Exército de Hades foram derrotados!</p>
+                    </div>
+                `;
+            } else {
+                const canFight = isSpecterUnlocked(nextTarget) && state.vigor >= 15;
+                const tierTotals = { Bronze: 60, Prata: 36, Ouro: 12, Divino: 4 };
+                const tierDef = getTierDefeatedCount(nextTarget.tier);
+                const tierPct = Math.round((tierDef / tierTotals[nextTarget.tier]) * 100);
+                let lockReason = '';
+                if (nextTarget.tier === 'Prata' && !hasRankCloth('Prata')) lockReason = 'Conquiste uma Armadura de Prata para avançar!';
+                else if (nextTarget.tier === 'Ouro' && !hasRankCloth('Ouro')) lockReason = 'Conquiste uma Armadura de Ouro para avançar!';
+                else if (state.vigor < 15) lockReason = 'Vigor Insuficiente (15)';
+
+                hero.innerHTML = `
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:14px;">
+                        <div style="flex:1; min-width:240px;">
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px;">
+                                <span class="badge" style="background:rgba(168,85,247,0.3); color:#e9d5ff; border:1px solid #c084fc;">Alvo Atual da Masmorra • Rank #${nextTarget.rank}</span>
+                                <span class="badge" style="background:#1e293b; color:var(--gold);">${nextTarget.power} CP</span>
+                                ${elBadge(nextTarget.element)}
+                            </div>
+                            <h2 class="font-epic" style="font-size:21px; color:#fff;">${nextTarget.name}</h2>
+                            <p style="font-size:12px; color:#d8b4fe; margin-bottom:8px;">${nextTarget.star} • ${nextTarget.sapuris}</p>
+                            <div class="debuff-pill">☠ Maldição: ${nextTarget.debuff.name} — ${nextTarget.debuff.desc}</div>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:8px; min-width:210px;">
+                            <div style="font-size:11px; color:#cbd5e1; display:flex; justify-content:space-between;">
+                                <span>Progresso Tier ${nextTarget.tier}</span>
+                                <strong>${tierDef}/${tierTotals[nextTarget.tier]}</strong>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill" style="width:${tierPct}%; background:linear-gradient(90deg, #9333ea, #e879f9);"></div></div>
+                            <div style="display:flex; gap:8px; margin-top:4px;">
+                                <button onclick="openSpecterCard('${nextTarget.id}')" class="btn">Ver Card</button>
+                                <button onclick="startHadesCombat('${nextTarget.id}')" ${canFight ? '' : 'disabled'} class="btn btn-hades" style="flex:1;">
+                                    ${lockReason || 'Enfrentar (-15 Vigor)'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const tiers = [
+                { id: 'Bronze', label: `Bronze (${getTierDefeatedCount('Bronze')}/60)` },
+                { id: 'Prata',  label: `Prata (${getTierDefeatedCount('Prata')}/36)` },
+                { id: 'Ouro',   label: `Ouro (${getTierDefeatedCount('Ouro')}/12)` },
+                { id: 'Divino', label: `Divino (${getTierDefeatedCount('Divino')}/4)` }
+            ];
+            document.getElementById('hades-tier-filters').innerHTML = tiers.map(t => `
+                <button onclick="setHadesTier('${t.id}')" class="btn" style="padding:6px 10px; ${hadesTierFilter === t.id ? 'border-color:#c084fc; background:rgba(107,33,168,0.45); color:#f3e8ff;' : ''}">
+                    ${t.label}
+                </button>
+            `).join('');
+
+            const list = HADES_ARMY.filter(e => e.tier === hadesTierFilter).sort((a, b) => b.rank - a.rank);
+            document.getElementById('hades-grid').innerHTML = list.map(e => {
+                const defeated = !!state.defeatedHades[e.id];
+                const unlockedSp = isSpecterUnlocked(e);
+                const isCurrent = nextTarget && nextTarget.id === e.id;
+                return `
+                    <div onclick="openSpecterCard('${e.id}')" class="card" style="cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap:8px; opacity:${unlockedSp || defeated ? '1' : '0.58'}; border-color:${isCurrent ? '#e879f9' : defeated ? 'rgba(16,185,129,0.45)' : 'rgba(148,163,184,0.16)'};">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                <span class="badge" style="background:rgba(88,28,135,0.45); color:#e9d5ff;">#${e.rank} • ${e.power} CP</span>
+                                <span style="font-size:12px;">${defeated ? '✓' : unlockedSp ? '⚔' : '🔒'}</span>
+                            </div>
+                            <strong style="font-size:13px; color:#fff;">${e.name}</strong>
+                            <div style="font-size:11px; color:#d8b4fe;">${e.sapuris}</div>
+                            <div style="font-size:10px; color:#fda4af; margin-top:4px;">☠ ${e.debuff.name}</div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid rgba(148,163,184,0.12);">
+                            ${elBadge(e.element)}
+                            <button onclick="event.stopPropagation(); startHadesCombat('${e.id}')" ${unlockedSp && state.vigor >= 15 ? '' : 'disabled'} class="btn btn-hades" style="padding:5px 10px; font-size:11px;">
+                                ${!unlockedSp ? '🔒' : defeated ? 'Revanche' : 'Lutar (-15V)'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* ==========================================================================
+           12. ENCICLOPÉDIA & CARDS MODAIS
+           ========================================================================== */
+        function setEncSubTab(sub) { encSubTab = sub; encFilter1 = 'Todas'; encFilter2 = 'Todos'; renderEncyclopedia(); }
+        function setEncF1(v) { encFilter1 = v; renderEncyclopedia(); }
+        function setEncF2(v) { encFilter2 = v; renderEncyclopedia(); }
+
+        function renderEncyclopedia() {
+            document.getElementById('enc-tab-knights').style.borderColor = encSubTab === 'knights' ? 'var(--gold)' : '';
+            document.getElementById('enc-tab-specters').style.borderColor = encSubTab === 'specters' ? '#c084fc' : '';
+
+            const q = (document.getElementById('enc-search')?.value || '').toLowerCase().trim();
+            const fWrap = document.getElementById('enc-filters');
+            const grid = document.getElementById('enc-grid');
+
+            if (encSubTab === 'knights') {
+                fWrap.innerHTML = `
+                    <select onchange="setEncF1(this.value)" class="input-dark" style="width:auto; padding:8px;">
+                        <option value="Todas" ${encFilter1==='Todas'?'selected':''}>Todas Patentes (88)</option>
+                        <option value="Ouro" ${encFilter1==='Ouro'?'selected':''}>Ouro (12)</option>
+                        <option value="Prata" ${encFilter1==='Prata'?'selected':''}>Prata (24)</option>
+                        <option value="Bronze" ${encFilter1==='Bronze'?'selected':''}>Bronze (52)</option>
+                        <option value="Conquistadas" ${encFilter1==='Conquistadas'?'selected':''}>Conquistadas</option>
+                    </select>
+                    <select onchange="setEncF2(this.value)" class="input-dark" style="width:auto; padding:8px;">
+                        <option value="Todos" ${encFilter2==='Todos'?'selected':''}>Todos Elementos</option>
+                        <option value="Fogo" ${encFilter2==='Fogo'?'selected':''}>Fogo</option>
+                        <option value="Terra" ${encFilter2==='Terra'?'selected':''}>Terra</option>
+                        <option value="Ar" ${encFilter2==='Ar'?'selected':''}>Ar</option>
+                        <option value="Água" ${encFilter2==='Água'?'selected':''}>Água</option>
+                    </select>
+                `;
+                const list = CONSTELLATIONS.filter(c => {
+                    if (encFilter1 === 'Conquistadas' && !state.ownedCloths[c.id]) return false;
+                    if (['Ouro','Prata','Bronze'].includes(encFilter1) && c.rank !== encFilter1) return false;
+                    if (encFilter2 !== 'Todos' && c.element !== encFilter2) return false;
+                    if (q && !c.name.toLowerCase().includes(q) && !c.holderName.toLowerCase().includes(q)) return false;
+                    return true;
+                });
+                grid.innerHTML = list.map(c => {
+                    const owned = !!state.ownedCloths[c.id];
+                    return `
+                        <div onclick="openKnightCard('${c.id}')" class="card" style="cursor:pointer;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                                <span class="badge" style="background:#1e293b; color:${c.rank==='Ouro'?'var(--gold)':c.rank==='Prata'?'#e2e8f0':'#fb923c'};">${c.rank}</span>
+                                ${elBadge(c.element)}
+                            </div>
+                            <strong style="font-size:13px;">${c.holderName} de ${c.name}</strong>
+                            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Detentor: ${c.holderPower} CP • Armadura: +${c.baseBonusCP} CP</div>
+                            <div style="font-size:10px; color:#6ee7b7; margin-top:4px;">★ ${c.clothBuff.label}</div>
+                            <div style="font-size:11px; margin-top:5px; color:${owned ? '#34d399' : '#94a3b8'};">${owned ? '✓ Conquistada' : 'Clique para abrir Card →'}</div>
+                        </div>
+                    `;
+                }).join('') || '<p style="font-size:12px; color:var(--text-muted);">Nenhum cavaleiro encontrado.</p>';
+            } else {
+                fWrap.innerHTML = `
+                    <select onchange="setEncF1(this.value)" class="input-dark" style="width:auto; padding:8px;">
+                        <option value="Todas" ${encFilter1==='Todas'?'selected':''}>Todos Tiers (112)</option>
+                        <option value="Divino" ${encFilter1==='Divino'?'selected':''}>Divino (4)</option>
+                        <option value="Ouro" ${encFilter1==='Ouro'?'selected':''}>Ouro (12)</option>
+                        <option value="Prata" ${encFilter1==='Prata'?'selected':''}>Prata (36)</option>
+                        <option value="Bronze" ${encFilter1==='Bronze'?'selected':''}>Bronze (60)</option>
+                    </select>
+                `;
+                const list = HADES_ARMY.filter(e => {
+                    if (encFilter1 !== 'Todas' && e.tier !== encFilter1) return false;
+                    if (q && !e.name.toLowerCase().includes(q) && !e.sapuris.toLowerCase().includes(q) && !e.star.toLowerCase().includes(q)) return false;
+                    return true;
+                });
+                grid.innerHTML = list.map(e => {
+                    const def = !!state.defeatedHades[e.id];
+                    return `
+                        <div onclick="openSpecterCard('${e.id}')" class="card" style="cursor:pointer; border-color:rgba(168,85,247,0.3);">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                                <span class="badge" style="background:rgba(88,28,135,0.45); color:#e9d5ff;">#${e.rank} • ${e.tier}</span>
+                                ${elBadge(e.element)}
+                            </div>
+                            <strong style="font-size:13px;">${e.name}</strong>
+                            <div style="font-size:11px; color:#d8b4fe;">${e.sapuris} • ${e.power} CP</div>
+                            <div style="font-size:10px; color:#fda4af; margin-top:3px;">☠ ${e.debuff.name}</div>
+                            <div style="font-size:11px; margin-top:5px; color:${def ? '#34d399' : '#94a3b8'};">${def ? '✓ Derrotado' : 'Clique para abrir Card →'}</div>
+                        </div>
+                    `;
+                }).join('') || '<p style="font-size:12px; color:var(--text-muted);">Nenhum espectro encontrado.</p>';
+            }
+        }
+
+        function openKnightCard(clothId) {
+            const c = getClothById(clothId);
+            if (!c) return;
+            const owned = state.ownedCloths[c.id];
+            const isEq = state.equippedClothId === c.id;
+            const res = c.element === state.signElement;
+            const unlocked = c.rank === 'Bronze' || (c.rank === 'Prata' && getTierDefeatedCount('Bronze') >= 60) || (c.rank === 'Ouro' && getTierDefeatedCount('Prata') >= 36);
+
+            document.getElementById('profile-modal-content').innerHTML = `
+                <div style="padding-right:32px;">
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                        <span class="badge" style="background:#1e293b; color:var(--gold);">Cavaleiro de ${c.rank}</span>
+                        ${elBadge(c.element)}
+                        <span class="badge buff-badge">★ ${c.clothBuff.label}</span>
+                        ${res ? '<span class="badge resonance-badge">Ressonância Elemental (+15% CP Armadura)</span>' : ''}
+                    </div>
+                    <h2 class="font-epic" style="font-size:21px;">${c.holderName} de ${c.name}</h2>
+                    <div style="font-size:12px; color:var(--text-muted);">${c.holderTitle}</div>
+                </div>
+                <p style="font-size:13px; color:#cbd5e1; margin:12px 0;">${c.lore}</p>
+                <div class="card" style="margin-bottom:12px;">
+                    <div style="font-size:12px; color:var(--gold); font-weight:700; margin-bottom:4px;">Armadura de ${c.name} (+${c.baseBonusCP} CP Base Padronizado)</div>
+                    <p style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">${c.clothDesc}</p>
+                    <div style="font-size:11px; color:#7dd3fc;">
+                        Bônus Base: +${c.bonuses.for} FOR, +${c.bonuses.cos} COS, +${c.bonuses.vel} VEL, +${c.bonuses.res} RES, +${c.bonuses.sen} SEN
+                    </div>
+                </div>
+                <div style="font-size:12px; margin-bottom:14px;">
+                    <strong>Detentor Atual:</strong> ${c.holderPower} CP • HP ${c.holderHp} • Técnica: <strong style="color:var(--gold);">${c.skillName}</strong>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+                    ${owned ? `<button onclick="equipCloth('${c.id}'); closeProfileModal();" ${isEq ? 'disabled' : ''} class="btn btn-gold">${isEq ? 'Equipada' : 'Equipar Armadura'}</button>` : ''}
+                    <button onclick="closeProfileModal(); startClothTrial('${c.id}');" ${unlocked ? '' : 'disabled'} class="btn">
+                        ${unlocked ? 'Desafiar ' + c.holderName : '🔒 Patente Bloqueada'}
+                    </button>
+                </div>
+            `;
+            document.getElementById('profile-modal').classList.remove('hidden');
+        }
+
+        function openSpecterCard(specterId) {
+            const e = HADES_ARMY.find(x => x.id === specterId);
+            if (!e) return;
+            const unlocked = isSpecterUnlocked(e);
+            const canFight = unlocked && state.vigor >= 15;
+            document.getElementById('profile-modal-content').innerHTML = `
+                <div style="padding-right:32px;">
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                        <span class="badge" style="background:rgba(88,28,135,0.5); color:#e9d5ff;">Rank #${e.rank} • Tier ${e.tier}</span>
+                        ${elBadge(e.element)}
+                    </div>
+                    <h2 class="font-epic" style="font-size:21px;">${e.name}</h2>
+                    <div style="font-size:12px; color:#d8b4fe;">${e.star} • ${e.sapuris}</div>
+                </div>
+                <p style="font-size:13px; color:#cbd5e1; margin:12px 0;">${e.lore}</p>
+                <div class="debuff-pill" style="margin-bottom:12px;">☠ Maldição da Sapuris: ${e.debuff.name} — ${e.debuff.desc}</div>
+                <div class="card" style="margin-bottom:14px; font-size:12px;">
+                    <div><strong>Poder:</strong> ${e.power} CP • <strong>HP:</strong> ${e.hp} • <strong>Técnica:</strong> <span style="color:#d8b4fe;">${e.skillName}</span></div>
+                    <div style="margin-top:6px; color:#7dd3fc; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span>Recompensa: +${e.rewards.statGain} Atributo</span> •
+                        <span>${ICON_STARDUST} +${e.rewards.stardust}</span> •
+                        <span>${ICON_ORICHALCUM} +${e.rewards.orichalcum}</span>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button onclick="closeProfileModal(); startHadesCombat('${e.id}');" ${canFight ? '' : 'disabled'} class="btn btn-hades">
+                        ${!unlocked ? '🔒 Derrote o Espectro Anterior' : state.vigor < 15 ? 'Vigor Insuficiente (15)' : 'Enfrentar (-15 Vigor)'}
+                    </button>
+                </div>
+            `;
+            document.getElementById('profile-modal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() { document.getElementById('profile-modal').classList.add('hidden'); }
+
+        function equipCloth(clothId) {
+            if (!state.ownedCloths[clothId]) return;
+            state.equippedClothId = clothId;
+            const c = getClothById(clothId);
+            addLog(`Você vestiu a Armadura de ${c.name} (${c.rank}).`);
+            saveGame(); renderAll();
+            showToast(`Armadura de ${c.name} equipada!`, 'success');
+        }
+
+        /* ==========================================================================
+           13. OFICINA DE JAMIEL (CUSTO ESCALADO POR TIER) & SAVE
+           ========================================================================== */
+        function renderJamiel() {
+            const box = document.getElementById('jamiel-content');
+            if (!state.equippedClothId || !state.ownedCloths[state.equippedClothId]) {
+                box.innerHTML = `<div class="card" style="text-align:center; font-size:12px; color:var(--text-muted);">Conquiste e equipe uma Armadura para usar a Oficina de Mu em Jamiel.</div>`;
+                return;
+            }
+            const cloth = getClothById(state.equippedClothId);
+            const owned = state.ownedCloths[cloth.id];
+            const col = getDurabilityColor(owned.durability);
+            const costPerPct = REPAIR_COST_PER_PCT[cloth.rank] || 2;
+
+            const missing = 100 - owned.durability;
+            const quickRestore = Math.min(20, missing);
+            const quickCost = quickRestore * costPerPct;
+            const fullCost = missing * costPerPct;
+
+            const nextLevel = owned.level + 1;
+            const upgCost = nextLevel * 3;
+            const cpGainNext = Math.round(cloth.baseBonusCP * 0.10 * getDurabilityFactor(owned.durability));
+
+            box.innerHTML = `
+                <div class="card" style="margin-bottom:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <strong class="font-epic" style="font-size:15px;">${cloth.name} (${cloth.rank})</strong>
+                        <span class="badge rank-badge">Aprimoramento +${owned.level} / +5</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                        <span>Durabilidade Atual (Taxa: ${costPerPct} Pó Estelar / +1%):</span>
+                        <strong style="color:${col};">${owned.durability}% / 100%</strong>
+                    </div>
+                    <div class="bar-track" style="margin-bottom:14px;"><div class="bar-fill" style="width:${owned.durability}%; background:${col};"></div></div>
+
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <button onclick="repairCloth(${quickRestore}, ${quickCost})" ${missing === 0 || state.stardust < quickCost ? 'disabled' : ''} class="btn" style="justify-content:space-between; width:100%;">
+                            <span>Reparo Rápido: Restaura <strong>+${quickRestore}%</strong> (${owned.durability}% → ${owned.durability + quickRestore}%)</span>
+                            <span style="display:inline-flex; align-items:center; gap:4px; color:#7dd3fc;">${ICON_STARDUST} ${quickCost}</span>
+                        </button>
+                        <button onclick="repairCloth(${missing}, ${fullCost})" ${missing === 0 || state.stardust < fullCost ? 'disabled' : ''} class="btn" style="justify-content:space-between; width:100%;">
+                            <span>Reparo Completo: Restaura <strong>+${missing}%</strong> (${owned.durability}% → 100%)</span>
+                            <span style="display:inline-flex; align-items:center; gap:4px; color:#7dd3fc;">${ICON_STARDUST} ${fullCost}</span>
+                        </button>
+                        <button onclick="upgradeCloth()" ${owned.level >= 5 || state.orichalcum < upgCost ? 'disabled' : ''} class="btn" style="justify-content:space-between; width:100%; border-color:rgba(168,85,247,0.45);">
+                            <span>${owned.level >= 5 ? 'Aprimoramento Máximo (+5)' : `Aprimorar para +${nextLevel} (+${cpGainNext} CP adicional)`}</span>
+                            ${owned.level >= 5 ? '' : `<span style="display:inline-flex; align-items:center; gap:4px; color:#c4b5fd;">${ICON_ORICHALCUM} ${upgCost}</span>`}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function repairCloth(restorePct, cost) {
+            const owned = state.ownedCloths[state.equippedClothId];
+            if (!owned || restorePct <= 0 || state.stardust < cost) return;
+            state.stardust -= cost;
+            owned.durability = Math.min(100, owned.durability + restorePct);
+            addLog(`Mu reparou sua armadura em +${restorePct}% (agora ${owned.durability}%) por ${cost} Pó Estelar.`);
+            saveGame(); renderAll();
+            showToast(`Armadura reparada em +${restorePct}%!`, 'success');
+        }
+
+        function upgradeCloth() {
+            const owned = state.ownedCloths[state.equippedClothId];
+            const cost = (owned.level + 1) * 3;
+            if (!owned || owned.level >= 5 || state.orichalcum < cost) return;
+            state.orichalcum -= cost;
+            owned.level += 1;
+            addLog(`Armadura aprimorada para +${owned.level} em Jamiel (-${cost} Oricalco).`);
+            saveGame(); renderAll();
+            showToast(`Armadura aprimorada para +${owned.level}!`, 'success');
+        }
+
+        function exportSave() {
+            const t = document.createElement('textarea');
+            t.value = JSON.stringify(state);
+            document.body.appendChild(t); t.select();
+            try { document.execCommand('copy'); showToast('Save copiado para a área de transferência!', 'success'); } catch (e) { showToast('Erro ao copiar.', 'error'); }
+            document.body.removeChild(t);
+        }
+        function toggleImportBox() { document.getElementById('import-box').classList.toggle('hidden'); }
+        function importSave() {
+            try {
+                const p = JSON.parse(document.getElementById('import-textarea').value.trim());
+                if (!p || !p.name || !p.stats) throw new Error();
+                state = p; saveGame(); renderAll();
+                document.getElementById('import-box').classList.add('hidden');
+                showToast('Save importado com sucesso!', 'success');
+            } catch (e) { showToast('JSON inválido.', 'error'); }
+        }
+        function confirmResetJourney() {
+            localStorage.removeItem(SAVE_KEY);
+            state = null;
+            document.getElementById('reset-modal').classList.add('hidden');
+            document.getElementById('game-app').classList.add('hidden');
+            document.getElementById('creation-screen').classList.remove('hidden');
+            renderCreationScreen();
+        }
+
+        /* ==========================================================================
+           14. COMBATE TÁTICO: PRIORIDADE DE VELOCIDADE, NOVA IA E FÓRMULAS CLARAS
+           ========================================================================== */
+        function startSanctuaryChallenge(id) {
+            const m = SANCTUARY_CHALLENGES.find(x => x.id === id);
+            if (!m || state.vigor < m.vigor) return;
+            state.vigor -= m.vigor;
+            saveGame(); renderAll();
+            initCombat({
+                type: 'mission', title: `Desafio: ${m.name}`, subtitle: 'Treinamento do Santuário',
+                enemyName: m.name, enemyPower: m.power, enemyHp: Math.round(120 + m.power * 2.2),
+                enemyStats: distributeByElement(m.power, 'Terra'),
+                enemySkill: 'Golpe Poderoso', debuff: null, enemyBuff: null, mission: m
+            });
+        }
+
+        function startClothTrial(clothId) {
+            const cloth = getClothById(clothId);
+            if (!cloth) return;
+            initCombat({
+                type: 'trial', title: `Disputa de ${cloth.rank}: ${cloth.name}`,
+                subtitle: `Detentor Atual: ${cloth.holderName}`,
+                enemyName: `${cloth.holderName} de ${cloth.name}`,
+                enemyPower: cloth.holderPower, enemyHp: cloth.holderHp,
+                enemyStats: { ...cloth.holderStats },
+                enemySkill: cloth.skillName, debuff: null, enemyBuff: cloth.clothBuff, cloth
+            });
+        }
+
+        function startHadesCombat(specterId) {
+            const sp = HADES_ARMY.find(x => x.id === specterId);
+            if (!sp || !isSpecterUnlocked(sp) || state.vigor < 15) return;
+            state.vigor -= 15;
+            saveGame(); renderAll();
+            initCombat({
+                type: 'hades', title: `Guerra Santa: Rank #${sp.rank}`,
+                subtitle: `${sp.star} • ${sp.sapuris}`,
+                enemyName: sp.name, enemyPower: sp.power, enemyHp: sp.hp,
+                enemyStats: { ...sp.stats },
+                enemySkill: sp.skillName, debuff: sp.debuff, enemyBuff: null, specter: sp
+            });
+        }
+
+        function initCombat(cfg) {
+            const baseStats = getTotalStats();
+            const effStats = { ...baseStats };
+            const debuff = cfg.debuff;
+
+            if (debuff) {
+                if (debuff.allStatPen) {
+                    ['for','cos','vel','res','sen'].forEach(k => effStats[k] = Math.max(1, Math.round(effStats[k] * (1 - debuff.allStatPen))));
+                }
+                if (debuff.statPen) {
+                    Object.entries(debuff.statPen).forEach(([k, pct]) => effStats[k] = Math.max(1, Math.round(effStats[k] * (1 - pct))));
+                }
+            }
+
+            const eqCloth = state.equippedClothId ? getClothById(state.equippedClothId) : null;
+            const eqOwned = state.equippedClothId ? state.ownedCloths[state.equippedClothId] : null;
+            const clothBuff = eqCloth ? eqCloth.clothBuff : null;
+            const resActive = isElementalResonanceActive();
+            const maxCosmo = resActive ? 120 : 100;
+
+            let maxHp = Math.round(135 + effStats.res * 5.2 + getCPBreakdown().cpTotal * 0.85);
+            if (clothBuff?.type === 'hpBonus') maxHp = Math.round(maxHp * (1 + clothBuff.val));
+
+            const skillCost = 50 + (debuff?.skillCostAdd || 0);
+
+            combatState = {
+                ...cfg, turn: 1, finished: false, resActive, skillCost,
+                player: {
+                    hp: maxHp, maxHp, cosmo: 25, maxCosmo,
+                    baseStats, stats: effStats, clothBuff,
+                    durability: eqOwned ? eqOwned.durability : null,
+                    buffDamage: false, defending: false,
+                    skillName: eqCloth ? eqCloth.skillName : 'Meteoro Básico',
+                    skillEffect: eqCloth ? eqCloth.skillEffect : 'crit'
+                },
+                enemy: {
+                    hp: cfg.enemyHp, maxHp: cfg.enemyHp, cosmo: 20, maxCosmo: 100,
+                    baseStats: { ...cfg.enemyStats }, stats: { ...cfg.enemyStats },
+                    buff: cfg.enemyBuff,
+                    buffDamage: false, defending: false, defendCooldown: 0,
+                    defBreak: 0, stunned: false
+                },
+                logs: [`O confronto contra ${cfg.enemyName} (${cfg.enemyPower} CP) começou!`]
+            };
+            if (debuff) combatState.logs.push(`☠ Maldição ativa: ${debuff.name} (${debuff.desc}).`);
+
+            document.getElementById('combat-title').textContent = cfg.title;
+            document.getElementById('combat-subtitle').textContent = cfg.subtitle;
+            document.getElementById('c-player-name').textContent = state.name;
+            document.getElementById('c-enemy-name').textContent = cfg.enemyName;
+            document.getElementById('c-enemy-cp-tag').textContent = `${cfg.enemyPower} CP`;
+            document.getElementById('c-skill-name').textContent = combatState.player.skillName;
+            document.getElementById('c-skill-cost').textContent = `-${skillCost} Cosmo`;
+
+            document.getElementById('combat-actions').classList.remove('hidden');
+            document.getElementById('combat-finish-wrap').classList.add('hidden');
+            document.getElementById('combat-modal').classList.remove('hidden');
+            updateCombatUI();
+        }
+
+        function renderStatBoxes(containerId, effStats, baseStats, extraBuffFor = false, extraDebuffRes = false) {
+            const keys = [['for','FOR'],['cos','COS'],['vel','VEL'],['res','RES'],['sen','SEN']];
+            document.getElementById(containerId).innerHTML = keys.map(([k, lbl]) => {
+                const eff = effStats[k];
+                const base = baseStats[k];
+                let cls = '';
+                if (eff < base || (k === 'res' && extraDebuffRes)) cls = 'stat-debuffed';
+                else if (eff > base || (k === 'for' && extraBuffFor)) cls = 'stat-buffed';
+                return `<div class="c-stat-cell ${cls}"><span class="lbl">${lbl}</span><span class="val">${eff}</span></div>`;
+            }).join('');
+        }
+
+        function updateCombatUI() {
+            const p = combatState.player;
+            const e = combatState.enemy;
+            const isMiracle = p.hp > 0 && (p.hp / p.maxHp) < 0.25;
+            const playerFaster = p.stats.vel >= e.stats.vel;
+
+            document.getElementById('combat-turn-badge').textContent = `Turno ${combatState.turn}`;
+            document.getElementById('combat-speed-badge').textContent = playerFaster ? '⚡ Você age primeiro (VEL)' : '⚡ Inimigo age primeiro (VEL)';
+            document.getElementById('miracle-banner').classList.toggle('hidden', !isMiracle);
+            document.getElementById('combat-player-box').classList.toggle('miracle-active', isMiracle);
+
+            document.getElementById('c-player-dur').textContent = p.durability !== null ? `Armadura: ${p.durability}%` : 'Sem Armadura';
+            document.getElementById('c-player-hp-text').textContent = `${Math.max(0, p.hp)}/${p.maxHp}`;
+            document.getElementById('c-player-hp-bar').style.width = `${Math.max(0, (p.hp / p.maxHp) * 100)}%`;
+            document.getElementById('c-player-cosmo-text').textContent = `${p.cosmo}/${p.maxCosmo}`;
+            document.getElementById('c-player-cosmo-bar').style.width = `${(p.cosmo / p.maxCosmo) * 100}%`;
+
+            document.getElementById('c-enemy-hp-text').textContent = `${Math.max(0, e.hp)}/${e.maxHp}`;
+            document.getElementById('c-enemy-hp-bar').style.width = `${Math.max(0, (e.hp / e.maxHp) * 100)}%`;
+            document.getElementById('c-enemy-cosmo-text').textContent = `${e.cosmo}/${e.maxCosmo}`;
+            document.getElementById('c-enemy-cosmo-bar').style.width = `${(e.cosmo / e.maxCosmo) * 100}%`;
+
+            // Atributos efetivos com destaque verde/vermelho
+            renderStatBoxes('c-player-stats', p.stats, p.baseStats, p.buffDamage || isMiracle, false);
+            renderStatBoxes('c-enemy-stats', e.stats, e.baseStats, e.buffDamage, e.defBreak > 0);
+
+            // Badges de Buffs e Debuffs do Jogador
+            const pBadges = [];
+            if (p.clothBuff) pBadges.push(`<span class="badge buff-badge">★ ${p.clothBuff.label}</span>`);
+            if (combatState.resActive) pBadges.push(`<span class="badge resonance-badge">Ressonância (+10% Téc.)</span>`);
+            if (p.buffDamage) pBadges.push(`<span class="badge buff-badge">Cosmo Elevado (+30%)</span>`);
+            if (combatState.debuff) pBadges.push(`<span class="badge debuff-badge">☠ ${combatState.debuff.name}: ${combatState.debuff.desc}</span>`);
+            document.getElementById('c-player-badges').innerHTML = pBadges.join('');
+
+            // Badges do Inimigo
+            const eBadges = [];
+            if (e.buff) eBadges.push(`<span class="badge buff-badge">★ ${e.buff.label}</span>`);
+            if (e.buffDamage) eBadges.push(`<span class="badge buff-badge">Cosmo Elevado (+30%)</span>`);
+            if (e.defBreak > 0) eBadges.push(`<span class="badge debuff-badge">Defesa Quebrada</span>`);
+            if (e.stunned) eBadges.push(`<span class="badge debuff-badge">Atordoado</span>`);
+            document.getElementById('c-enemy-badges').innerHTML = eBadges.join('');
+
+            document.getElementById('btn-combat-skill').disabled = p.cosmo < combatState.skillCost;
+            const logEl = document.getElementById('combat-log');
+            logEl.innerHTML = combatState.logs.map(l => `<div style="margin-bottom:4px;">${l}</div>`).join('');
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        // FÓRMULAS DE COMBATE EXATAS
+        function calcDodgeChance(defVel, atkVel, dodgeBuffPct, isDefending) {
+            const base = Math.max(0, Math.min(25, ((defVel - atkVel) / (atkVel + 100)) * 35));
+            return base + dodgeBuffPct + (isDefending ? 15 : 0);
+        }
+
+        function calcCritChance(sen, critBuff, isMiracle) {
+            const base = Math.min(0.45, 0.05 + (sen / (sen + 250)) * 0.35);
+            return Math.min(0.95, base + critBuff + (isMiracle ? 0.15 : 0));
+        }
+
+        function estimateDamage(atkStats, defStats, isSkill, defPen = 0) {
+            const effRes = defStats.res * (1 - defPen);
+            return isSkill
+                ? Math.max(15, (atkStats.cos * 2.35 + atkStats.for * 0.5) - (effRes * 0.45))
+                : Math.max(8, (atkStats.for * 1.45) - (effRes * 0.55));
+        }
+
+        // DECISÃO DA NOVA IA DO ADVERSÁRIO
+        function decideEnemyAction() {
+            const p = combatState.player;
+            const e = combatState.enemy;
+
+            // 1. Checagem de K.O. (se puder finalizar, NUNCA defende)
+            const estNormal = estimateDamage(e.stats, p.stats, false) * (e.buffDamage ? 1.30 : 1);
+            const estSkill = estimateDamage(e.stats, p.stats, true) * (e.buffDamage ? 1.30 : 1);
+            if (e.cosmo >= 50 && estSkill >= p.hp) return 'skill';
+            if (estNormal >= p.hp) return 'attack';
+
+            // 2. Defesa/Esquiva da IA (somente se player.cosmo >= 50 e sem cooldown)
+            if (p.cosmo >= 50 && e.defendCooldown === 0) {
+                const ratio = Math.min(1, (p.cosmo - 50) / 50);
+                const defendProb = 0.15 + ratio * 0.15; // 15% a 30%
+                if (Math.random() < defendProb) return 'defend';
+            }
+
+            // 3. Se Cosmo >= 50: probabilidade crescente de usar Técnica Especial (45% a 85%)
+            if (e.cosmo >= 50) {
+                const ratio = Math.min(1, (e.cosmo - 50) / 50);
+                const skillProb = 0.45 + ratio * 0.40;
+                return Math.random() < skillProb ? 'skill' : 'attack';
+            }
+
+            // 4. Se Cosmo < 50: Atacar ou Concentrar Cosmo (+35), NUNCA se cosmo + 35 > 100
+            if (e.cosmo + 35 <= 100 && Math.random() < 0.42) return 'burn';
+            return 'attack';
+        }
+
+        function executeActorTurn(isPlayer, action) {
+            const atk = isPlayer ? combatState.player : combatState.enemy;
+            const def = isPlayer ? combatState.enemy : combatState.player;
+            const atkName = isPlayer ? state.name : combatState.enemyName;
+            const db = combatState.debuff;
+
+            if (!isPlayer && atk.stunned) {
+                atk.stunned = false;
+                combatState.logs.push(`${atkName} estava atordoado e perdeu o turno!`);
+                return;
+            }
+
+            const isMiracle = isPlayer && (atk.hp / atk.maxHp) < 0.25;
+            const atkBuff = isPlayer ? atk.clothBuff : atk.buff;
+            const defBuff = isPlayer ? def.buff : def.clothBuff;
+            const cosmoGenMult = (isPlayer && db?.cosmoGenPen) ? (1 - db.cosmoGenPen) : 1;
+            const sleepTurn = isPlayer && db?.sleepEvery && (combatState.turn % db.sleepEvery === 0);
+            const actionMult = sleepTurn ? 0.55 : 1;
+            if (sleepTurn) combatState.logs.push(`☠ ${db.name}: O sono profundo reduziu a eficácia da sua ação!`);
+
+            if (action === 'defend') {
+                const gain = Math.round(15 * cosmoGenMult) + (isMiracle ? 15 : 0);
+                atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
+                if (!isPlayer) atk.defendCooldown = 2; // Impede defender no próximo turno
+                combatState.logs.push(`${atkName} assumiu Postura Defensiva (-55% dano, +15% esquiva, +${gain} Cosmo).`);
+                return;
+            }
+
+            if (action === 'burn') {
+                const baseGain = isPlayer ? 40 : 35;
+                const gain = Math.round(baseGain * cosmoGenMult) + (isMiracle ? 15 : 0);
+                atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
+                atk.buffDamage = true;
+                combatState.logs.push(`${atkName} concentrou o Cosmo! (+${gain} Cosmo e +30% dano no próximo turno).`);
+                return;
+            }
+
+            // Ataque Normal ou Técnica Especial
+            const isSkill = action === 'skill';
+            if (isSkill) {
+                const cost = isPlayer ? combatState.skillCost : 50;
+                atk.cosmo = Math.max(0, atk.cosmo - cost);
+            } else {
+                const gain = Math.round(25 * cosmoGenMult) + (isMiracle ? 15 : 0);
+                atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
+            }
+
+            // Checa Esquiva do Defensor
+            const dodgeChance = calcDodgeChance(def.stats.vel, atk.stats.vel, defBuff?.type === 'dodge' ? defBuff.val : 0, def.defending);
+            if (Math.random() * 100 < dodgeChance) {
+                atk.buffDamage = false;
+                combatState.logs.push(`💨 ${isPlayer ? combatState.enemyName : state.name} ESQUIVOU do golpe de ${atkName}!`);
+                return;
+            }
+
+            // Cálculo de Dano Base
+            const defPen = (atkBuff?.type === 'defPen' ? atkBuff.val : 0) + (!isPlayer ? 0 : (def.defBreak > 0 ? 0.25 : 0));
+            let dmg = estimateDamage(atk.stats, def.stats, isSkill, defPen);
+            dmg *= (0.95 + Math.random() * 0.10) * actionMult;
+
+            if (atk.buffDamage) dmg *= 1.30;
+            if (isMiracle) dmg *= 1.20;
+            if (isSkill && isPlayer && combatState.resActive) dmg *= 1.10;
+            if (isSkill && atkBuff?.type === 'skillDmg') dmg *= (1 + atkBuff.val);
+            if (!isSkill && atkBuff?.type === 'physDmg') dmg *= (1 + atkBuff.val);
+            if (!isSkill && isPlayer && db?.physDmgPen) dmg *= (1 - db.physDmgPen);
+
+            // Crítico
+            const critChance = calcCritChance(atk.stats.sen, atkBuff?.type === 'critChance' ? atkBuff.val : 0, isMiracle);
+            const isCrit = Math.random() < critChance;
+            if (isCrit) dmg *= (1.6 + (atkBuff?.type === 'critDmg' ? atkBuff.val : 0));
+
+            // Mitigações do Defensor
+            if (defBuff?.type === 'dmgReduce') dmg *= (1 - defBuff.val);
+            if (def.defending) dmg *= 0.45;
+
+            dmg = Math.max(5, Math.round(dmg));
+            def.hp -= dmg;
+            atk.buffDamage = false;
+
+            // Drenagem de Vida
+            let healTxt = '';
+            if (atkBuff?.type === 'lifesteal') {
+                const heal = Math.max(2, Math.round(dmg * atkBuff.val));
+                atk.hp = Math.min(atk.maxHp, atk.hp + heal);
+                healTxt = ` (+${heal} HP drenado)`;
+            }
+
+            // Efeito secundário de técnica do jogador
+            let extra = '';
+            if (isSkill && isPlayer) {
+                if (atk.skillEffect === 'break') { def.defBreak = 2; extra = ' Defesa quebrada!'; }
+                else if (atk.skillEffect === 'stun' && Math.random() < 0.40) { def.stunned = true; extra = ' Atordoado!'; }
+            }
+
+            // Desgaste extra de armadura por golpe inimigo
+            if (!isPlayer && db?.extraWear && state.equippedClothId && state.ownedCloths[state.equippedClothId]) {
+                state.ownedCloths[state.equippedClothId].durability = Math.max(0, state.ownedCloths[state.equippedClothId].durability - db.extraWear);
+                combatState.player.durability = state.ownedCloths[state.equippedClothId].durability;
+            }
+
+            const moveName = isSkill ? (isPlayer ? atk.skillName : combatState.enemySkill) : 'Ataque Físico';
+            combatState.logs.push(`${isSkill ? '⚡ ' : ''}${atkName} usou ${moveName} causando ${dmg} de dano${isCrit ? ' (CRÍTICO!)' : ''}${def.defending ? ' (Defendido!)' : ''}${healTxt}.${extra}`);
+        }
+
+        function combatAction(playerAction) {
+            if (!combatState || combatState.finished) return;
+            const p = combatState.player;
+            const e = combatState.enemy;
+            const db = combatState.debuff;
+
+            if (playerAction === 'skill' && p.cosmo < combatState.skillCost) return;
+
+            const enemyAction = decideEnemyAction();
+
+            // Posturas defensivas ativam no início do turno antes de qualquer golpe
+            p.defending = (playerAction === 'defend');
+            e.defending = (enemyAction === 'defend');
+
+            // Prioridade de Turno pela Velocidade efetiva (VEL)
+            const order = (p.stats.vel >= e.stats.vel)
+                ? [{ isPlayer: true, action: playerAction }, { isPlayer: false, action: enemyAction }]
+                : [{ isPlayer: false, action: enemyAction }, { isPlayer: true, action: playerAction }];
+
+            for (const step of order) {
+                executeActorTurn(step.isPlayer, step.action);
+                if (e.hp <= 0) { endCombat(true); return; }
+                if (p.hp <= 0) { endCombat(false); return; }
+            }
+
+            // Efeitos de Fim de Turno (Buff de Cosmo da Armadura & Maldições da Sapuris)
+            if (p.clothBuff?.type === 'cosmoRegen') {
+                p.cosmo = Math.min(p.maxCosmo, p.cosmo + p.clothBuff.val);
+            }
+            if (db && p.hp > 0) {
+                if (db.hpDrainPct) {
+                    const drain = Math.max(3, Math.round(p.maxHp * db.hpDrainPct));
+                    p.hp -= drain;
+                    combatState.logs.push(`☠ ${db.name}: Você perdeu ${drain} HP pela maldição!`);
+                }
+                if (db.cosmoDrain) {
+                    const lost = Math.min(p.cosmo, db.cosmoDrain);
+                    p.cosmo -= lost;
+                    if (lost > 0) combatState.logs.push(`☠ ${db.name}: Drenou ${lost} de Cosmo!`);
+                }
+            }
+
+            if (e.defBreak > 0) e.defBreak -= 1;
+            if (e.defendCooldown > 0) e.defendCooldown -= 1;
+            combatState.turn += 1;
+
+            if (p.hp <= 0) { endCombat(false); return; }
+            updateCombatUI();
+        }
+
+        function endCombat(victory) {
+            combatState.finished = true;
+            document.getElementById('combat-actions').classList.add('hidden');
+            document.getElementById('combat-finish-wrap').classList.remove('hidden');
+
+            if (state.equippedClothId && state.ownedCloths[state.equippedClothId]) {
+                const baseWear = combatState.type === 'mission' ? randInt(2, 4) : randInt(3, 6);
+                const wear = baseWear * (combatState.debuff?.wearMult || 1);
+                state.ownedCloths[state.equippedClothId].durability = Math.max(0, state.ownedCloths[state.equippedClothId].durability - wear);
+                combatState.player.durability = state.ownedCloths[state.equippedClothId].durability;
+            }
+
+            if (victory) {
+                if (combatState.type === 'mission') {
+                    const m = combatState.mission;
+                    const dust = randInt(m.stardust[0], m.stardust[1]);
+                    const ori = randInt(m.orichalcum[0], m.orichalcum[1]);
+                    state.stardust += dust; state.orichalcum += ori;
+                    const k = ['for','cos','vel','res','sen'][randInt(0, 4)];
+                    state.stats[k] += m.statGain;
+                    const msg = `VITÓRIA! +${dust} Pó Estelar, +${ori} Oricalco e +${m.statGain} ${k.toUpperCase()}.`;
+                    combatState.logs.push(`🏆 ${msg}`); addLog(`Venceu ${m.name}: ${msg}`);
+                } else if (combatState.type === 'trial') {
+                    const cloth = combatState.cloth;
+                    const wasFirst = !hasAnyCloth();
+                    if (!state.ownedCloths[cloth.id]) {
+                        state.ownedCloths[cloth.id] = { level: 0, durability: 100 };
+                        state.equippedClothId = cloth.id;
+                        combatState.logs.push(`👑 VITÓRIA! Você conquistou a Armadura de ${cloth.name} (${cloth.rank})!`);
+                        addLog(`Derrotou ${cloth.holderName} e conquistou a Armadura de ${cloth.name} (${cloth.rank})!`);
+                        combatState.celebration = {
+                            kicker: wasFirst ? 'Guerra Santa Deflagrada!' : 'Armadura Conquistada!',
+                            title: `Armadura de ${cloth.name} (${cloth.rank})`,
+                            desc: `Você derrotou ${cloth.holderName}! Buff Único: ${cloth.clothBuff.label}.${wasFirst ? ' A Masmorra do Exército de Hades (Tier Bronze) foi desbloqueada!' : ''}`
+                        };
+                    } else {
+                        state.orichalcum += 3;
+                        combatState.logs.push(`🏆 VITÓRIA! Venceu ${cloth.holderName} novamente (+3 Oricalco).`);
+                    }
+                } else if (combatState.type === 'hades') {
+                    const sp = combatState.specter;
+                    const firstTime = !state.defeatedHades[sp.id];
+                    state.defeatedHades[sp.id] = true;
+                    state.stardust += sp.rewards.stardust;
+                    state.orichalcum += sp.rewards.orichalcum;
+                    let statMsg = '';
+                    if (firstTime) {
+                        const k = ['for','cos','vel','res','sen'][randInt(0, 4)];
+                        state.stats[k] += sp.rewards.statGain;
+                        statMsg = `, +${sp.rewards.statGain} ${k.toUpperCase()}`;
+                    }
+                    const msg = `VITÓRIA! +${sp.rewards.stardust} Pó Estelar, +${sp.rewards.orichalcum} Oricalco${statMsg}.`;
+                    combatState.logs.push(`⚔️ ${msg}`);
+                    addLog(`Derrotou ${sp.name} (Rank #${sp.rank}): ${msg}`);
+                    if (sp.rank === 1 && firstTime) {
+                        combatState.celebration = {
+                            kicker: 'VITÓRIA NA GUERRA SANTA!',
+                            title: 'Hades Foi Derrotado!',
+                            desc: 'Seu Cosmo superou o Grande Eclipse! A paz retornou à Terra sob a proteção de Atena.'
+                        };
+                    }
+                }
+            } else {
+                combatState.logs.push(`💀 Você foi derrotado por ${combatState.enemyName}. Treine seu Cosmo e retorne!`);
+                addLog(`Derrotado por ${combatState.enemyName}.`);
+            }
+            saveGame(); renderAll(); updateCombatUI();
+        }
+
+        function closeCombatModal() {
+            document.getElementById('combat-modal').classList.add('hidden');
+            if (combatState && combatState.celebration) {
+                document.getElementById('celeb-kicker').textContent = combatState.celebration.kicker;
+                document.getElementById('celeb-title').textContent = combatState.celebration.title;
+                document.getElementById('celeb-desc').textContent = combatState.celebration.desc;
+                document.getElementById('celebration-modal').classList.remove('hidden');
+            }
+            combatState = null;
+        }
+
+        /* ==========================================================================
+           15. INICIALIZAÇÃO
+           ========================================================================== */
+        window.onload = function () {
+            if (loadGame()) {
+                document.getElementById('game-app').classList.remove('hidden');
+                renderAll();
+            } else {
+                document.getElementById('creation-screen').classList.remove('hidden');
+                renderCreationScreen();
+            }
+        };
+    </script>
+</body>
+</html>
