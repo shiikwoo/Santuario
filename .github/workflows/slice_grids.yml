@@ -50,9 +50,11 @@ jobs:
             git push
           fi
 
-          echo "=== CHARS ==="
-          ls -1 assets/chars/ | sort
-          echo "=== CLOTHS ==="
-          ls -1 assets/cloths/ | sort
-          echo "=== SKILLS ==="
-          ls -1 assets/skills/ | sort
+      - name: List generated WebP assets
+        run: |
+          echo "=== CHARS ($(find assets/chars -maxdepth 1 -type f -name '*.webp' | wc -l)) ==="
+          ls -1 assets/chars/ 2>/dev/null | sort
+          echo "=== CLOTHS ($(find assets/cloths -maxdepth 1 -type f -name '*.webp' | wc -l)) ==="
+          ls -1 assets/cloths/ 2>/dev/null | sort
+          echo "=== SKILLS ($(find assets/skills -maxdepth 1 -type f -name '*.webp' | wc -l)) ==="
+          ls -1 assets/skills/ 2>/dev/null | sort
