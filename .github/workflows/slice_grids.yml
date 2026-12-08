@@ -49,3 +49,10 @@ jobs:
             git pull --rebase
             git push
           fi
+
+          echo "=== CHARS ==="
+          ls -1 assets/chars/ | sort
+          echo "=== CLOTHS ==="
+          ls -1 assets/cloths/ | sort
+          echo "=== SKILLS ==="
+          ls -1 assets/skills/ | sort
