@@ -75,6 +75,45 @@
         /* =====================================================================
            FEEDBACK VISUAL DE COMBATE ESTILO POKÉMON & SPRITES DO GITHUB
            ===================================================================== */
+        
+        .sprite-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            background: rgba(5, 8, 20, 0.9);
+            flex-shrink: 0;
+        }
+        .sprite-skill-banner {
+            width: 112px;
+            height: 63px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid rgba(245, 197, 66, 0.4);
+            background: rgba(5, 8, 20, 0.9);
+            flex-shrink: 0;
+        }
+        .sprite-pair {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .hud-emblem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .sign-resonance-badge {
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.28), rgba(244, 63, 94, 0.24));
+            border: 1px solid rgba(250, 204, 21, 0.85);
+            color: #fef08a;
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
         .sprite-avatar {
             width: 56px;
             height: 56px;
@@ -527,7 +566,7 @@
                     A Guerra Santa das 88 Constelações
                 </p>
                 <p style="font-size: 13px; color: #cbd5e1; margin-top: 10px;">
-                    Evolua de Aspirante até conquistar a <strong style="color: var(--gold);">Armadura de Ouro do seu Signo</strong> e derrote os <strong style="color: #d8b4fe;">112 Inimigos do Exército de Hades</strong> em uma masmorra sequencial desafiadora.
+                    Evolua de Aspirante passando pelas patentes de <strong style="color: var(--bronze);">Bronze</strong>, <strong style="color: var(--silver);">Prata</strong> e <strong style="color: var(--gold);">Ouro</strong>, e derrote os <strong style="color: #d8b4fe;">112 Inimigos do Exército de Hades</strong> em uma masmorra sequencial desafiadora.
                 </p>
             </div>
 
@@ -538,7 +577,7 @@
                 </div>
 
                 <div>
-                    <label style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">Signo Guardião (Define seu Elemento e Armadura de Ouro Destinada)</label>
+                    <label style="display: block; font-size: 11px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">Signo Guardião (Define seu Elemento e concede Bônus de Ressonância do Signo com a Armadura de Ouro correspondente)</label>
                     <div id="zodiac-grid" class="grid-4" style="gap: 8px;"></div>
                 </div>
 
@@ -573,6 +612,7 @@
                             <span>Armadura: <strong id="hud-cloth" class="rank-text">Nenhuma</strong></span>
                             <span>Poder Total: <strong id="hud-cp" style="color: var(--gold);">50 CP</strong></span>
                             <span id="hud-resonance-badge" class="badge resonance-badge hidden">Ressonância Elemental</span>
+                            <span id="hud-sign-resonance-badge" class="badge sign-resonance-badge hidden">★ Ressonância do Signo</span>
                         </div>
                     </div>
                 </div>
@@ -623,7 +663,7 @@
             <button onclick="switchTab('armors')" id="tab-armors" class="tab-btn">Armaduras & Desafios</button>
             <button onclick="switchTab('hades')" id="tab-hades" class="tab-btn" style="color: #d8b4fe;">Guerra Santa</button>
             <button onclick="switchTab('encyclopedia')" id="tab-encyclopedia" class="tab-btn">Enciclopédia</button>
-            <button onclick="switchTab('jamiel')" id="tab-jamiel" class="tab-btn">Jamiel & Save</button>
+            <button onclick="switchTab('jamiel')" id="tab-jamiel" class="tab-btn">Jamiel</button>
         </nav>
 
         <main>
@@ -658,8 +698,6 @@
 
             <!-- ABA 2: ARMADURAS & DESAFIOS -->
             <section id="view-armors" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
-                <div id="destiny-banner" class="panel" style="padding: 18px; border-color: rgba(245,197,66,0.45);"></div>
-
                 <div class="panel" style="padding: 18px;">
                     <h2 class="font-epic" style="font-size: 17px; color: var(--gold); margin-bottom: 4px;">Conquista de Armaduras (Portões de Patente)</h2>
                     <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
@@ -1445,12 +1483,44 @@
            IMAGENS DO GITHUB (CHARS, CLOTHS, SKILLS) COM FALLBACK AUTOMÁTICO
            ========================================================================== */
         const GITHUB_ASSETS = {
-            // Ajuste baseUrl se hospedar em outro caminho (ex: './assets/' ou 'https://raw.githubusercontent.com/usuario/repo/main/assets/')
             baseUrl: './assets/',
             charsDir: 'chars/',
             clothsDir: 'cloths/',
             skillsDir: 'skills/',
-            ext: '.png'
+            ext: '.webp',
+            noArmorFile: 'sem_armadura'
+        };
+
+        // Mapeamento dos nomes em português das 88 constelações para os slugs em inglês/latim dos arquivos .webp
+        const CONSTELLATION_SLUG_MAP = {
+            // Ouro (12)
+            'aries': 'aries', 'touro': 'taurus', 'gemeos': 'gemini', 'cancer': 'cancer',
+            'leao': 'leo', 'virgem': 'virgo', 'libra': 'libra', 'escorpiao': 'scorpio',
+            'sagitario': 'sagittarius', 'capricornio': 'capricorn', 'aquario': 'aquarius', 'peixes': 'pisces',
+            // Prata (24)
+            'lira': 'lyra', 'cefeu': 'cepheus', 'aguia': 'aquila', 'grou': 'grus',
+            'auriga': 'auriga', 'corvo': 'corvus', 'pavao': 'pavo', 'flecha': 'sagitta',
+            'mosca': 'musca', 'lagarto': 'lacerta', 'ofiuco': 'ophiuchus', 'perseu': 'perseus',
+            'hercules': 'hercules', 'caes_de_caca': 'canes_venatici', 'boieiro': 'bootes', 'altar': 'ara',
+            'centauro': 'centaurus', 'cao_maior': 'canis_major', 'cerbero': 'cerberus', 'triangulo': 'triangulum',
+            'taca': 'crater', 'baleia': 'cetus', 'popa': 'puppis', 'vela': 'vela',
+            // Bronze (52)
+            'fenix': 'phoenix', 'pegaso': 'pegasus', 'leao_menor': 'leo_minor', 'fornalha': 'fornax',
+            'coroa_austral': 'corona_australis', 'cao_menor': 'canis_minor', 'cruz_do_sul': 'crux',
+            'indio': 'indus', 'triangulo_austral': 'triangulum_australe',
+            'dragao': 'dragon', 'ursa_maior': 'ursa_major', 'lobo': 'lupus', 'camaleao': 'chamaeleon',
+            'lince': 'lynx', 'ursa_menor': 'ursa_minor', 'cinzel': 'caelum', 'compasso': 'circinus',
+            'relogio': 'horologium', 'lebre': 'lepus', 'mesa': 'mensa', 'raposinha': 'vulpecula',
+            'escultor': 'sculptor', 'escudo': 'scutum', 'serpente': 'serpens', 'girafa': 'camelopardalis',
+            'esquadro': 'norma',
+            'andromeda': 'andromeda', 'unicornio': 'monoceros', 'cavalo_menor': 'equuleus',
+            'cassiopeia': 'cassiopeia', 'coroa_boreal': 'corona_borealis', 'cabeleira_de_berenice': 'coma_berenices',
+            'sextante': 'sextans', 'pomba': 'columba', 'microscopio': 'microscopium', 'octante': 'octans',
+            'pintor': 'pictor', 'reticulo': 'reticulum', 'telescopio': 'telescopium', 'tucano': 'tucana',
+            'ave_do_paraiso': 'apus', 'bomba_de_ar': 'antlia',
+            'cisne': 'cygnus', 'hidra': 'hydra', 'golfinho': 'delphinus', 'carina': 'carina',
+            'eridano': 'eridanus', 'dourado': 'dorado', 'peixe_voador': 'volans', 'peixe_austral': 'piscis_austrinus',
+            'hidra_macho': 'hydrus', 'bussola': 'pyxis'
         };
 
         function slugifyAssetName(str) {
@@ -1462,15 +1532,29 @@
                 .replace(/^_+|_+$/g, '');
         }
 
+        function resolveConstellationSlug(nameOrId) {
+            const raw = slugifyAssetName(nameOrId);
+            return CONSTELLATION_SLUG_MAP[raw] || raw;
+        }
+
+        function getNoArmorSpriteUrl() {
+            return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.clothsDir}${GITHUB_ASSETS.noArmorFile}${GITHUB_ASSETS.ext}`;
+        }
+
         function getKnightSpriteUrl(cloth) {
             if (!cloth) return '';
-            const slug = slugifyAssetName(cloth.name || cloth.id);
+            const slug = resolveConstellationSlug(cloth.name || cloth.id);
             return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.charsDir}${slug}${GITHUB_ASSETS.ext}`;
         }
 
         function getClothSpriteUrl(cloth) {
-            if (!cloth) return '';
-            const slug = slugifyAssetName(cloth.name || cloth.id);
+            if (!cloth) return getNoArmorSpriteUrl();
+            const slug = resolveConstellationSlug(cloth.name || cloth.id);
+            return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.clothsDir}${slug}${GITHUB_ASSETS.ext}`;
+        }
+
+        function getSignGoldClothSpriteUrl(signName) {
+            const slug = resolveConstellationSlug(signName);
             return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.clothsDir}${slug}${GITHUB_ASSETS.ext}`;
         }
 
@@ -1478,6 +1562,13 @@
             if (!specter) return '';
             const slug = slugifyAssetName(specter.name || specter.id);
             return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.charsDir}${slug}${GITHUB_ASSETS.ext}`;
+        }
+
+        function getSapurisSpriteUrl(specter) {
+            if (!specter) return '';
+            const sapName = (specter.sapuris || '').replace(/^Sapuris\s+(Suprema\s+|Divina\s+)?(de\s+|da\s+|do\s+)?/i, '');
+            const slug = slugifyAssetName(sapName || specter.name || specter.id);
+            return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.clothsDir}${slug}${GITHUB_ASSETS.ext}`;
         }
 
         function getSkillSpriteUrl(skillName) {
@@ -1604,12 +1695,20 @@
             return c ? c.element === state.signElement : false;
         }
 
+        function isSignResonanceActive(clothId = state?.equippedClothId) {
+            if (!state || !clothId) return false;
+            const c = getClothById(clothId);
+            return c ? (c.rank === 'Ouro' && c.name === state.signName) : false;
+        }
+
         function getCPBreakdown() {
             const cpAttributes = Math.round(state.stats.for + state.stats.cos + state.stats.vel + state.stats.res + state.stats.sen);
             if (!state.equippedClothId || !state.ownedCloths[state.equippedClothId]) {
                 return {
                     cpAttributes, cpClothBase: 0, cpClothUpgrade: 0, cpClothTotal: 0,
-                    cpResonance: 0, cpTotal: cpAttributes, durFactor: 1, durability: 100, level: 0, resonanceActive: false
+                    cpResonance: 0, cpSignResonance: 0, cpTotal: cpAttributes,
+                    durFactor: 1, durability: 100, level: 0,
+                    resonanceActive: false, signResonanceActive: false
                 };
             }
             const cloth = getClothById(state.equippedClothId);
@@ -1620,8 +1719,10 @@
             const cpClothUpgrade = rawBase * (owned.level * 0.10) * durFactor;
             const cpClothTotal = Math.round(cpClothBase + cpClothUpgrade);
             const resonanceActive = cloth.element === state.signElement;
+            const signResonanceActive = (cloth.rank === 'Ouro' && cloth.name === state.signName);
             const cpResonance = resonanceActive ? Math.round(cpClothTotal * 0.15) : 0;
-            const cpTotal = cpAttributes + cpClothTotal + cpResonance;
+            const cpSignResonance = signResonanceActive ? Math.round(cpClothTotal * 0.15) : 0;
+            const cpTotal = cpAttributes + cpClothTotal + cpResonance + cpSignResonance;
 
             return {
                 cpAttributes,
@@ -1629,11 +1730,13 @@
                 cpClothUpgrade: Math.round(cpClothUpgrade),
                 cpClothTotal,
                 cpResonance,
+                cpSignResonance,
                 cpTotal,
                 durFactor,
                 durability: owned.durability,
                 level: owned.level,
-                resonanceActive
+                resonanceActive,
+                signResonanceActive
             };
         }
 
@@ -1644,7 +1747,8 @@
             }
             const cloth = getClothById(state.equippedClothId);
             const owned = state.ownedCloths[cloth.id];
-            const mult = getDurabilityFactor(owned.durability) * (1 + owned.level * 0.10) * (b.resonanceActive ? 1.15 : 1.0);
+            const resMult = 1 + (b.resonanceActive ? 0.15 : 0) + (b.signResonanceActive ? 0.15 : 0);
+            const mult = getDurabilityFactor(owned.durability) * (1 + owned.level * 0.10) * resMult;
             return {
                 for: Math.round(state.stats.for + cloth.bonuses.for * mult),
                 cos: Math.round(state.stats.cos + cloth.bonuses.cos * mult),
@@ -1716,13 +1820,19 @@
                 </button>
             `).join('');
             const cur = ZODIAC_SIGNS.find(z => z.id === selectedSignId);
+            const goldClothImg = getSignGoldClothSpriteUrl(cur.name);
             document.getElementById('zodiac-preview').innerHTML = `
-                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                    <strong style="color: var(--gold);">Signo de ${cur.name}</strong> ${elBadge(cur.element)}
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    ${renderSpriteImg(goldClothImg, 'Armadura de ' + cur.name, 'sprite-avatar-lg')}
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                            <strong style="color: var(--gold);">Signo de ${cur.name}</strong> ${elBadge(cur.element)}
+                        </div>
+                        <p style="color: #cbd5e1;">
+                            Você iniciará com <strong>50 CP</strong> (${cur.bonusText}). Armaduras do elemento <strong>${cur.element}</strong> ativam a <strong>Ressonância Elemental (+15% CP)</strong>, e equipar a <strong style="color: var(--gold);">Armadura de Ouro de ${cur.name}</strong> ativa a <strong>Ressonância do Signo (+15% CP extra)</strong>!
+                        </p>
+                    </div>
                 </div>
-                <p style="color: #cbd5e1;">
-                    Você iniciará com <strong>50 CP</strong> (${cur.bonusText}). Seu objetivo final é conquistar a <strong style="color: var(--gold);">Armadura de Ouro de ${cur.name}</strong> e derrotar Hades. Armaduras do elemento <strong>${cur.element}</strong> ativam a <strong>Ressonância Elemental</strong>!
-                </p>
             `;
         }
 
@@ -1777,16 +1887,39 @@
             const eqOwned = state.equippedClothId ? state.ownedCloths[state.equippedClothId] : null;
             document.getElementById('hud-cloth').textContent = eqCloth ? `${eqCloth.name} (${eqCloth.rank}${eqOwned.level > 0 ? ' +' + eqOwned.level : ''})` : 'Nenhuma';
             document.getElementById('hud-resonance-badge').classList.toggle('hidden', !cp.resonanceActive);
+            document.getElementById('hud-sign-resonance-badge').classList.toggle('hidden', !cp.signResonanceActive);
+
+            const emblemEl = document.getElementById('hud-emblem');
+            const hudArmorUrl = eqCloth ? getClothSpriteUrl(eqCloth) : getNoArmorSpriteUrl();
+            emblemEl.innerHTML = `<img src="${hudArmorUrl}" alt="${eqCloth ? eqCloth.name : 'Sem Armadura'}" onerror="this.remove(); this.parentElement.textContent='★';">`;
 
             const vPct = Math.round((state.vigor / state.maxVigor) * 100);
             document.getElementById('hud-vigor-text').textContent = `${state.vigor}/${state.maxVigor}`;
             document.getElementById('hud-vigor-bar').style.width = `${vPct}%`;
 
-            const destiny = getDestinyGoldCloth();
-            const hasDestiny = !!state.ownedCloths[destiny.id];
-            document.getElementById('goal-gold-text').textContent = `Armadura de Ouro de ${destiny.name}`;
-            document.getElementById('goal-gold-status').textContent = hasDestiny ? 'Conquistada!' : 'Em andamento';
-            document.getElementById('goal-gold-status').style.color = hasDestiny ? '#34d399' : 'var(--gold)';
+            // Meta 1 progressiva: Bronze -> Prata -> Ouro
+            const hasBronze = hasRankCloth('Bronze');
+            const hasPrata = hasRankCloth('Prata');
+            const hasOuro = hasRankCloth('Ouro');
+            const goalTextEl = document.getElementById('goal-gold-text');
+            const goalStatusEl = document.getElementById('goal-gold-status');
+            if (!hasBronze && !hasPrata && !hasOuro) {
+                goalTextEl.textContent = 'Conquistar Armadura de Bronze';
+                goalStatusEl.textContent = 'Em andamento';
+                goalStatusEl.style.color = 'var(--bronze)';
+            } else if (!hasPrata && !hasOuro) {
+                goalTextEl.textContent = 'Conquistar Armadura de Prata';
+                goalStatusEl.textContent = 'Em andamento';
+                goalStatusEl.style.color = 'var(--silver)';
+            } else if (!hasOuro) {
+                goalTextEl.textContent = 'Conquistar Armadura de Ouro';
+                goalStatusEl.textContent = 'Em andamento';
+                goalStatusEl.style.color = 'var(--gold)';
+            } else {
+                goalTextEl.textContent = 'Patente de Cavaleiro de Ouro';
+                goalStatusEl.textContent = 'Conquistada!';
+                goalStatusEl.style.color = '#34d399';
+            }
 
             const defCount = Object.keys(state.defeatedHades).length;
             document.getElementById('goal-hades-status').textContent = state.defeatedHades['hades_1']
@@ -1827,6 +1960,12 @@
                     <span style="color:#cbd5e1;">Ressonância Elemental (${state.signElement})</span>
                     <strong style="color:${cp.resonanceActive ? '#fde047' : '#64748b'};">
                         ${cp.resonanceActive ? `+${cp.cpResonance} CP (Ativa)` : '0 CP (Inativa)'}
+                    </strong>
+                </div>
+                <div class="cp-row">
+                    <span style="color:#cbd5e1;">Ressonância do Signo (${state.signName})</span>
+                    <strong style="color:${cp.signResonanceActive ? '#fef08a' : '#64748b'};">
+                        ${cp.signResonanceActive ? `+${cp.cpSignResonance} CP (Ativa)` : '0 CP (Inativa)'}
                     </strong>
                 </div>
             `;
@@ -1976,36 +2115,32 @@
         /* ==========================================================================
            10. ABA ARMADURAS & DESAFIOS
            ========================================================================== */
+        function updateTrialCardPreview(rank) {
+            const sel = document.getElementById(`select-trial-${rank}`);
+            const previewEl = document.getElementById(`trial-preview-${rank}`);
+            if (!sel || !previewEl) return;
+            const c = getClothById(sel.value);
+            if (!c) return;
+            const isSignMatch = (c.rank === 'Ouro' && c.name === state.signName);
+            previewEl.innerHTML = `
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; padding:8px; border-radius:10px; background:rgba(5,8,20,0.65); border:1px solid rgba(148,163,184,0.16);">
+                    <div class="sprite-pair">
+                        ${renderSpriteImg(getKnightSpriteUrl(c), c.holderName, 'sprite-thumb')}
+                        ${renderSpriteImg(getClothSpriteUrl(c), c.name, 'sprite-thumb')}
+                    </div>
+                    <div style="min-width:0;">
+                        <div style="font-size:12px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.holderName} de ${c.name}</div>
+                        <div style="font-size:11px; color:var(--gold);">${c.holderPower} CP • ${c.element}</div>
+                        <div style="font-size:10px; color:#6ee7b7;">★ ${c.clothBuff.label}${isSignMatch ? ' • ★ Signo' : ''}</div>
+                    </div>
+                </div>
+            `;
+        }
+
         function renderArmorsTab() {
             const bronzeCleared = getTierDefeatedCount('Bronze');
             const silverCleared = getTierDefeatedCount('Prata');
             const destiny = getDestinyGoldCloth();
-            const hasDestiny = !!state.ownedCloths[destiny.id];
-            const goldUnlocked = silverCleared >= 36;
-
-            document.getElementById('destiny-banner').innerHTML = `
-                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
-                    <div>
-                        <div style="font-size:11px; text-transform:uppercase; color:var(--gold); font-weight:700;">Destino Principal do Cavaleiro</div>
-                        <h3 class="font-epic" style="font-size:18px; margin:3px 0;">Armadura de Ouro de ${destiny.name} — Detentor: ${destiny.holderName}</h3>
-                        <div style="font-size:12px; color:#cbd5e1; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-                            ${elBadge(destiny.element)}
-                            <span>Detentor: <strong style="color:var(--gold);">${destiny.holderPower} CP</strong></span> •
-                            <span>Armadura: <strong>+${destiny.baseBonusCP} CP</strong></span> •
-                            <span class="badge buff-badge">★ ${destiny.clothBuff.label}</span>
-                        </div>
-                    </div>
-                    <div style="display:flex; gap:8px;">
-                        <button onclick="openKnightCard('${destiny.id}')" class="btn">Ver Card</button>
-                        ${hasDestiny
-                            ? `<span class="badge" style="background:rgba(16,185,129,0.2); color:#34d399; border:1px solid #10b981; padding:8px 14px;">Conquistada!</span>`
-                            : `<button onclick="startClothTrial('${destiny.id}')" ${goldUnlocked ? '' : 'disabled'} class="btn btn-gold">
-                                ${goldUnlocked ? 'Desafiar ' + destiny.holderName : `Vença 36 Espectros de Prata (${silverCleared}/36)`}
-                               </button>`
-                        }
-                    </div>
-                </div>
-            `;
 
             const gates = [
                 {
@@ -2042,8 +2177,9 @@
                                 </span>
                             </div>
                             <p style="font-size:11px; color:${g.unlocked ? '#94a3b8' : '#fbbf24'}; margin-bottom:8px;">${g.gateText}</p>
+                            <div id="trial-preview-${g.rank}"></div>
                             <label style="display:block; font-size:10px; color:var(--text-muted); margin-bottom:4px;">Detentor (★ = Ressonância Elemental):</label>
-                            <select id="select-trial-${g.rank}" class="input-dark" style="font-size:12px; padding:8px;">${opts}</select>
+                            <select id="select-trial-${g.rank}" onchange="updateTrialCardPreview('${g.rank}')" class="input-dark" style="font-size:12px; padding:8px;">${opts}</select>
                         </div>
                         <div style="display:flex; gap:6px;">
                             <button onclick="openKnightCard(document.getElementById('select-trial-${g.rank}').value)" class="btn">Card</button>
@@ -2054,6 +2190,8 @@
                     </div>
                 `;
             }).join('');
+
+            ['Bronze', 'Prata', 'Ouro'].forEach(r => updateTrialCardPreview(r));
 
             document.getElementById('missions-grid').innerHTML = SANCTUARY_CHALLENGES.map(m => {
                 const can = state.vigor >= m.vigor;
@@ -2118,7 +2256,11 @@
                                 <span class="badge" style="background:#1e293b; color:var(--gold);">${nextTarget.power} CP</span>
                                 ${elBadge(nextTarget.element)}
                             </div>
-                            <h2 class="font-epic" style="font-size:21px; color:#fff;">${nextTarget.name}</h2>
+                            <div style="display:flex; align-items:center; gap:10px; margin:4px 0 6px;">
+                                ${renderSpriteImg(getSpecterSpriteUrl(nextTarget), nextTarget.name, 'sprite-avatar')}
+                                ${renderSpriteImg(getSapurisSpriteUrl(nextTarget), nextTarget.sapuris, 'sprite-avatar')}
+                                <h2 class="font-epic" style="font-size:21px; color:#fff;">${nextTarget.name}</h2>
+                            </div>
                             <p style="font-size:12px; color:#d8b4fe; margin-bottom:8px;">${nextTarget.star} • ${nextTarget.sapuris}</p>
                             <div class="debuff-pill">☠ Maldição: ${nextTarget.debuff.name} — ${nextTarget.debuff.desc}</div>
                         </div>
@@ -2163,9 +2305,17 @@
                                 <span class="badge" style="background:rgba(88,28,135,0.45); color:#e9d5ff;">#${e.rank} • ${e.power} CP</span>
                                 <span style="font-size:12px;">${defeated ? '✓' : unlockedSp ? '⚔' : '🔒'}</span>
                             </div>
-                            <strong style="font-size:13px; color:#fff;">${e.name}</strong>
-                            <div style="font-size:11px; color:#d8b4fe;">${e.sapuris}</div>
-                            <div style="font-size:10px; color:#fda4af; margin-top:4px;">☠ ${e.debuff.name}</div>
+                            <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                                <div class="sprite-pair">
+                                    ${renderSpriteImg(getSpecterSpriteUrl(e), e.name, 'sprite-thumb')}
+                                    ${renderSpriteImg(getSapurisSpriteUrl(e), e.sapuris, 'sprite-thumb')}
+                                </div>
+                                <div style="min-width:0;">
+                                    <strong style="font-size:13px; color:#fff;">${e.name}</strong>
+                                    <div style="font-size:11px; color:#d8b4fe;">${e.sapuris}</div>
+                                    <div style="font-size:10px; color:#fda4af; margin-top:2px;">☠ ${e.debuff.name}</div>
+                                </div>
+                            </div>
                         </div>
                         <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid rgba(148,163,184,0.12);">
                             ${elBadge(e.element)}
@@ -2225,8 +2375,16 @@
                                 <span class="badge" style="background:#1e293b; color:${c.rank==='Ouro'?'var(--gold)':c.rank==='Prata'?'#e2e8f0':'#fb923c'};">${c.rank}</span>
                                 ${elBadge(c.element)}
                             </div>
-                            <strong style="font-size:13px;">${c.holderName} de ${c.name}</strong>
-                            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Detentor: ${c.holderPower} CP • Armadura: +${c.baseBonusCP} CP</div>
+                            <div style="display:flex; align-items:center; gap:8px; margin:6px 0;">
+                                <div class="sprite-pair">
+                                    ${renderSpriteImg(getKnightSpriteUrl(c), c.holderName, 'sprite-thumb')}
+                                    ${renderSpriteImg(getClothSpriteUrl(c), c.name, 'sprite-thumb')}
+                                </div>
+                                <div style="min-width:0;">
+                                    <strong style="font-size:13px;">${c.holderName} de ${c.name}</strong>
+                                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Detentor: ${c.holderPower} CP • Armadura: +${c.baseBonusCP} CP</div>
+                                </div>
+                            </div>
                             <div style="font-size:10px; color:#6ee7b7; margin-top:4px;">★ ${c.clothBuff.label}</div>
                             <div style="font-size:11px; margin-top:5px; color:${owned ? '#34d399' : '#94a3b8'};">${owned ? '✓ Conquistada' : 'Clique para abrir Card →'}</div>
                         </div>
@@ -2255,8 +2413,16 @@
                                 <span class="badge" style="background:rgba(88,28,135,0.45); color:#e9d5ff;">#${e.rank} • ${e.tier}</span>
                                 ${elBadge(e.element)}
                             </div>
-                            <strong style="font-size:13px;">${e.name}</strong>
-                            <div style="font-size:11px; color:#d8b4fe;">${e.sapuris} • ${e.power} CP</div>
+                            <div style="display:flex; align-items:center; gap:8px; margin:6px 0;">
+                                <div class="sprite-pair">
+                                    ${renderSpriteImg(getSpecterSpriteUrl(e), e.name, 'sprite-thumb')}
+                                    ${renderSpriteImg(getSapurisSpriteUrl(e), e.sapuris, 'sprite-thumb')}
+                                </div>
+                                <div style="min-width:0;">
+                                    <strong style="font-size:13px;">${e.name}</strong>
+                                    <div style="font-size:11px; color:#d8b4fe;">${e.sapuris} • ${e.power} CP</div>
+                                </div>
+                            </div>
                             <div style="font-size:10px; color:#fda4af; margin-top:3px;">☠ ${e.debuff.name}</div>
                             <div style="font-size:11px; margin-top:5px; color:${def ? '#34d399' : '#94a3b8'};">${def ? '✓ Derrotado' : 'Clique para abrir Card →'}</div>
                         </div>
@@ -2280,6 +2446,7 @@
                         ${elBadge(c.element)}
                         <span class="badge buff-badge">★ ${c.clothBuff.label}</span>
                         ${res ? '<span class="badge resonance-badge">Ressonância Elemental (+15% CP Armadura)</span>' : ''}
+                        ${(c.rank === 'Ouro' && c.name === state.signName) ? '<span class="badge sign-resonance-badge">★ Ressonância do Signo (+15% CP Extra)</span>' : ''}
                     </div>
                     <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
                         ${renderSpriteImg(getKnightSpriteUrl(c), c.holderName, 'sprite-avatar-lg')}
@@ -2300,7 +2467,7 @@
                 </div>
                 <div class="skill-profile-box" style="margin-bottom:14px;">
                     <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
-                        ${renderSpriteImg(getSkillSpriteUrl(c.skillName), c.skillName, 'sprite-avatar')}
+                        ${renderSpriteImg(getSkillSpriteUrl(c.skillName), c.skillName, 'sprite-skill-banner')}
                         <div>
                             <div style="font-size:12px; color:var(--gold); font-weight:700;">Técnica Especial: ${c.skillName}</div>
                             <div style="font-size:11px; color:#fde68a; font-weight:600;">Status / Efeito: ${getSkillEffectMeta(c.skillEffect).shortLabel}</div>
@@ -2334,16 +2501,23 @@
                     </div>
                     <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
                         ${renderSpriteImg(getSpecterSpriteUrl(e), e.name, 'sprite-avatar-lg')}
+                        ${renderSpriteImg(getSapurisSpriteUrl(e), e.sapuris, 'sprite-avatar-lg')}
                         <div>
                             <h2 class="font-epic" style="font-size:21px;">${e.name}</h2>
+                            <div style="font-size:12px; color:#d8b4fe;">${e.star} • ${e.sapuris}</div>
                         </div>
                     </div>
-                    <div style="font-size:12px; color:#d8b4fe;">${e.star} • ${e.sapuris}</div>
                 </div>
                 <p style="font-size:13px; color:#cbd5e1; margin:12px 0;">${e.lore}</p>
                 <div class="debuff-pill" style="margin-bottom:12px;">☠ Maldição da Sapuris: ${e.debuff.name} — ${e.debuff.desc}</div>
-                <div class="card" style="margin-bottom:14px; font-size:12px;">
-                    <div><strong>Poder:</strong> ${e.power} CP • <strong>HP:</strong> ${e.hp} • <strong>Técnica:</strong> <span style="color:#d8b4fe;">${e.skillName}</span></div>
+                <div class="skill-profile-box" style="margin-bottom:14px;">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+                        ${renderSpriteImg(getSkillSpriteUrl(e.skillName), e.skillName, 'sprite-skill-banner')}
+                        <div>
+                            <div style="font-size:12px; color:#d8b4fe; font-weight:700;">Técnica Especial: ${e.skillName}</div>
+                            <div style="font-size:11px; color:#cbd5e1;"><strong>Poder:</strong> ${e.power} CP • <strong>HP:</strong> ${e.hp}</div>
+                        </div>
+                    </div>
                     <div style="margin-top:6px; color:#7dd3fc; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                         <span>Recompensa: +${e.rewards.statGain} Atributo</span> •
                         <span>${ICON_STARDUST} +${e.rewards.stardust}</span> •
@@ -2620,7 +2794,8 @@
             const eqOwned = state.equippedClothId ? state.ownedCloths[state.equippedClothId] : null;
             const clothBuff = eqCloth ? eqCloth.clothBuff : null;
             const resActive = isElementalResonanceActive();
-            const maxCosmo = resActive ? 120 : 100;
+            const signResActive = isSignResonanceActive();
+            const maxCosmo = (resActive || signResActive) ? 120 : 100;
 
             let maxHp = Math.round(135 + effStats.res * 5.2 + getCPBreakdown().cpTotal * 0.85);
             if (clothBuff?.type === 'hpBonus') maxHp = Math.round(maxHp * (1 + clothBuff.val));
@@ -2630,7 +2805,7 @@
             const skillSpriteUrl = eqCloth ? getSkillSpriteUrl(eqCloth.skillName) : '';
 
             combatState = {
-                ...cfg, turn: 1, finished: false, resActive, skillCost,
+                ...cfg, turn: 1, finished: false, resActive, signResActive, skillCost,
                 pendingQueue: [],
                 awaitingStep: false,
                 player: {
@@ -2759,7 +2934,8 @@
 
             const pBadges = [];
             if (p.clothBuff) pBadges.push(`<span class="badge buff-badge">★ ${p.clothBuff.label}</span>`);
-            if (combatState.resActive) pBadges.push(`<span class="badge resonance-badge">Ressonância (+10% Téc.)</span>`);
+            if (combatState.resActive) pBadges.push(`<span class="badge resonance-badge">Ressonância Elemental (+10% Téc.)</span>`);
+            if (combatState.signResActive) pBadges.push(`<span class="badge sign-resonance-badge">★ Ressonância do Signo (+10% Téc.)</span>`);
             if (p.buffDamage) pBadges.push(`<span class="badge buff-badge">Cosmo Elevado (+30%)</span>`);
             if (p.defending) pBadges.push(`<span class="badge buff-badge">Defendendo (-55% Dano / +15% Esquiva)</span>`);
             if (p.atkDownTurns > 0) pBadges.push(`<span class="badge debuff-badge">Ataque Reduzido (-25% ATK • ${p.atkDownTurns}t)</span>`);
@@ -2912,6 +3088,7 @@
             if (atk.buffDamage) dmg *= 1.30;
             if (isMiracle) dmg *= 1.20;
             if (isSkill && isPlayer && combatState.resActive) dmg *= 1.10;
+            if (isSkill && isPlayer && combatState.signResActive) dmg *= 1.10;
             if (isSkill && atkBuff?.type === 'skillDmg') dmg *= (1 + atkBuff.val);
             if (!isSkill && atkBuff?.type === 'physDmg') dmg *= (1 + atkBuff.val);
             if (!isSkill && isPlayer && db?.physDmgPen) dmg *= (1 - db.physDmgPen);
