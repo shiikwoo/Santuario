@@ -1537,14 +1537,149 @@
             return CONSTELLATION_SLUG_MAP[raw] || raw;
         }
 
+        // Overrides exatos para Cavaleiros cujo arquivo em assets/chars/ usa nome em inglês comum
+        const KNIGHT_CHAR_OVERRIDE = {
+            "leo_minor": "lionet",
+            "ursa_major": "bear.png",
+            "lupus": "wolf",
+            "circinus": "compass",
+            "serpens": "serpent",
+            "monoceros": "unicorn",
+            "microscopium": "microscope",
+            "antlia": "air_pump",
+            "volans": "piscis_volans",
+            "piscis_austrinus": "flying_fish",
+            "pyxis": "compass_needle",
+            "cerberus": "dark_cerberus",
+            "puppis": "altar_bell",
+            "vela": "orion"
+};
+
+        // Mapeamento completo dos 112 Espectros de Hades: rank -> [arquivo_em_chars, arquivo_em_cloths_e_skills]
+        const SPECTER_ASSET_MAP = {
+            1: ['hades', 'hades'],
+            2: ['thanatos', 'thanatos'],
+            3: ['hypnos', 'hypnos'],
+            4: ['pandora', 'pandora'],
+            5: ['dark_wyvern', 'wyvern'],
+            6: ['dark_griffon', 'griffon'],
+            7: ['dark_garuda', 'garuda'],
+            8: ['dark_phoenix', 'benu'],
+            9: ['dark_garuda', 'garuda'],
+            10: ['dark_griffon', 'griffon'],
+            11: ['dark_behemoth', 'behemoth'],
+            12: ['dark_balron', 'balron'],
+            13: ['dark_sphinx', 'sphinx'],
+            14: ['dark_harpia', 'harpia'],
+            15: ['dark_papillon', 'papillon'],
+            16: ['dark_basilisk', 'basilisk'],
+            17: ['dark_minotaur', 'minotaur'],
+            18: ['dark_dryad', 'alraune'],
+            19: ['swamp_fiend', 'nasu'],
+            20: ['necromancer', 'necromancer'],
+            21: ['dark_werewolf', 'lycaon'],
+            22: ['dark_scarab', 'deadly_beetle'],
+            23: ['dark_golem', 'golem'],
+            24: ['dark_troll', 'troll'],
+            25: ['dark_ferryman', 'acheron'],
+            26: ['dark_mandrake', 'mandrake'],
+            27: ['dark_monolith', 'genbu'],
+            28: ['dark_trickster', 'hanuman'],
+            29: ['dark_owl', 'owl'],
+            30: ['dark_chaos', 'mephistopheles'],
+            31: ['dark_chimera', 'chimera'],
+            32: ['dark_hydra', 'dark_hydra'],
+            33: ['shadow_knight', 'black_knight'],
+            34: ['dark_abyss_serpent', 'winged_serpent'],
+            35: ['dark_dragon', 'dark_dragon'],
+            36: ['dark_panther', 'shadow_panther'],
+            37: ['lesser_griffon', 'lesser_griffon'],
+            38: ['dark_cerberus', 'dark_cerberus'],
+            39: ['abyssal_crow', 'abyssal_crow'],
+            40: ['winged_fiend', 'winged_fiend'],
+            41: ['dark_shade', 'deep'],
+            42: ['dark_cyclops', 'cyclops'],
+            43: ['dark_python', 'worm'],
+            44: ['dark_dullahan', 'dullahan'],
+            45: ['dark_bat', 'bat'],
+            46: ['dark_medusa', 'gorgon'],
+            47: ['dark_lynx', 'elf'],
+            48: ['night_panther', 'cat_sith'],
+            49: ['dark_wing', 'sylph'],
+            50: ['dark_mantis', 'dryad'],
+            51: ['dark_demon_wheel', 'demon'],
+            52: ['dark_vampire', 'vampire'],
+            53: ['dark_shadow', 'shadow'],
+            54: ['dark_gargoyle', 'gargoyle'],
+            55: ['dark_siren', 'siren'],
+            56: ['dark_banshee', 'banshee'],
+            57: ['dark_manticore', 'manticore'],
+            58: ['dark_leviathan', 'leviathan'],
+            59: ['hellhound', 'hellhound'],
+            60: ['night_moth', 'night_moth'],
+            61: ['dark_toad', 'toad'],
+            62: ['dark_skeleton', 'skeleton'],
+            63: ['headless_rider', 'lesser_dullahan'],
+            64: ['scarab', 'scarab'],
+            65: ['salamander', 'salamander'],
+            66: ['triton', 'triton'],
+            67: ['abyssal_boar', 'infernal_boar'],
+            68: ['scorpion', 'black_scorpion'],
+            69: ['night_owl', 'black_owl'],
+            70: ['dark_jackal', 'jackal'],
+            71: ['nocturnal_hunter', 'hyena'],
+            72: ['dark_cinder', 'impious'],
+            73: ['dark_phantom_rider', 'wandering_specter'],
+            74: ['dark_viper_fang', 'black_spider'],
+            75: ['dark_serpent', 'frost_serpent'],
+            76: ['dark_eel', 'abyssal_eel'],
+            77: ['dark_mist', 'mist'],
+            78: ['dark_fiend', 'lesser_demon'],
+            79: ['dark_nightmare', 'nightmare'],
+            80: ['dark_vulture', 'vulture'],
+            81: ['dark_mole', 'giant_mole'],
+            82: ['dark_fury', 'fury'],
+            83: ['dark_viper', 'viper'],
+            84: ['dark_storm_harpia', 'lesser_harpia'],
+            85: ['ferryman', 'ferryman'],
+            86: ['infernal_beast', 'orthrus'],
+            87: ['dark_mamba', 'lamia'],
+            88: ['phantom', 'phantom'],
+            89: ['dark_ogre', 'ogre'],
+            90: ['dark_banshee_wail', 'leech'],
+            91: ['dark_jailer', 'jailer'],
+            92: ['dark_dirge', 'dirge'],
+            93: ['dark_magma', 'magma'],
+            94: ['dark_giant', 'giant'],
+            95: ['dark_titan', 'titan'],
+            96: ['dark_sea_beast', 'sea_beast'],
+            97: ['dark_whirlpool', 'whirlpool'],
+            98: ['dark_automaton', 'automaton'],
+            99: ['dark_crustacean', 'crab'],
+            100: ['dark_shark', 'shark'],
+            101: ['stone_serpent', 'black_serpent'],
+            102: ['dark_lion', 'black_lion'],
+            103: ['wild_boar', 'black_boar'],
+            104: ['bronze_bird', 'bronze_bird'],
+            105: ['dark_bull', 'black_bull'],
+            106: ['dark_steed', 'black_steed'],
+            107: ['dark_basalt', 'stone_serpent'],
+            108: ['dark_falcon', 'black_falcon'],
+            109: ['goblin', 'goblin'],
+            110: ['imp', 'imp'],
+            111: ['wraith', 'wraith'],
+            112: ['skeleton_soldier', 'skeleton_soldier']
+        };
+
         function getNoArmorSpriteUrl() {
             return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.clothsDir}${GITHUB_ASSETS.noArmorFile}${GITHUB_ASSETS.ext}`;
         }
 
         function getKnightSpriteUrl(cloth) {
             if (!cloth) return '';
-            const slug = resolveConstellationSlug(cloth.name || cloth.id);
-            return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.charsDir}${slug}${GITHUB_ASSETS.ext}`;
+            const baseSlug = resolveConstellationSlug(cloth.name || cloth.id);
+            const charSlug = KNIGHT_CHAR_OVERRIDE[baseSlug] || baseSlug;
+            return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.charsDir}${charSlug}${GITHUB_ASSETS.ext}`;
         }
 
         function getClothSpriteUrl(cloth) {
@@ -1560,20 +1695,28 @@
 
         function getSpecterSpriteUrl(specter) {
             if (!specter) return '';
-            const slug = slugifyAssetName(specter.name || specter.id);
+            const mapped = SPECTER_ASSET_MAP[specter.rank];
+            const slug = mapped ? mapped[0] : slugifyAssetName(specter.name || specter.id);
             return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.charsDir}${slug}${GITHUB_ASSETS.ext}`;
         }
 
         function getSapurisSpriteUrl(specter) {
             if (!specter) return '';
-            const sapName = (specter.sapuris || '').replace(/^Sapuris\s+(Suprema\s+|Divina\s+)?(de\s+|da\s+|do\s+)?/i, '');
-            const slug = slugifyAssetName(sapName || specter.name || specter.id);
+            const mapped = SPECTER_ASSET_MAP[specter.rank];
+            const slug = mapped ? mapped[1] : slugifyAssetName(specter.name || specter.id);
             return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.clothsDir}${slug}${GITHUB_ASSETS.ext}`;
         }
 
-        function getSkillSpriteUrl(skillName) {
-            if (!skillName) return '';
-            const slug = slugifyAssetName(skillName);
+        function getKnightSkillSpriteUrl(cloth) {
+            if (!cloth) return '';
+            const slug = resolveConstellationSlug(cloth.name || cloth.id);
+            return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.skillsDir}${slug}${GITHUB_ASSETS.ext}`;
+        }
+
+        function getSpecterSkillSpriteUrl(specter) {
+            if (!specter) return '';
+            const mapped = SPECTER_ASSET_MAP[specter.rank];
+            const slug = mapped ? mapped[1] : slugifyAssetName(specter.name || specter.id);
             return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.skillsDir}${slug}${GITHUB_ASSETS.ext}`;
         }
 
@@ -2467,7 +2610,7 @@
                 </div>
                 <div class="skill-profile-box" style="margin-bottom:14px;">
                     <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
-                        ${renderSpriteImg(getSkillSpriteUrl(c.skillName), c.skillName, 'sprite-skill-banner')}
+                        ${renderSpriteImg(getKnightSkillSpriteUrl(c), c.skillName, 'sprite-skill-banner')}
                         <div>
                             <div style="font-size:12px; color:var(--gold); font-weight:700;">Técnica Especial: ${c.skillName}</div>
                             <div style="font-size:11px; color:#fde68a; font-weight:600;">Status / Efeito: ${getSkillEffectMeta(c.skillEffect).shortLabel}</div>
@@ -2512,7 +2655,7 @@
                 <div class="debuff-pill" style="margin-bottom:12px;">☠ Maldição da Sapuris: ${e.debuff.name} — ${e.debuff.desc}</div>
                 <div class="skill-profile-box" style="margin-bottom:14px;">
                     <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
-                        ${renderSpriteImg(getSkillSpriteUrl(e.skillName), e.skillName, 'sprite-skill-banner')}
+                        ${renderSpriteImg(getSpecterSkillSpriteUrl(e), e.skillName, 'sprite-skill-banner')}
                         <div>
                             <div style="font-size:12px; color:#d8b4fe; font-weight:700;">Técnica Especial: ${e.skillName}</div>
                             <div style="font-size:11px; color:#cbd5e1;"><strong>Poder:</strong> ${e.power} CP • <strong>HP:</strong> ${e.hp}</div>
@@ -2802,7 +2945,7 @@
 
             const skillCost = 50 + (debuff?.skillCostAdd || 0);
             const playerSpriteUrl = eqCloth ? getKnightSpriteUrl(eqCloth) : '';
-            const skillSpriteUrl = eqCloth ? getSkillSpriteUrl(eqCloth.skillName) : '';
+            const skillSpriteUrl = eqCloth ? getKnightSkillSpriteUrl(eqCloth) : '';
 
             combatState = {
                 ...cfg, turn: 1, finished: false, resActive, signResActive, skillCost,
