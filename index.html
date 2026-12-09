@@ -735,6 +735,36 @@
             box-shadow: 0 0 22px rgba(245, 197, 66, 0.55) !important;
         }
 
+        .avatar-select-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 8px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            transition: all 0.18s ease;
+            text-align: center;
+        }
+        .avatar-select-card:hover {
+            border-color: rgba(245, 197, 66, 0.55);
+            transform: translateY(-1px);
+        }
+        .avatar-select-card.selected {
+            border-color: var(--gold);
+            background: rgba(245, 197, 66, 0.16);
+            box-shadow: 0 0 14px rgba(245, 197, 66, 0.3);
+        }
+        .avatar-select-thumb {
+            width: 68px;
+            height: 68px;
+            border-radius: 11px;
+            object-fit: cover;
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            background: rgba(5, 8, 20, 0.9);
+        }
+
         .creation-wrap {
             position: relative; z-index: 10;
             min-height: 100vh;
@@ -785,6 +815,17 @@
                 </div>
 
                 <div id="zodiac-preview" class="card" style="font-size: 12px;"></div>
+
+                <div>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+                        <label style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Escolha seu Personagem (Avatar usado no topo, nas batalhas e nas armaduras conquistadas)</label>
+                        <div style="display: flex; gap: 6px;">
+                            <button type="button" id="btn-gender-M" onclick="selectAvatarGender('M')" class="btn-mini-toggle active-2x">Masculino (4)</button>
+                            <button type="button" id="btn-gender-F" onclick="selectAvatarGender('F')" class="btn-mini-toggle">Feminino (4)</button>
+                        </div>
+                    </div>
+                    <div id="avatar-grid" class="grid-4" style="gap: 8px;"></div>
+                </div>
 
                 <button onclick="startNewJourney()" class="btn btn-gold" style="width: 100%; padding: 13px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;">
                     Despertar o Cosmo e Iniciar Jornada
@@ -883,11 +924,6 @@
                         <div id="stats-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
                         <div id="equipped-cloth-panel" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(148,163,184,0.15);"></div>
                     </div>
-
-                    <div class="panel" style="padding: 16px;">
-                        <h3 class="font-epic" style="font-size: 14px; margin-bottom: 10px; color: var(--gold);">Crônicas do Santuário</h3>
-                        <div id="sanctuary-log" class="scroll-box" style="font-size: 12px; color: #cbd5e1;"></div>
-                    </div>
                 </div>
 
                 <div class="panel" style="padding: 18px;">
@@ -971,14 +1007,11 @@
             <!-- ABA 5: JAMIEL -->
             <section id="view-jamiel" class="hidden">
                 <div class="panel" style="padding: 18px;">
-                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
-                        <div>
-                            <h2 class="font-epic" style="font-size: 17px; color: var(--cyan); margin-bottom: 4px;">Oficina & Montanhas de Jamiel</h2>
-                            <p style="font-size: 12px; color: var(--text-muted);">
-                                Colete Pó Estelar sem desgaste de armadura, repare a durabilidade (<strong>Bronze = 2</strong>, <strong>Prata = 5</strong>, <strong>Ouro = 10</strong> Pó / +1%) e aprimore com Oricalco (+10% CP por nível, até +5).
-                            </p>
-                        </div>
-                        <button onclick="openSaveModal()" class="btn" style="color: #7dd3fc;">💾 Gerenciar Save</button>
+                    <div style="margin-bottom: 12px;">
+                        <h2 class="font-epic" style="font-size: 17px; color: var(--cyan); margin-bottom: 4px;">Oficina & Montanhas de Jamiel</h2>
+                        <p style="font-size: 12px; color: var(--text-muted);">
+                            Colete Pó Estelar sem desgaste de armadura, repare a durabilidade (<strong>Bronze = 2</strong>, <strong>Prata = 5</strong>, <strong>Ouro = 10</strong> Pó / +1%) e aprimore com Oricalco (+10% CP por nível, até +5).
+                        </p>
                     </div>
                     <div id="jamiel-content"></div>
                 </div>
@@ -1910,6 +1943,22 @@
             112: ['skeleton_soldier', 'skeleton_soldier']
         };
 
+        const PLAYER_AVATARS = [
+            { id: 'player_m1', gender: 'M', label: 'Aprendiz Ardente' },
+            { id: 'player_m2', gender: 'M', label: 'Aprendiz Sereno' },
+            { id: 'player_m3', gender: 'M', label: 'Aprendiz Prateado' },
+            { id: 'player_m4', gender: 'M', label: 'Aprendiz Dourado' },
+            { id: 'player_f1', gender: 'F', label: 'Saintia Escarlate' },
+            { id: 'player_f2', gender: 'F', label: 'Saintia Índigo' },
+            { id: 'player_f3', gender: 'F', label: 'Saintia Solar' },
+            { id: 'player_f4', gender: 'F', label: 'Saintia Argêntea' }
+        ];
+
+        function getPlayerAvatarUrl(avatarId = state?.avatarId) {
+            const id = avatarId || 'player_m1';
+            return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.charsDir}${id}${GITHUB_ASSETS.ext}`;
+        }
+
         function getNoArmorSpriteUrl() {
             return `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.clothsDir}${GITHUB_ASSETS.noArmorFile}${GITHUB_ASSETS.ext}`;
         }
@@ -2202,16 +2251,19 @@
         const SAVE_KEY = 'santuario_guerra_santa_v4';
         let state = null;
         let selectedSignId = 'aries';
+        let selectedAvatarGender = 'M';
+        let selectedAvatarId = 'player_m1';
         let hadesTierFilter = 'Bronze';
         let encSubTab = 'knights';
         let encFilter1 = 'Todas';
         let encFilter2 = 'Todos';
         let combatState = null;
 
-        function createDefaultState(name, signId) {
+        function createDefaultState(name, signId, avatarId = 'player_m1') {
             const sign = ZODIAC_SIGNS.find(z => z.id === signId) || ZODIAC_SIGNS[0];
             return {
                 name: name.trim() || 'Cavaleiro',
+                avatarId: avatarId || 'player_m1',
                 signId: sign.id,
                 signName: sign.name,
                 signElement: sign.element,
@@ -2247,6 +2299,7 @@
                     if (parsed && parsed.name && parsed.stats) {
                         state = parsed;
                         if (!state.defeatedHades) state.defeatedHades = {};
+                        if (!state.avatarId) state.avatarId = 'player_m1';
                         return true;
                     }
                 }
@@ -2426,14 +2479,46 @@
                     </div>
                 </div>
             `;
+            renderAvatarSelectionGrid();
         }
 
         function selectZodiac(id) { selectedSignId = id; renderCreationScreen(); }
 
+        function selectAvatarGender(gender) {
+            selectedAvatarGender = gender;
+            const list = PLAYER_AVATARS.filter(a => a.gender === gender);
+            if (!list.some(a => a.id === selectedAvatarId) && list.length > 0) {
+                selectedAvatarId = list[0].id;
+            }
+            renderAvatarSelectionGrid();
+        }
+
+        function selectAvatar(avatarId) {
+            selectedAvatarId = avatarId;
+            renderAvatarSelectionGrid();
+        }
+
+        function renderAvatarSelectionGrid() {
+            const btnM = document.getElementById('btn-gender-M');
+            const btnF = document.getElementById('btn-gender-F');
+            if (btnM) btnM.classList.toggle('active-2x', selectedAvatarGender === 'M');
+            if (btnF) btnF.classList.toggle('active-2x', selectedAvatarGender === 'F');
+
+            const grid = document.getElementById('avatar-grid');
+            if (!grid) return;
+            const filtered = PLAYER_AVATARS.filter(a => a.gender === selectedAvatarGender);
+            grid.innerHTML = filtered.map(a => `
+                <button type="button" onclick="selectAvatar('${a.id}')" class="avatar-select-card ${selectedAvatarId === a.id ? 'selected' : ''}">
+                    <img src="${getPlayerAvatarUrl(a.id)}" alt="${a.label}" class="avatar-select-thumb" onerror="this.style.opacity='0.3'">
+                    <strong style="font-size: 11px; color: ${selectedAvatarId === a.id ? 'var(--gold)' : '#e2e8f0'};">${a.label}</strong>
+                </button>
+            `).join('');
+        }
+
         function startNewJourney() {
             const nameInput = document.getElementById('input-knight-name').value.trim();
             if (!nameInput) { showToast('Digite o nome do seu Cavaleiro.', 'warn'); return; }
-            state = createDefaultState(nameInput, selectedSignId);
+            state = createDefaultState(nameInput, selectedSignId, selectedAvatarId);
             saveGame();
             document.getElementById('creation-screen').classList.add('hidden');
             document.getElementById('game-app').classList.remove('hidden');
@@ -2482,8 +2567,8 @@
             document.getElementById('hud-sign-resonance-badge').classList.toggle('hidden', !cp.signResonanceActive);
 
             const emblemEl = document.getElementById('hud-emblem');
-            const hudArmorUrl = eqCloth ? getClothSpriteUrl(eqCloth) : getNoArmorSpriteUrl();
-            emblemEl.innerHTML = `<img src="${hudArmorUrl}" alt="${eqCloth ? eqCloth.name : 'Sem Armadura'}" onerror="this.remove(); this.parentElement.textContent='★';">`;
+            const playerAvatarUrl = getPlayerAvatarUrl();
+            emblemEl.innerHTML = `<img src="${playerAvatarUrl}" alt="${state.name}" onerror="this.remove(); this.parentElement.textContent='★';">`;
 
             const vPct = Math.round((state.vigor / state.maxVigor) * 100);
             document.getElementById('hud-vigor-text').textContent = `${state.vigor}/${state.maxVigor}`;
@@ -2631,7 +2716,7 @@
                 `;
             }).join('');
 
-            document.getElementById('sanctuary-log').innerHTML = state.logs.map(l => `<div style="padding:5px 0; border-bottom:1px solid rgba(148,163,184,0.1);">${l}</div>`).join('');
+
         }
 
         function doTraining(id) {
@@ -3041,13 +3126,13 @@
                         ${(c.rank === 'Ouro' && c.name === state.signName) ? '<span class="badge sign-resonance-badge">★ Ressonância do Signo (+15% CP Extra)</span>' : ''}
                     </div>
                     <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
-                        ${renderSpriteImg(getKnightSpriteUrl(c), c.holderName, 'sprite-avatar-lg')}
+                        ${renderSpriteImg(owned ? getPlayerAvatarUrl() : getKnightSpriteUrl(c), owned ? state.name : c.holderName, 'sprite-avatar-lg')}
                         ${renderSpriteImg(getClothSpriteUrl(c), c.name, 'sprite-avatar-lg')}
                         <div>
-                            <h2 class="font-epic" style="font-size:21px;">${c.holderName} de ${c.name}</h2>
+                            <h2 class="font-epic" style="font-size:21px;">${owned ? `${state.name} de ${c.name}` : `${c.holderName} de ${c.name}`}</h2>
+                            <div style="font-size:12px; color:var(--text-muted);">${owned ? `Armadura Conquistada (Detentor anterior: ${c.holderName})` : c.holderTitle}</div>
                         </div>
                     </div>
-                    <div style="font-size:12px; color:var(--text-muted);">${c.holderTitle}</div>
                 </div>
                 <p style="font-size:13px; color:#cbd5e1; margin:12px 0;">${c.lore}</p>
                 <div class="card" style="margin-bottom:12px;">
@@ -3460,7 +3545,7 @@
             if (clothBuff?.type === 'hpBonus') maxHp = Math.round(maxHp * (1 + clothBuff.val));
 
             const skillCost = 50 + (debuff?.skillCostAdd || 0);
-            const playerSpriteUrl = eqCloth ? getKnightSpriteUrl(eqCloth) : '';
+            const playerSpriteUrl = getPlayerAvatarUrl();
             const skillSpriteUrl = eqCloth ? getKnightSkillSpriteUrl(eqCloth) : '';
 
             combatState = {
