@@ -107,10 +107,31 @@
             background: rgba(15, 23, 42, 0.88);
             border: 1px solid rgba(148, 163, 184, 0.22);
             color: #cbd5e1;
+            transition: all 0.16s ease;
+        }
+        .wave-mini-pill:hover {
+            border-color: #e879f9;
+            color: #fff;
         }
         .wave-mini-pill.defeated {
             border-color: rgba(16, 185, 129, 0.5);
             color: #6ee7b7;
+        }
+        .wave-mini-pill.selected-pill {
+            border-color: var(--gold) !important;
+            background: rgba(245, 197, 66, 0.18) !important;
+            color: #fde047 !important;
+        }
+        .wave-member-preview {
+            margin-top: 8px;
+            padding: 8px;
+            border-radius: 10px;
+            background: rgba(5, 8, 20, 0.78);
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
 
         .battle-topbar-controls {
@@ -2302,6 +2323,7 @@
         let selectedAvatarGender = 'M';
         let selectedAvatarId = 'player_m1';
         let hadesTierFilter = 'Bronze';
+        const waveSelectedMember = {}; // waveId -> specterId
         let encSubTab = 'knights';
         let encFilter1 = 'Todas';
         let encFilter2 = 'Todos';
@@ -3085,16 +3107,22 @@
                 const nextWave = getNextWaveTargetForTier(hadesTierFilter);
                 const healPctLabel = Math.round((WAVE_CONFIG[hadesTierFilter]?.healPct || 0.25) * 100);
 
+                window.selectWaveMemberPreview = function(waveId, specterId) {
+                    waveSelectedMember[waveId] = specterId;
+                    renderHadesTab();
+                };
+
                 document.getElementById('hades-grid').innerHTML = waves.map(w => {
                     const done = isWaveCompleted(w);
                     const unlockedW = isWaveUnlocked(w);
                     const isCurW = nextWave && nextWave.id === w.id;
                     const defInWave = w.members.filter(m => !!state.defeatedHades[m.id]).length;
                     const firstPending = w.members.find(m => !state.defeatedHades[m.id]) || w.members[0];
-                    const leadSp = firstPending;
+                    const selectedId = waveSelectedMember[w.id] || firstPending.id;
+                    const selSp = w.members.find(m => m.id === selectedId) || firstPending;
 
                     return `
-                        <div onclick="openSpecterCard('${leadSp.id}')" class="card wave-card ${isCurW ? 'wave-current' : done ? 'wave-done' : ''}" style="opacity:${unlockedW || done ? '1' : '0.58'};">
+                        <div class="card wave-card ${isCurW ? 'wave-current' : done ? 'wave-done' : ''}" style="opacity:${unlockedW || done ? '1' : '0.58'};">
                             <div>
                                 <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
                                     <span class="badge" style="background:rgba(88,28,135,0.45); color:#e9d5ff;">Onda ${w.waveNum}/${w.totalWaves} • ${w.members.length} Espectros</span>
@@ -3102,8 +3130,8 @@
                                 </div>
                                 <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
                                     <div class="sprite-pair">
-                                        ${renderSpriteImg(getSpecterSpriteUrl(leadSp), leadSp.name, 'sprite-thumb')}
-                                        ${renderSpriteImg(getSapurisSpriteUrl(leadSp), leadSp.sapuris, 'sprite-thumb')}
+                                        ${renderSpriteImg(getSpecterSpriteUrl(selSp), selSp.name, 'sprite-thumb')}
+                                        ${renderSpriteImg(getSapurisSpriteUrl(selSp), selSp.sapuris, 'sprite-thumb')}
                                     </div>
                                     <div style="min-width:0;">
                                         <strong style="font-size:13px; color:#fff;">Onda ${w.waveNum} (${w.minPower}~${w.maxPower} CP)</strong>
@@ -3111,16 +3139,26 @@
                                         <div style="font-size:10px; color:#6ee7b7; margin-top:2px;">♥ Cura +${healPctLabel}% HP entre lutas</div>
                                     </div>
                                 </div>
+
+                                <div class="wave-member-preview">
+                                    <div style="min-width:0;">
+                                        <div style="font-size:11px; font-weight:700; color:#fde047; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">#${selSp.rank} ${selSp.name} (${selSp.power} CP)</div>
+                                        <div style="font-size:10px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${selSp.sapuris} • ${selSp.element}</div>
+                                    </div>
+                                    <button type="button" onclick="openSpecterCard('${selSp.id}')" class="btn" style="padding:4px 8px; font-size:10px; white-space:nowrap;">Card</button>
+                                </div>
+
                                 <div class="wave-roster-mini">
                                     ${w.members.map(m => {
                                         const mDef = !!state.defeatedHades[m.id];
-                                        return `<span class="wave-mini-pill ${mDef ? 'defeated' : ''}">#${m.rank} ${m.name}</span>`;
+                                        const isSel = m.id === selSp.id;
+                                        return `<button type="button" onclick="selectWaveMemberPreview('${w.id}', '${m.id}')" class="wave-mini-pill ${mDef ? 'defeated' : ''} ${isSel ? 'selected-pill' : ''}" title="Ver foto e Sapuris de #${m.rank} ${m.name}">#${m.rank}</button>`;
                                     }).join('')}
                                 </div>
                             </div>
                             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px solid rgba(148,163,184,0.12);">
                                 <span style="font-size:10px; color:var(--text-muted);">Custo: 15 Vigor</span>
-                                <button onclick="event.stopPropagation(); startHadesWave('${w.id}')" ${unlockedW && state.vigor >= 15 ? '' : 'disabled'} class="btn btn-hades" style="padding:5px 10px; font-size:11px;">
+                                <button onclick="startHadesWave('${w.id}')" ${unlockedW && state.vigor >= 15 ? '' : 'disabled'} class="btn btn-hades" style="padding:5px 10px; font-size:11px;">
                                     ${!unlockedW ? '🔒' : done ? 'Repetir Onda' : 'Iniciar Onda (-15V)'}
                                 </button>
                             </div>
