@@ -76,6 +76,32 @@
            FEEDBACK VISUAL DE COMBATE ESTILO POKÉMON & SPRITES DO GITHUB
            ===================================================================== */
         
+        .combat-action-btn {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 11px;
+            padding: 10px 12px !important;
+            text-align: left;
+        }
+        .combat-action-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid rgba(245, 197, 66, 0.4);
+            background: rgba(5, 8, 20, 0.92);
+            flex-shrink: 0;
+        }
+        .combat-action-body {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
         .sprite-thumb {
             width: 44px;
             height: 44px;
@@ -892,33 +918,45 @@
                 <button onclick="advancePendingCombatStep()" id="btn-next-step" class="btn btn-gold" style="padding: 6px 12px; font-size: 11px;">Próxima Ação ▶</button>
             </div>
             <div id="combat-actions" class="grid-2" style="gap: 10px; margin-bottom: 12px;">
-                <button onclick="combatAction('attack')" class="btn" style="flex-direction: column; align-items: flex-start; padding: 11px 14px;">
-                    <div style="width: 100%; display: flex; justify-content: space-between;">
-                        <strong>Atacar (Golpe Físico)</strong>
-                        <span style="color: #7dd3fc;">+25 Cosmo</span>
+                <button onclick="combatAction('attack')" class="btn combat-action-btn">
+                    <img id="c-action-img-attack" src="./assets/skills/physical_attack.webp" alt="Atacar" class="combat-action-thumb" onerror="this.style.display='none'">
+                    <div class="combat-action-body">
+                        <div style="width: 100%; display: flex; justify-content: space-between; gap: 6px;">
+                            <strong>Atacar (Golpe Físico)</strong>
+                            <span style="color: #7dd3fc; white-space: nowrap;">+25 Cosmo</span>
+                        </div>
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Golpe direto baseado em FOR.</span>
                     </div>
-                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Golpe direto baseado em FOR.</span>
                 </button>
-                <button onclick="combatAction('burn')" class="btn" style="flex-direction: column; align-items: flex-start; padding: 11px 14px;">
-                    <div style="width: 100%; display: flex; justify-content: space-between;">
-                        <strong>Queimar o Cosmo</strong>
-                        <span style="color: #7dd3fc;">+40 Cosmo</span>
+                <button onclick="combatAction('burn')" class="btn combat-action-btn">
+                    <img id="c-action-img-burn" src="./assets/skills/burn_cosmo.webp" alt="Queimar o Cosmo" class="combat-action-thumb" onerror="this.style.display='none'">
+                    <div class="combat-action-body">
+                        <div style="width: 100%; display: flex; justify-content: space-between; gap: 6px;">
+                            <strong>Queimar o Cosmo</strong>
+                            <span style="color: #7dd3fc; white-space: nowrap;">+40 Cosmo</span>
+                        </div>
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Concentra energia (+30% dano no próximo turno).</span>
                     </div>
-                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Concentra energia (+30% dano no próximo turno).</span>
                 </button>
-                <button id="btn-combat-skill" onclick="combatAction('skill')" class="btn" style="flex-direction: column; align-items: flex-start; padding: 11px 14px;">
-                    <div style="width: 100%; display: flex; justify-content: space-between;">
-                        <strong id="c-skill-name" style="color: var(--gold);">Meteoro Básico</strong>
-                        <span id="c-skill-cost" style="color: #fda4af;">-50 Cosmo</span>
+                <button id="btn-combat-skill" onclick="combatAction('skill')" class="btn combat-action-btn">
+                    <img id="c-action-img-skill" src="./assets/skills/pegasus.webp" alt="Técnica Especial" class="combat-action-thumb" onerror="this.style.display='none'">
+                    <div class="combat-action-body">
+                        <div style="width: 100%; display: flex; justify-content: space-between; gap: 6px;">
+                            <strong id="c-skill-name" style="color: var(--gold);">Meteoro Básico</strong>
+                            <span id="c-skill-cost" style="color: #fda4af; white-space: nowrap;">-50 Cosmo</span>
+                        </div>
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Técnica especial baseada em COS e FOR.</span>
                     </div>
-                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Técnica especial baseada em COS e FOR.</span>
                 </button>
-                <button onclick="combatAction('defend')" class="btn" style="flex-direction: column; align-items: flex-start; padding: 11px 14px;">
-                    <div style="width: 100%; display: flex; justify-content: space-between;">
-                        <strong>Defender / Esquivar</strong>
-                        <span style="color: #7dd3fc;">+15 Cosmo</span>
+                <button onclick="combatAction('defend')" class="btn combat-action-btn">
+                    <img id="c-action-img-defend" src="./assets/skills/defend_dodge.webp" alt="Defender / Esquivar" class="combat-action-thumb" onerror="this.style.display='none'">
+                    <div class="combat-action-body">
+                        <div style="width: 100%; display: flex; justify-content: space-between; gap: 6px;">
+                            <strong>Defender / Esquivar</strong>
+                            <span style="color: #7dd3fc; white-space: nowrap;">+15 Cosmo</span>
+                        </div>
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Ativa primeiro: -55% dano recebido e +15% esquiva.</span>
                     </div>
-                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">Ativa primeiro: -55% dano recebido e +15% esquiva.</span>
                 </button>
             </div>
 
@@ -1722,14 +1760,14 @@
             "pisces": "pisces",
             "cancer": "cancer",
             "lyra": "lyra",
-            "cepheus": "",
+            "cepheus": "cepheus",
             "aquila": "aquila",
-            "grus": "",
+            "grus": "grus",
             "auriga": "auriga",
             "corvus": "corvus",
-            "pavo": "",
+            "pavo": "pavo",
             "sagitta": "sagitta",
-            "musca": "",
+            "musca": "musca",
             "lacerta": "lacerta",
             "ophiuchus": "ophiuchus",
             "perseus": "perseus",
@@ -1738,26 +1776,26 @@
             "bootes": "bootes",
             "ara": "ara",
             "centaurus": "centaurus",
-            "canis_major": "",
+            "canis_major": "canis_major",
             "cerberus": "cerberus",
             "triangulum": "triangulum",
             "crater": "crater",
             "cetus": "cetus",
-            "puppis": "",
-            "vela": "",
+            "puppis": "puppis",
+            "vela": "vela",
             "phoenix": "phoenix",
             "pegasus": "pegasus",
             "leo_minor": "leo_minor",
             "fornax": "fornax",
-            "corona_australis": "",
-            "canis_minor": "",
-            "crux": "",
-            "indus": "",
-            "triangulum_australe": "",
+            "corona_australis": "corona_australis",
+            "canis_minor": "canis_minor",
+            "crux": "crux",
+            "indus": "indus",
+            "triangulum_australe": "triangulum_australe",
             "dragon": "dragon",
             "ursa_major": "ursa_major",
             "lupus": "lupus",
-            "chamaeleon": "chamaleon",
+            "chamaeleon": "chamaeleon",
             "lynx": "lynx",
             "ursa_minor": "ursa_minor",
             "caelum": "caelum",
@@ -1813,7 +1851,7 @@
             10: 'griffon',
             11: 'behemoth',
             12: 'balron',
-            13: '',
+            13: 'abyssal_gravity',
             14: 'harpia',
             15: 'papillon',
             16: 'basilisk',
@@ -1827,8 +1865,8 @@
             24: 'troll',
             25: 'acheron',
             26: 'mandrake',
-            27: '',
-            28: '',
+            27: 'abyssal_mirror',
+            28: 'abyssal_slam',
             29: 'owl',
             30: 'mephistopheles',
             31: 'chimera',
@@ -1845,74 +1883,74 @@
             42: 'cyclops',
             43: 'worm',
             44: 'dullahan',
-            45: '',
-            46: '',
-            47: '',
-            48: '',
-            49: '',
+            45: 'abyssal_song',
+            46: 'abyssal_spears',
+            47: 'abyssal_tentacle',
+            48: 'abyssal_whirlpool',
+            49: 'ash_rain',
             50: 'dryad',
-            51: '',
-            52: '',
-            53: '',
-            54: '',
-            55: '',
-            56: '',
-            57: '',
-            58: '',
-            59: '',
-            60: '',
-            61: '',
-            62: '',
-            63: '',
-            64: '',
-            65: '',
-            66: '',
-            67: '',
-            68: '',
-            69: '',
-            70: '',
-            71: '',
-            72: '',
-            73: '',
-            74: '',
-            75: '',
-            76: '',
-            77: '',
-            78: '',
-            79: '',
-            80: '',
-            81: '',
-            82: '',
-            83: '',
-            84: '',
-            85: '',
-            86: '',
-            87: '',
-            88: '',
-            89: '',
-            90: '',
-            91: '',
-            92: '',
-            93: '',
-            94: '',
-            95: '',
-            96: '',
-            97: '',
-            98: '',
-            99: '',
-            100: '',
-            101: '',
-            102: '',
-            103: '',
-            104: '',
-            105: '',
-            106: '',
-            107: '',
-            108: '',
-            109: '',
-            110: '',
-            111: '',
-            112: ''
+            51: 'astral_collapse',
+            52: 'black_shock',
+            53: 'blight_vortex',
+            54: 'bone_scythe',
+            55: 'brutal_charge',
+            56: 'burning_shadow',
+            57: 'chamaleon',
+            58: 'cocytus_frost',
+            59: 'crimson_drain',
+            60: 'crimson_eclipse',
+            61: 'crushing_leap',
+            62: 'curse_roots',
+            63: 'cursed_thorns',
+            64: 'dark_cinder',
+            65: 'dark_meteor',
+            66: 'dark_swarm',
+            67: 'death_messenger',
+            68: 'deep_fragrance',
+            69: 'doom_lightning',
+            70: 'dread_scream',
+            71: 'eclipse_flare',
+            72: 'eclipse_pillar',
+            73: 'fatal_swoop',
+            74: 'feline_claws',
+            75: 'final_eclipse',
+            76: 'frost_touch',
+            77: 'giant_fist',
+            78: 'glacial_breath',
+            79: 'granite_skin',
+            80: 'hell_magma',
+            81: 'hidden_stinger',
+            82: 'inferno_wave',
+            83: 'monolith_shatter',
+            84: 'mortal_lament',
+            85: 'murky_wave',
+            86: 'natural_curse',
+            87: 'night_scythe',
+            88: 'night_talons',
+            89: 'nightmare_sonar',
+            90: 'nocturnal_claws',
+            91: 'perdition_mist',
+            92: 'petrifying_gaze',
+            93: 'phantom_wisps',
+            94: 'rift_tear',
+            95: 'shadow_barrage',
+            96: 'shadow_chains',
+            97: 'shadow_cut',
+            98: 'shadow_ember',
+            99: 'shadow_fangs',
+            100: 'shadow_feathers',
+            101: 'shadow_threads',
+            102: 'shadow_web',
+            103: 'soul_harvest',
+            104: 'soul_pyre',
+            105: 'spectral_fog',
+            106: 'stealth_bite',
+            107: 'stygian_thunder',
+            108: 'stygian_tide',
+            109: 'swift_pounce',
+            110: 'tectonic_rift',
+            111: 'twilight_dust',
+            112: 'twin_eclipse'
         };
 
         function getKnightSkillSpriteUrl(cloth) {
@@ -3196,6 +3234,28 @@
             document.getElementById('c-enemy-cp-tag').textContent = `${cfg.enemyPower} CP`;
             document.getElementById('c-skill-name').textContent = combatState.player.skillName;
             document.getElementById('c-skill-cost').textContent = `-${skillCost} Cosmo`;
+
+            const genericActionSprites = {
+                attack: `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.skillsDir}physical_attack${GITHUB_ASSETS.ext}`,
+                burn: `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.skillsDir}burn_cosmo${GITHUB_ASSETS.ext}`,
+                defend: `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.skillsDir}defend_dodge${GITHUB_ASSETS.ext}`
+            };
+            const setActionImg = (elId, url) => {
+                const imgEl = document.getElementById(elId);
+                if (!imgEl) return;
+                if (url) {
+                    imgEl.src = url;
+                    imgEl.style.display = '';
+                    imgEl.onerror = () => { imgEl.style.display = 'none'; };
+                } else {
+                    imgEl.style.display = 'none';
+                }
+            };
+            setActionImg('c-action-img-attack', genericActionSprites.attack);
+            setActionImg('c-action-img-burn', genericActionSprites.burn);
+            setActionImg('c-action-img-defend', genericActionSprites.defend);
+            const activeSkillImg = skillSpriteUrl || `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.skillsDir}pegasus${GITHUB_ASSETS.ext}`;
+            setActionImg('c-action-img-skill', activeSkillImg);
 
             const pImg = document.getElementById('c-player-sprite');
             if (playerSpriteUrl) {
