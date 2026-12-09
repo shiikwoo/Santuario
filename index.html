@@ -79,6 +79,40 @@
         /* =====================================================================
            BATALHA ESTILO POKÉMON EMERALD (STAGE LIMPO + TEXT BOX ANIMADO)
            ===================================================================== */
+        .wave-card {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+        .wave-card.wave-current {
+            border-color: #e879f9 !important;
+            box-shadow: 0 0 18px rgba(192, 132, 252, 0.28);
+        }
+        .wave-card.wave-done {
+            border-color: rgba(16, 185, 129, 0.45) !important;
+        }
+        .wave-roster-mini {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 6px;
+        }
+        .wave-mini-pill {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #cbd5e1;
+        }
+        .wave-mini-pill.defeated {
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #6ee7b7;
+        }
+
         .battle-topbar-controls {
             display: flex;
             flex-wrap: wrap;
@@ -2919,6 +2953,60 @@
         /* ==========================================================================
            11. ABA GUERRA SANTA (MASMORRA SEQUENCIAL #112 -> #1)
            ========================================================================== */
+        const WAVE_CONFIG = {
+            Bronze: { size: 4, count: 15, healPct: 0.30 },
+            Prata:  { size: 3, count: 12, healPct: 0.25 }
+        };
+
+        function getWavesForTier(tier) {
+            const cfg = WAVE_CONFIG[tier];
+            if (!cfg) return [];
+            const sorted = HADES_ARMY.filter(e => e.tier === tier).sort((a, b) => b.rank - a.rank);
+            const waves = [];
+            for (let i = 0; i < sorted.length; i += cfg.size) {
+                const members = sorted.slice(i, i + cfg.size);
+                const waveNum = waves.length + 1;
+                waves.push({
+                    id: `wave_${tier.toLowerCase()}_${waveNum}`,
+                    tier,
+                    waveNum,
+                    totalWaves: cfg.count,
+                    healPct: cfg.healPct,
+                    members,
+                    minPower: Math.min(...members.map(m => m.power)),
+                    maxPower: Math.max(...members.map(m => m.power))
+                });
+            }
+            return waves;
+        }
+
+        function getWaveById(waveId) {
+            return [...getWavesForTier('Bronze'), ...getWavesForTier('Prata')].find(w => w.id === waveId) || null;
+        }
+
+        function getWaveForSpecter(specter) {
+            if (!specter) return null;
+            const waves = getWavesForTier(specter.tier);
+            return waves.find(w => w.members.some(m => m.id === specter.id)) || null;
+        }
+
+        function isWaveUnlocked(wave) {
+            if (!wave) return false;
+            if (!hasAnyCloth()) return false;
+            if (wave.tier === 'Prata' && !hasRankCloth('Prata')) return false;
+            const prev = wave.members[0];
+            return isSpecterUnlocked(prev);
+        }
+
+        function isWaveCompleted(wave) {
+            return !!wave && wave.members.every(m => !!state.defeatedHades[m.id]);
+        }
+
+        function getNextWaveTargetForTier(tier) {
+            const waves = getWavesForTier(tier);
+            return waves.find(w => !isWaveCompleted(w)) || null;
+        }
+
         function setHadesTier(tier) { hadesTierFilter = tier; renderHadesTab(); }
 
         function renderHadesTab() {
@@ -2992,39 +3080,88 @@
                 </button>
             `).join('');
 
-            const list = HADES_ARMY.filter(e => e.tier === hadesTierFilter).sort((a, b) => b.rank - a.rank);
-            document.getElementById('hades-grid').innerHTML = list.map(e => {
-                const defeated = !!state.defeatedHades[e.id];
-                const unlockedSp = isSpecterUnlocked(e);
-                const isCurrent = nextTarget && nextTarget.id === e.id;
-                return `
-                    <div onclick="openSpecterCard('${e.id}')" class="card" style="cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap:8px; opacity:${unlockedSp || defeated ? '1' : '0.58'}; border-color:${isCurrent ? '#e879f9' : defeated ? 'rgba(16,185,129,0.45)' : 'rgba(148,163,184,0.16)'};">
-                        <div>
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                                <span class="badge" style="background:rgba(88,28,135,0.45); color:#e9d5ff;">#${e.rank} • ${e.power} CP</span>
-                                <span style="font-size:12px;">${defeated ? '✓' : unlockedSp ? '⚔' : '🔒'}</span>
+            if (hadesTierFilter === 'Bronze' || hadesTierFilter === 'Prata') {
+                const waves = getWavesForTier(hadesTierFilter);
+                const nextWave = getNextWaveTargetForTier(hadesTierFilter);
+                const healPctLabel = Math.round((WAVE_CONFIG[hadesTierFilter]?.healPct || 0.25) * 100);
+
+                document.getElementById('hades-grid').innerHTML = waves.map(w => {
+                    const done = isWaveCompleted(w);
+                    const unlockedW = isWaveUnlocked(w);
+                    const isCurW = nextWave && nextWave.id === w.id;
+                    const defInWave = w.members.filter(m => !!state.defeatedHades[m.id]).length;
+                    const firstPending = w.members.find(m => !state.defeatedHades[m.id]) || w.members[0];
+                    const leadSp = firstPending;
+
+                    return `
+                        <div onclick="openSpecterCard('${leadSp.id}')" class="card wave-card ${isCurW ? 'wave-current' : done ? 'wave-done' : ''}" style="opacity:${unlockedW || done ? '1' : '0.58'};">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                                    <span class="badge" style="background:rgba(88,28,135,0.45); color:#e9d5ff;">Onda ${w.waveNum}/${w.totalWaves} • ${w.members.length} Espectros</span>
+                                    <span style="font-size:12px; font-weight:700; color:${done ? '#34d399' : '#d8b4fe'};">${done ? '✓' : `${defInWave}/${w.members.length}`}</span>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                                    <div class="sprite-pair">
+                                        ${renderSpriteImg(getSpecterSpriteUrl(leadSp), leadSp.name, 'sprite-thumb')}
+                                        ${renderSpriteImg(getSapurisSpriteUrl(leadSp), leadSp.sapuris, 'sprite-thumb')}
+                                    </div>
+                                    <div style="min-width:0;">
+                                        <strong style="font-size:13px; color:#fff;">Onda ${w.waveNum} (${w.minPower}~${w.maxPower} CP)</strong>
+                                        <div style="font-size:11px; color:#d8b4fe;">Ranks #${w.members[0].rank} ao #${w.members[w.members.length - 1].rank}</div>
+                                        <div style="font-size:10px; color:#6ee7b7; margin-top:2px;">♥ Cura +${healPctLabel}% HP entre lutas</div>
+                                    </div>
+                                </div>
+                                <div class="wave-roster-mini">
+                                    ${w.members.map(m => {
+                                        const mDef = !!state.defeatedHades[m.id];
+                                        return `<span class="wave-mini-pill ${mDef ? 'defeated' : ''}">#${m.rank} ${m.name}</span>`;
+                                    }).join('')}
+                                </div>
                             </div>
-                            <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
-                                <div class="sprite-pair">
-                                    ${renderSpriteImg(getSpecterSpriteUrl(e), e.name, 'sprite-thumb')}
-                                    ${renderSpriteImg(getSapurisSpriteUrl(e), e.sapuris, 'sprite-thumb')}
-                                </div>
-                                <div style="min-width:0;">
-                                    <strong style="font-size:13px; color:#fff;">${e.name}</strong>
-                                    <div style="font-size:11px; color:#d8b4fe;">${e.sapuris}</div>
-                                    <div style="font-size:10px; color:#fda4af; margin-top:2px;">☠ ${e.debuff.name}</div>
-                                </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px solid rgba(148,163,184,0.12);">
+                                <span style="font-size:10px; color:var(--text-muted);">Custo: 15 Vigor</span>
+                                <button onclick="event.stopPropagation(); startHadesWave('${w.id}')" ${unlockedW && state.vigor >= 15 ? '' : 'disabled'} class="btn btn-hades" style="padding:5px 10px; font-size:11px;">
+                                    ${!unlockedW ? '🔒' : done ? 'Repetir Onda' : 'Iniciar Onda (-15V)'}
+                                </button>
                             </div>
                         </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid rgba(148,163,184,0.12);">
-                            ${elBadge(e.element)}
-                            <button onclick="event.stopPropagation(); startHadesCombat('${e.id}')" ${unlockedSp && state.vigor >= 15 ? '' : 'disabled'} class="btn btn-hades" style="padding:5px 10px; font-size:11px;">
-                                ${!unlockedSp ? '🔒' : defeated ? 'Revanche' : 'Lutar (-15V)'}
-                            </button>
+                    `;
+                }).join('');
+            } else {
+                const list = HADES_ARMY.filter(e => e.tier === hadesTierFilter).sort((a, b) => b.rank - a.rank);
+                document.getElementById('hades-grid').innerHTML = list.map(e => {
+                    const defeated = !!state.defeatedHades[e.id];
+                    const unlockedSp = isSpecterUnlocked(e);
+                    const isCurrent = nextTarget && nextTarget.id === e.id;
+                    return `
+                        <div onclick="openSpecterCard('${e.id}')" class="card" style="cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap:8px; opacity:${unlockedSp || defeated ? '1' : '0.58'}; border-color:${isCurrent ? '#e879f9' : defeated ? 'rgba(16,185,129,0.45)' : 'rgba(148,163,184,0.16)'};">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                    <span class="badge" style="background:rgba(88,28,135,0.45); color:#e9d5ff;">#${e.rank} • ${e.power} CP</span>
+                                    <span style="font-size:12px;">${defeated ? '✓' : unlockedSp ? '⚔' : '🔒'}</span>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                                    <div class="sprite-pair">
+                                        ${renderSpriteImg(getSpecterSpriteUrl(e), e.name, 'sprite-thumb')}
+                                        ${renderSpriteImg(getSapurisSpriteUrl(e), e.sapuris, 'sprite-thumb')}
+                                    </div>
+                                    <div style="min-width:0;">
+                                        <strong style="font-size:13px; color:#fff;">${e.name}</strong>
+                                        <div style="font-size:11px; color:#d8b4fe;">${e.sapuris}</div>
+                                        <div style="font-size:10px; color:#fda4af; margin-top:2px;">☠ ${e.debuff.name}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid rgba(148,163,184,0.12);">
+                                ${elBadge(e.element)}
+                                <button onclick="event.stopPropagation(); startHadesCombat('${e.id}')" ${unlockedSp && state.vigor >= 15 ? '' : 'disabled'} class="btn btn-hades" style="padding:5px 10px; font-size:11px;">
+                                    ${!unlockedSp ? '🔒' : defeated ? 'Revanche' : 'Lutar (-15V)'}
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                `;
-            }).join('');
+                    `;
+                }).join('');
+            }
         }
 
         /* ==========================================================================
@@ -3502,9 +3639,49 @@
             });
         }
 
+        function startHadesWave(waveId) {
+            const wave = getWaveById(waveId);
+            if (!wave || !isWaveUnlocked(wave) || state.vigor < 15) return;
+            const startIdx = wave.members.findIndex(m => !state.defeatedHades[m.id]);
+            const firstIdx = startIdx >= 0 ? startIdx : 0;
+            const sp = wave.members[firstIdx];
+            if (!sp) return;
+
+            state.vigor -= 15;
+            saveGame(); renderAll();
+            initCombat({
+                type: 'hades',
+                title: `Onda ${wave.waveNum}/${wave.totalWaves} (${wave.tier}) • Rank #${sp.rank}`,
+                subtitle: `Luta ${firstIdx + 1}/${wave.members.length} • ${sp.star} • ${sp.sapuris}`,
+                enemyName: sp.name, enemyPower: sp.power, enemyHp: sp.hp,
+                enemyStats: { ...sp.stats },
+                enemySkill: sp.skillName,
+                enemySkillSprite: getSpecterSkillSpriteUrl(sp),
+                enemySprite: getSpecterSpriteUrl(sp),
+                debuff: sp.debuff, enemyBuff: null, specter: sp,
+                waveData: {
+                    waveId: wave.id,
+                    tier: wave.tier,
+                    waveNum: wave.waveNum,
+                    totalWaves: wave.totalWaves,
+                    healPct: wave.healPct,
+                    members: wave.members,
+                    currentIndex: firstIdx,
+                    sessionStardust: 0,
+                    sessionOrichalcum: 0,
+                    sessionStats: {}
+                }
+            });
+        }
+
         function startHadesCombat(specterId) {
             const sp = HADES_ARMY.find(x => x.id === specterId);
             if (!sp || !isSpecterUnlocked(sp) || state.vigor < 15) return;
+            const wave = getWaveForSpecter(sp);
+            if (wave) {
+                startHadesWave(wave.id);
+                return;
+            }
             state.vigor -= 15;
             saveGame(); renderAll();
             initCombat({
@@ -4147,10 +4324,11 @@
             const beat = combatState.beatQueue.shift();
             beat.run();
 
-            // Checar nocaute imediatamente após a etapa
+            // Checar nocaute do adversário imediatamente após a etapa
             if (combatState.enemy.hp <= 0) {
                 combatState.beatQueue = [];
                 combatState.animating = false;
+                if (handleWaveEnemyDefeated()) return;
                 endCombat(true);
                 return;
             }
@@ -4233,6 +4411,139 @@
             runNextBeat();
         }
 
+        function buildEnemyEffStats(sp) {
+            const eff = { ...sp.stats };
+            return eff;
+        }
+
+        function handleWaveEnemyDefeated() {
+            const wd = combatState.waveData;
+            if (!wd || combatState.finished) return false;
+
+            const defeatedSp = combatState.specter;
+            const firstTime = !state.defeatedHades[defeatedSp.id];
+            state.defeatedHades[defeatedSp.id] = true;
+            state.stardust += defeatedSp.rewards.stardust;
+            state.orichalcum += defeatedSp.rewards.orichalcum;
+            wd.sessionStardust += defeatedSp.rewards.stardust;
+            wd.sessionOrichalcum += defeatedSp.rewards.orichalcum;
+
+            let statMsg = '';
+            if (firstTime) {
+                const k = ['for','cos','vel','res','sen'][randInt(0, 4)];
+                state.stats[k] += defeatedSp.rewards.statGain;
+                wd.sessionStats[k] = (wd.sessionStats[k] || 0) + defeatedSp.rewards.statGain;
+                statMsg = `, +${defeatedSp.rewards.statGain} ${k.toUpperCase()}`;
+            }
+            const rewardSummary = `+${defeatedSp.rewards.stardust} Pó Estelar, +${defeatedSp.rewards.orichalcum} Oricalco${statMsg}`;
+            combatState.logs.push(`⚔️ ${defeatedSp.name} (Rank #${defeatedSp.rank}) derrotado! ${rewardSummary}`);
+            addLog(`Onda ${wd.waveNum}/${wd.totalWaves} (${wd.tier}) — Derrotou ${defeatedSp.name}: ${rewardSummary}.`);
+
+            const nextIdx = wd.currentIndex + 1;
+            if (nextIdx >= wd.members.length) {
+                // Último espectro da onda derrotado -> encerra a onda com vitória total
+                saveGame();
+                renderAll();
+                return false;
+            }
+
+            const nextSp = wd.members[nextIdx];
+            wd.currentIndex = nextIdx;
+            combatState.specter = nextSp;
+            combatState.enemyName = nextSp.name;
+            combatState.enemyPower = nextSp.power;
+            combatState.enemyHp = nextSp.hp;
+            combatState.enemySkill = nextSp.skillName;
+            combatState.enemySkillSprite = getSpecterSkillSpriteUrl(nextSp);
+            combatState.enemySprite = getSpecterSpriteUrl(nextSp);
+            combatState.debuff = nextSp.debuff;
+            combatState.skillCost = 50 + (nextSp.debuff?.skillCostAdd || 0);
+
+            // Recuperação parcial de HP entre batalhas da onda
+            const p = combatState.player;
+            const healAmount = Math.max(1, Math.round(p.maxHp * (wd.healPct || 0.25)));
+            const hpBefore = p.hp;
+            p.hp = Math.min(p.maxHp, p.hp + healAmount);
+            const actualHeal = p.hp - hpBefore;
+
+            // Recalcula atributos efetivos do jogador para o novo adversário (considerando maldição da nova Sapuris)
+            const baseStats = getTotalStats();
+            const effStats = { ...baseStats };
+            if (nextSp.debuff) {
+                if (nextSp.debuff.allStatPen) {
+                    ['for','cos','vel','res','sen'].forEach(k => effStats[k] = Math.max(1, Math.round(effStats[k] * (1 - nextSp.debuff.allStatPen))));
+                }
+                if (nextSp.debuff.statPen) {
+                    Object.entries(nextSp.debuff.statPen).forEach(([k, pct]) => effStats[k] = Math.max(1, Math.round(effStats[k] * (1 - pct))));
+                }
+            }
+            p.baseStats = baseStats;
+            p.stats = effStats;
+            p.buffDamage = false;
+            p.defending = false;
+            p.atkDownTurns = 0;
+            p.defBreak = 0;
+            p.stunned = false;
+            p.justAppliedAtkDown = false;
+            p.justAppliedDefBreak = false;
+
+            combatState.enemy = {
+                hp: nextSp.hp,
+                maxHp: nextSp.hp,
+                cosmo: 20,
+                maxCosmo: 100,
+                baseStats: { ...nextSp.stats },
+                stats: { ...nextSp.stats },
+                buff: null,
+                buffDamage: false,
+                defending: false,
+                defendCooldown: 0,
+                defBreak: 0,
+                atkDownTurns: 0,
+                stunned: false,
+                justAppliedAtkDown: false,
+                justAppliedDefBreak: false,
+                spriteUrl: getSpecterSpriteUrl(nextSp),
+                skillSpriteUrl: getSpecterSkillSpriteUrl(nextSp)
+            };
+
+            document.getElementById('combat-title').textContent = `Onda ${wd.waveNum}/${wd.totalWaves} (${wd.tier}) • Rank #${nextSp.rank}`;
+            document.getElementById('combat-subtitle').textContent = `Luta ${nextIdx + 1}/${wd.members.length} • ${nextSp.star} • ${nextSp.sapuris}`;
+            document.getElementById('c-enemy-name').textContent = nextSp.name;
+            document.getElementById('c-enemy-sub').textContent = `Técnica: ${nextSp.skillName}`;
+            document.getElementById('c-enemy-cp-tag').textContent = `${nextSp.power} CP`;
+            document.getElementById('c-skill-cost').textContent = `-${combatState.skillCost} Cosmo`;
+
+            const eImg = document.getElementById('c-enemy-sprite');
+            if (nextSp.id && getSpecterSpriteUrl(nextSp)) {
+                eImg.src = getSpecterSpriteUrl(nextSp);
+                eImg.classList.remove('hidden');
+                eImg.onerror = () => eImg.classList.add('hidden');
+            } else {
+                eImg.classList.add('hidden');
+            }
+
+            const healPctText = Math.round((wd.healPct || 0.25) * 100);
+            combatState.logs.push(`♥ Recuperou +${actualHeal} HP (${healPctText}%) antes de enfrentar ${nextSp.name} (Luta ${nextIdx + 1}/${wd.members.length}).`);
+            combatState.stageView = {
+                kickerLeft: `Próximo da Onda (${nextIdx + 1}/${wd.members.length})`,
+                kickerRight: `Turno ${combatState.turn}`,
+                msg: `Você recuperou +${actualHeal} HP (+${healPctText}%)! Próximo adversário: ${nextSp.name} (${nextSp.power} CP).`,
+                bannerUrl: getSpecterSpriteUrl(nextSp),
+                bannerSquare: true,
+                fxTags: [
+                    { cls: 'fx-cosmo', text: `♥ +${actualHeal} HP (${healPctText}%)` },
+                    { cls: 'fx-status', text: `Próximo: #${nextSp.rank} ${nextSp.name}` }
+                ],
+                showCursor: true
+            };
+
+            saveGame();
+            renderAll();
+            updateCombatUI();
+            return true;
+        }
+
         function endCombat(victory) {
             if (combatState.beatTimer) {
                 clearTimeout(combatState.beatTimer);
@@ -4300,37 +4611,61 @@
                     };
                 } else if (combatState.type === 'hades') {
                     const sp = combatState.specter;
-                    const firstTime = !state.defeatedHades[sp.id];
-                    state.defeatedHades[sp.id] = true;
-                    state.stardust += sp.rewards.stardust;
-                    state.orichalcum += sp.rewards.orichalcum;
-                    let statMsg = '';
-                    if (firstTime) {
-                        const k = ['for','cos','vel','res','sen'][randInt(0, 4)];
-                        state.stats[k] += sp.rewards.statGain;
-                        statMsg = `, +${sp.rewards.statGain} ${k.toUpperCase()}`;
-                    }
-                    const msg = `VITÓRIA! +${sp.rewards.stardust} Pó Estelar, +${sp.rewards.orichalcum} Oricalco${statMsg}.`;
-                    combatState.logs.push(`⚔️ ${msg}`);
-                    addLog(`Derrotou ${sp.name} (Rank #${sp.rank}): ${msg}`);
-                    combatState.stageView = {
-                        kickerLeft: `Rank #${sp.rank} Derrotado`,
-                        kickerRight: `Turno ${combatState.turn}`,
-                        msg: `${sp.name} tombou perante o seu Cosmo!`,
-                        bannerUrl: '',
-                        bannerSquare: true,
-                        fxTags: [
-                            { cls: 'fx-cosmo', text: `+${sp.rewards.stardust} Pó Estelar` },
-                            { cls: 'fx-status', text: `+${sp.rewards.orichalcum} Oricalco` }
-                        ],
-                        showCursor: false
-                    };
-                    if (sp.rank === 1 && firstTime) {
-                        combatState.celebration = {
-                            kicker: 'VITÓRIA NA GUERRA SANTA!',
-                            title: 'Hades Foi Derrotado!',
-                            desc: 'Seu Cosmo superou o Grande Eclipse! A paz retornou à Terra sob a proteção de Atena.'
+                    const wd = combatState.waveData;
+                    if (wd) {
+                        const totDust = wd.sessionStardust;
+                        const totOri = wd.sessionOrichalcum;
+                        const stParts = Object.entries(wd.sessionStats || {}).map(([k, v]) => `+${v} ${k.toUpperCase()}`);
+                        const waveSummary = `ONDA ${wd.waveNum}/${wd.totalWaves} CONCLUÍDA! Total: +${totDust} Pó Estelar, +${totOri} Oricalco${stParts.length ? ' (' + stParts.join(', ') + ')' : ''}.`;
+                        combatState.logs.push(`🏆 ${waveSummary}`);
+                        addLog(`Concluiu Onda ${wd.waveNum}/${wd.totalWaves} (${wd.tier}): +${totDust} Pó Estelar, +${totOri} Oricalco.`);
+                        const fxEnd = [
+                            { cls: 'fx-cosmo', text: `+${totDust} Pó Estelar` },
+                            { cls: 'fx-status', text: `+${totOri} Oricalco` }
+                        ];
+                        if (stParts.length) fxEnd.push({ cls: 'fx-status', text: stParts.join(' • ') });
+                        combatState.stageView = {
+                            kickerLeft: `Onda ${wd.waveNum}/${wd.totalWaves} Concluída`,
+                            kickerRight: `Turno ${combatState.turn}`,
+                            msg: `Todos os ${wd.members.length} Espectros da Onda ${wd.waveNum} foram derrotados!`,
+                            bannerUrl: '',
+                            bannerSquare: true,
+                            fxTags: fxEnd,
+                            showCursor: false
                         };
+                    } else {
+                        const firstTime = !state.defeatedHades[sp.id];
+                        state.defeatedHades[sp.id] = true;
+                        state.stardust += sp.rewards.stardust;
+                        state.orichalcum += sp.rewards.orichalcum;
+                        let statMsg = '';
+                        if (firstTime) {
+                            const k = ['for','cos','vel','res','sen'][randInt(0, 4)];
+                            state.stats[k] += sp.rewards.statGain;
+                            statMsg = `, +${sp.rewards.statGain} ${k.toUpperCase()}`;
+                        }
+                        const msg = `VITÓRIA! +${sp.rewards.stardust} Pó Estelar, +${sp.rewards.orichalcum} Oricalco${statMsg}.`;
+                        combatState.logs.push(`⚔️ ${msg}`);
+                        addLog(`Derrotou ${sp.name} (Rank #${sp.rank}): ${msg}`);
+                        combatState.stageView = {
+                            kickerLeft: `Rank #${sp.rank} Derrotado`,
+                            kickerRight: `Turno ${combatState.turn}`,
+                            msg: `${sp.name} tombou perante o seu Cosmo!`,
+                            bannerUrl: '',
+                            bannerSquare: true,
+                            fxTags: [
+                                { cls: 'fx-cosmo', text: `+${sp.rewards.stardust} Pó Estelar` },
+                                { cls: 'fx-status', text: `+${sp.rewards.orichalcum} Oricalco` }
+                            ],
+                            showCursor: false
+                        };
+                        if (sp.rank === 1 && firstTime) {
+                            combatState.celebration = {
+                                kicker: 'VITÓRIA NA GUERRA SANTA!',
+                                title: 'Hades Foi Derrotado!',
+                                desc: 'Seu Cosmo superou o Grande Eclipse! A paz retornou à Terra sob a proteção de Atena.'
+                            };
+                        }
                     }
                 }
             } else {
