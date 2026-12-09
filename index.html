@@ -3651,14 +3651,16 @@
             document.getElementById('emerald-msg-text').textContent = sv.msg || '';
             document.getElementById('emerald-cursor').classList.toggle('hidden', !sv.showCursor);
 
-            const bannerEl = document.getElementById('emerald-action-banner');
-            if (sv.bannerUrl) {
-                bannerEl.src = sv.bannerUrl;
-                bannerEl.classList.remove('hidden');
-                bannerEl.classList.toggle('square-mode', !!sv.bannerSquare);
-                bannerEl.onerror = () => bannerEl.classList.add('hidden');
-            } else {
-                bannerEl.classList.add('hidden');
+            const bannerEl = document.getElementById('emerald-action-img');
+            if (bannerEl) {
+                if (sv.bannerUrl) {
+                    bannerEl.src = sv.bannerUrl;
+                    bannerEl.classList.remove('hidden');
+                    bannerEl.classList.toggle('square-mode', !!sv.bannerSquare);
+                    bannerEl.onerror = () => bannerEl.classList.add('hidden');
+                } else {
+                    bannerEl.classList.add('hidden');
+                }
             }
 
             document.getElementById('emerald-fx-row').innerHTML = (sv.fxTags || [])
@@ -3988,6 +3990,12 @@
             if (p.atkDownTurns > 0) p.atkDownTurns -= 1;
             if (e.atkDownTurns > 0) e.atkDownTurns -= 1;
             if (e.defendCooldown > 0) e.defendCooldown -= 1;
+            p.defending = false;
+            e.defending = false;
+            ['combat-player-box', 'combat-enemy-box'].forEach(id => {
+                const b = document.getElementById(id);
+                if (b) b.classList.remove('acting-glow', 'hit-flash', 'dodge-flash', 'cosmo-flash');
+            });
 
             return { notes, tags };
         }
