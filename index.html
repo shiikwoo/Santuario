@@ -704,24 +704,38 @@
         }
         .modal-close:hover { background: rgba(51, 65, 85, 1); color: #fff; }
 
-        /* Toasts */
+        /* Toasts (topo superior direito/central para não bloquear botões no mobile) */
         #toast-container {
             position: fixed;
-            bottom: 16px; right: 16px;
+            top: 14px;
+            right: 14px;
             z-index: 80;
-            display: flex; flex-direction: column; gap: 8px;
-            max-width: 340px; width: calc(100% - 32px);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-width: 340px;
+            width: calc(100% - 28px);
             pointer-events: none;
         }
+        @media (max-width: 640px) {
+            #toast-container {
+                top: 10px;
+                left: 10px;
+                right: 10px;
+                width: auto;
+                max-width: none;
+            }
+        }
         .toast {
-            pointer-events: auto;
-            padding: 11px 14px;
-            border-radius: 12px;
-            font-size: 12px; font-weight: 500;
-            background: rgba(10, 15, 30, 0.96);
-            border: 1px solid rgba(148, 163, 184, 0.3);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            transition: opacity 0.3s;
+            pointer-events: none;
+            padding: 9px 13px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(10, 15, 30, 0.95);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.55);
+            transition: opacity 0.25s ease;
         }
 
         .scroll-box { max-height: 220px; overflow-y: auto; padding-right: 4px; }
@@ -2440,13 +2454,21 @@
 
         function showToast(msg, type = 'info') {
             const c = document.getElementById('toast-container');
+            if (!c) return;
             const borders = { info: '#38bdf8', success: '#10b981', warn: '#f59e0b', error: '#f43f5e' };
+            // Mantém no máximo 2 toasts simultâneos para não acumular na tela
+            while (c.children.length >= 2) {
+                c.removeChild(c.firstElementChild);
+            }
             const el = document.createElement('div');
             el.className = 'toast';
             el.style.borderColor = borders[type] || borders.info;
             el.textContent = msg;
             c.appendChild(el);
-            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => { if (el.parentNode) el.remove(); }, 250);
+            }, 1600);
         }
 
         /* ==========================================================================
