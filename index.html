@@ -134,6 +134,149 @@
             gap: 8px;
         }
 
+
+        /* =====================================================================
+           FUNDO TEMÁTICO POR ABA
+           ===================================================================== */
+        body {
+            transition: background-image 0.45s ease, background-color 0.45s ease;
+        }
+        body.tab-sanctuary {
+            background-color: #050814;
+            background-image:
+                radial-gradient(circle at 14% 16%, rgba(30, 64, 175, 0.30) 0%, transparent 48%),
+                radial-gradient(circle at 86% 82%, rgba(245, 197, 66, 0.14) 0%, transparent 50%);
+        }
+        body.tab-armors {
+            background-color: #0a0812;
+            background-image:
+                radial-gradient(circle at 18% 15%, rgba(217, 119, 6, 0.25) 0%, transparent 48%),
+                radial-gradient(circle at 84% 80%, rgba(180, 83, 9, 0.18) 0%, transparent 50%);
+        }
+        body.tab-hades {
+            background-color: #090412;
+            background-image:
+                radial-gradient(circle at 15% 18%, rgba(107, 33, 168, 0.36) 0%, transparent 50%),
+                radial-gradient(circle at 85% 82%, rgba(159, 18, 57, 0.26) 0%, transparent 50%);
+        }
+        body.tab-encyclopedia {
+            background-color: #040914;
+            background-image:
+                radial-gradient(circle at 16% 18%, rgba(14, 116, 144, 0.26) 0%, transparent 48%),
+                radial-gradient(circle at 82% 80%, rgba(67, 56, 202, 0.24) 0%, transparent 50%);
+        }
+        body.tab-jamiel {
+            background-color: #040c16;
+            background-image:
+                radial-gradient(circle at 16% 14%, rgba(56, 189, 248, 0.28) 0%, transparent 48%),
+                radial-gradient(circle at 85% 82%, rgba(99, 102, 241, 0.22) 0%, transparent 52%);
+        }
+
+        /* =====================================================================
+           NÚMEROS DE DANO FLUTUANTES NA ARENA
+           ===================================================================== */
+        .combat-card-clean {
+            overflow: visible !important;
+        }
+        .float-dmg-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 30;
+            overflow: visible;
+        }
+        .float-pop {
+            position: absolute;
+            left: 50%;
+            top: 38%;
+            transform: translate(-50%, 0);
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92), 0 0 10px rgba(0, 0, 0, 0.7);
+            animation: floatDamageUp 1.05s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+            pointer-events: none;
+        }
+        .flt-dmg    { color: #fb7185; font-size: 17px; }
+        .flt-crit   { color: #fde047; font-size: 20px; text-shadow: 0 0 14px rgba(250, 204, 21, 0.85), 0 2px 8px #000; }
+        .flt-combo  { color: #f97316; font-size: 15px; }
+        .flt-dodge  { color: #38bdf8; font-size: 15px; }
+        .flt-heal   { color: #34d399; font-size: 16px; }
+        .flt-status { color: #c084fc; font-size: 13px; }
+        @keyframes floatDamageUp {
+            0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
+            18%  { opacity: 1; transform: translate(-50%, -6px) scale(1.12); }
+            75%  { opacity: 1; transform: translate(-50%, -30px) scale(1.0); }
+            100% { opacity: 0; transform: translate(-50%, -46px) scale(0.95); }
+        }
+
+        /* =====================================================================
+           MARCOS DA GUERRA SANTA & GLOSSÁRIO / GUIA
+           ===================================================================== */
+        .milestone-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .milestone-card {
+            background: rgba(15, 23, 42, 0.84);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .milestone-card.ms-ready {
+            border-color: var(--gold);
+            box-shadow: 0 0 14px rgba(245, 197, 66, 0.28);
+            background: rgba(245, 197, 66, 0.08);
+        }
+        .milestone-card.ms-claimed {
+            border-color: rgba(16, 185, 129, 0.4);
+            opacity: 0.78;
+        }
+        .title-pill {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(245, 197, 66, 0.22));
+            border: 1px solid rgba(245, 197, 66, 0.65);
+            color: #fef08a;
+        }
+        .guide-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .guide-section-card {
+            background: rgba(9, 14, 28, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+        .guide-section-card h4 {
+            font-size: 13px;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+        .guide-section-card p, .guide-section-card li {
+            font-size: 12px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+        .guide-section-card ul {
+            padding-left: 16px;
+            margin-top: 4px;
+        }
+        .el-adv-pill {
+            background: rgba(250, 204, 21, 0.2);
+            color: #fde047;
+            border: 1px solid rgba(250, 204, 21, 0.65);
+        }
+
         .battle-topbar-controls {
             display: flex;
             flex-wrap: wrap;
@@ -916,6 +1059,7 @@
                             <h1 id="hud-name" class="font-epic" style="font-size: 19px; color: #fff;">Cavaleiro</h1>
                             <span id="hud-rank" class="badge rank-badge">Aspirante</span>
                             <span id="hud-sign-el" class="badge el-Fogo">Fogo</span>
+                            <span id="hud-title-badge" class="badge title-pill hidden">Título</span>
                             <span class="badge" style="background: rgba(30,41,59,0.9); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25);">
                                 Dia <strong id="hud-day" style="color: var(--gold); margin-left: 3px;">1</strong>
                             </span>
@@ -950,6 +1094,12 @@
                         <span id="hud-orichalcum" style="color: #c4b5fd;">0</span>
                     </div>
 
+                    <button id="btn-sound-toggle" onclick="toggleSoundFX()" class="btn" title="Ativar ou silenciar efeitos sonoros" style="color: #fde68a;">
+                        🔊 Som
+                    </button>
+                    <button onclick="openGuideModal()" class="btn" title="Guia de Mecânicas e Glossário" style="color: #6ee7b7;">
+                        📖 Guia
+                    </button>
                     <button onclick="openSaveModal()" class="btn" style="color: #7dd3fc;">
                         💾 Save
                     </button>
@@ -1036,6 +1186,19 @@
 
                 <div id="hades-active-panel" class="hidden">
                     <div id="dungeon-current-card" class="dungeon-hero"></div>
+
+                    <div class="panel" style="padding: 16px; margin-bottom: 16px;">
+                        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+                            <div>
+                                <h3 class="font-epic" style="font-size: 15px; color: var(--gold);">🏆 Marcos da Guerra Santa</h3>
+                                <p style="font-size: 11px; color: var(--text-muted);">Alcance marcos de vitórias para resgatar pacotes de Pó Estelar, Oricalco e Títulos exclusivos.</p>
+                            </div>
+                            <button type="button" id="btn-toggle-milestones" onclick="toggleMilestonesDrawer()" class="btn-mini-toggle">Mostrar Marcos</button>
+                        </div>
+                        <div id="hades-milestones-wrap" class="hidden">
+                            <div id="hades-milestones-grid" class="milestone-strip"></div>
+                        </div>
+                    </div>
 
                     <div class="panel" style="padding: 18px;">
                         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
@@ -1129,6 +1292,7 @@
             <div class="grid-2" style="margin-bottom: 12px;">
                 <!-- Card Jogador -->
                 <div id="combat-player-box" class="card combat-card-clean">
+                    <div id="float-layer-player" class="float-dmg-layer"></div>
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
                         <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
                             <img id="c-player-sprite" class="sprite-avatar hidden" alt="Sprite Jogador">
@@ -1159,6 +1323,7 @@
 
                 <!-- Card Adversário -->
                 <div id="combat-enemy-box" class="card combat-card-clean" style="border-color: rgba(244,63,94,0.35);">
+                    <div id="float-layer-enemy" class="float-dmg-layer"></div>
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
                         <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
                             <img id="c-enemy-sprite" class="sprite-avatar hidden" alt="Sprite Adversário">
@@ -1321,6 +1486,22 @@
         </div>
     </div>
 
+    <!-- MODAL DE GLOSSÁRIO & TUTORIAL -->
+    <div id="guide-modal" class="modal-backdrop hidden">
+        <div class="panel modal-box" style="max-width: 720px; border-color: rgba(16, 185, 129, 0.45);">
+            <button onclick="closeGuideModal()" class="modal-close">✕</button>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #6ee7b7; font-weight: 700;">Manual do Cavaleiro</div>
+            <h2 class="font-epic" style="font-size: 20px; color: #fff; margin: 4px 0 10px;">Guia & Glossário de Mecânicas</h2>
+            <div class="guide-tabs" id="guide-tabs">
+                <button type="button" onclick="setGuideTab('basics')" id="gtab-basics" class="btn-mini-toggle active-2x">1. Primeiros Passos</button>
+                <button type="button" onclick="setGuideTab('combat')" id="gtab-combat" class="btn-mini-toggle">2. Combate & Combos</button>
+                <button type="button" onclick="setGuideTab('armors')" id="gtab-armors" class="btn-mini-toggle">3. Armaduras & Coleção</button>
+                <button type="button" onclick="setGuideTab('hades')" id="gtab-hades" class="btn-mini-toggle">4. Guerra Santa</button>
+            </div>
+            <div id="guide-body" class="scroll-tall"></div>
+        </div>
+    </div>
+
     <!-- MODAL DE RESET -->
     <div id="reset-modal" class="modal-backdrop hidden">
         <div class="panel modal-box" style="max-width: 380px; text-align: center; border-color: rgba(244,63,94,0.5);">
@@ -1334,6 +1515,238 @@
     </div>
 
     <script>
+        /* ==========================================================================
+           0. ÁUDIO OFFLINE (WEB AUDIO API), ELEMENTOS, COLEÇÃO & MARCOS
+           ========================================================================== */
+        const SFX_KEY = 'santuario_sfx_muted';
+        const SoundFX = {
+            ctx: null,
+            muted: false,
+            init() {
+                try { this.muted = localStorage.getItem(SFX_KEY) === '1'; } catch (e) {}
+                this.syncBtn();
+            },
+            getCtx() {
+                if (this.muted) return null;
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return null;
+                if (!this.ctx) this.ctx = new AC();
+                if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+                return this.ctx;
+            },
+            tone(freq, dur, type = 'sine', vol = 0.08, delay = 0, endFreq = null) {
+                const ctx = this.getCtx();
+                if (!ctx) return;
+                try {
+                    const now = ctx.currentTime + delay;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+                    if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + dur + 0.02);
+                } catch (e) {}
+            },
+            hit()     { this.tone(160, 0.11, 'triangle', 0.11, 0, 55); },
+            crit()    { this.tone(420, 0.09, 'sawtooth', 0.09, 0, 140); this.tone(840, 0.16, 'triangle', 0.08, 0.04, 320); },
+            skill()   { this.tone(240, 0.18, 'sawtooth', 0.07, 0, 620); this.tone(520, 0.22, 'triangle', 0.09, 0.12, 180); },
+            burn()    { this.tone(260, 0.22, 'sine', 0.07, 0, 520); this.tone(390, 0.24, 'triangle', 0.06, 0.06, 780); },
+            defend()  { this.tone(520, 0.16, 'sine', 0.07, 0, 480); this.tone(780, 0.14, 'triangle', 0.05, 0.03, 740); },
+            dodge()   { this.tone(680, 0.12, 'sine', 0.06, 0, 260); },
+            heal()    { this.tone(523, 0.14, 'sine', 0.07, 0); this.tone(659, 0.16, 'sine', 0.07, 0.08); this.tone(784, 0.20, 'sine', 0.07, 0.16); },
+            forge()   { this.tone(660, 0.12, 'triangle', 0.08, 0); this.tone(990, 0.18, 'sine', 0.07, 0.07); },
+            victory() { this.tone(523, 0.14, 'triangle', 0.08, 0); this.tone(659, 0.14, 'triangle', 0.08, 0.11); this.tone(784, 0.16, 'triangle', 0.08, 0.22); this.tone(1046, 0.30, 'triangle', 0.09, 0.34); },
+            defeat()  { this.tone(300, 0.18, 'sawtooth', 0.07, 0, 220); this.tone(200, 0.32, 'sawtooth', 0.07, 0.18, 110); },
+            syncBtn() {
+                const btn = document.getElementById('btn-sound-toggle');
+                if (btn) btn.textContent = this.muted ? '🔇 Mudo' : '🔊 Som';
+            },
+            toggle() {
+                this.muted = !this.muted;
+                try { localStorage.setItem(SFX_KEY, this.muted ? '1' : '0'); } catch (e) {}
+                this.syncBtn();
+                if (!this.muted) this.forge();
+            }
+        };
+
+        function toggleSoundFX() { SoundFX.toggle(); }
+
+        // Ciclo de Vantagem Elemental: Fogo > Ar > Terra > Água > Fogo (+15% dano)
+        const ELEMENT_ADVANTAGE = {
+            Fogo:  'Ar',
+            Ar:    'Terra',
+            Terra: 'Água',
+            Água:  'Fogo'
+        };
+
+        function getElementMultiplier(atkEl, defEl) {
+            if (atkEl && defEl && ELEMENT_ADVANTAGE[atkEl] === defEl) return 1.15;
+            return 1.0;
+        }
+
+        const HADES_MILESTONES = [
+            { id: 'ms_b1',   label: '1ª Onda de Bronze',     tier: 'Bronze', req: 4,  stardust: 25,  orichalcum: 2,  title: 'Vanguarda de Atena' },
+            { id: 'ms_b5',   label: '5 Ondas de Bronze',     tier: 'Bronze', req: 20, stardust: 45,  orichalcum: 4,  title: 'Caçador de Espectros' },
+            { id: 'ms_b10',  label: '10 Ondas de Bronze',    tier: 'Bronze', req: 40, stardust: 70,  orichalcum: 6,  title: 'Quebrador do Submundo' },
+            { id: 'ms_b15',  label: 'Tier Bronze Completo',  tier: 'Bronze', req: 60, stardust: 100, orichalcum: 10, title: 'Terror da Vanguarda' },
+            { id: 'ms_p6',   label: '6 Ondas de Prata',      tier: 'Prata',  req: 18, stardust: 130, orichalcum: 12, title: 'Paladino das Estrelas' },
+            { id: 'ms_p12',  label: 'Tier Prata Completo',   tier: 'Prata',  req: 36, stardust: 180, orichalcum: 16, title: 'Vencedor do Tártaro' },
+            { id: 'ms_o12',  label: 'Tier Ouro & Juízes',    tier: 'Ouro',   req: 12, stardust: 250, orichalcum: 25, title: 'Algoz dos Juízes' },
+            { id: 'ms_gods', label: 'Vitória sobre Hades',   tier: 'Divino', req: 4,  stardust: 500, orichalcum: 50, title: 'Lenda da Guerra Santa' }
+        ];
+
+        let currentTab = 'sanctuary';
+        let milestonesDrawerOpen = false;
+        let currentGuideTab = 'basics';
+
+        function toggleMilestonesDrawer() {
+            milestonesDrawerOpen = !milestonesDrawerOpen;
+            const wrap = document.getElementById('hades-milestones-wrap');
+            const btn = document.getElementById('btn-toggle-milestones');
+            if (wrap) wrap.classList.toggle('hidden', !milestonesDrawerOpen);
+            if (btn) btn.textContent = milestonesDrawerOpen ? 'Ocultar Marcos' : 'Mostrar Marcos';
+        }
+
+        function claimHadesMilestone(msId) {
+            const ms = HADES_MILESTONES.find(m => m.id === msId);
+            if (!ms || !state) return;
+            if (!state.claimedMilestones) state.claimedMilestones = {};
+            if (state.claimedMilestones[ms.id]) return;
+            const cur = getTierDefeatedCount(ms.tier);
+            if (cur < ms.req) return;
+
+            state.claimedMilestones[ms.id] = true;
+            state.stardust += ms.stardust;
+            state.orichalcum += ms.orichalcum;
+            state.activeTitle = ms.title;
+            SoundFX.victory();
+            const msg = `Marco "${ms.label}" resgatado! +${ms.stardust} Pó Estelar, +${ms.orichalcum} Oricalco e Título "${ms.title}".`;
+            addLog(msg);
+            saveGame();
+            renderAll();
+            showToast(msg, 'success');
+        }
+
+        function openGuideModal() {
+            document.getElementById('guide-modal').classList.remove('hidden');
+            setGuideTab(currentGuideTab);
+        }
+
+        function closeGuideModal() {
+            document.getElementById('guide-modal').classList.add('hidden');
+        }
+
+        function setGuideTab(tab) {
+            currentGuideTab = tab;
+            ['basics', 'combat', 'armors', 'hades'].forEach(t => {
+                const btn = document.getElementById(`gtab-${t}`);
+                if (btn) btn.classList.toggle('active-2x', t === tab);
+            });
+            const body = document.getElementById('guide-body');
+            if (!body) return;
+
+            if (tab === 'basics') {
+                body.innerHTML = `
+                    <div class="guide-section-card">
+                        <h4>1. Seu Signo, Vigor e Evolução Diária</h4>
+                        <p>Você começa como <strong>Aspirante (50 CP)</strong> com <strong>100 de Vigor</strong> por dia. Use o Vigor para treinar atributos ou enfrentar desafios. Quando o Vigor acabar, clique em <strong>☽ Descansar</strong> no topo para iniciar um novo dia (com chance de Eventos Aleatórios do Santuário).</p>
+                    </div>
+                    <div class="guide-section-card">
+                        <h4>2. Treinos vs. Desafios Iniciais</h4>
+                        <ul>
+                            <li><strong>Treinos (20 ou 25 Vigor):</strong> sobem atributos escolhidos com segurança e escalam conforme sua patente (Bronze, Prata e Ouro).</li>
+                            <li><strong>Desafios (15 Vigor — Soldado Raso, Rival, Cassios):</strong> dão atributos aleatórios e já farmam <strong>Pó Estelar</strong> e <strong>Oricalco</strong>. Cassios (100 CP) é o melhor custo-benefício antes da 1ª armadura.</li>
+                        </ul>
+                    </div>
+                    <div class="guide-section-card">
+                        <h4>3. Atributos do Cavaleiro</h4>
+                        <ul>
+                            <li><strong>FOR (Força):</strong> aumenta o dano dos golpes físicos e parte das técnicas.</li>
+                            <li><strong>COS (Cosmo):</strong> principal multiplicador de dano das Técnicas Especiais.</li>
+                            <li><strong>VEL (Velocidade):</strong> define quem age primeiro no turno e aumenta a chance de <strong>Esquiva</strong>.</li>
+                            <li><strong>RES (Resistência):</strong> aumenta seu HP máximo e reduz o dano recebido.</li>
+                            <li><strong>SEN (7º Sentido):</strong> aumenta a chance de <strong>Golpe Crítico</strong>.</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (tab === 'combat') {
+                body.innerHTML = `
+                    <div class="guide-section-card">
+                        <h4>1. Ritmo de Turno (Prioridade por Velocidade)</h4>
+                        <p>Em cada turno você escolhe entre <strong>Atacar (+25 Cosmo)</strong>, <strong>Queimar o Cosmo (+40 Cosmo e +30% dano no próximo golpe)</strong>, <strong>Técnica Especial (-50 Cosmo)</strong> ou <strong>Defender / Esquivar (+15 Cosmo, -55% dano recebido e +15% esquiva)</strong>. Quem tem maior <strong>VEL</strong> age primeiro! Você pode acelerar as animações clicando em <strong>⏩ 1x / 2x</strong> ou clicando na caixa de texto.</p>
+                    </div>
+                    <div class="guide-section-card">
+                        <h4>2. Vantagem Elemental (+15% Dano)</h4>
+                        <p>O elemento da sua Armadura equipada (ou do seu Signo, se estiver sem armadura) gera <strong>+15% de dano bônus</strong> contra o elemento mais fraco:</p>
+                        <p style="margin-top:6px; color:#fde047; font-weight:700;">🔥 Fogo &gt; 🌪 Ar &gt; 🌿 Terra &gt; 💧 Água &gt; 🔥 Fogo</p>
+                    </div>
+                    <div class="guide-section-card">
+                        <h4>3. Status Especiais & Sinergia de Combo (+20% Dano)</h4>
+                        <ul>
+                            <li><strong>Quebra de Defesa (DEF ↓):</strong> reduz a resistência do alvo em 25% por 2 turnos completos.</li>
+                            <li><strong>Redução de Ataque (ATK ↓):</strong> reduz em 25% os ataques físicos e cósmicos do alvo por 2 turnos completos.</li>
+                            <li><strong>Atordoamento:</strong> chance de impedir o alvo de agir no próximo turno dele.</li>
+                            <li><strong>Combo Devastador (+20%):</strong> acertar uma <strong>Técnica Especial</strong> em um oponente que já esteja sob qualquer status negativo (DEF ↓, ATK ↓ ou Atordoado) causa <strong>+20% de dano extra</strong>!</li>
+                        </ul>
+                        <p style="margin-top:6px; color:#fda4af;"><em>Atenção:</em> os Espectros de Hades também aplicam status negativos em suas técnicas especiais!</p>
+                    </div>
+                    <div class="guide-section-card">
+                        <h4>4. Milagre do 7º Sentido</h4>
+                        <p>Quando seu HP cai abaixo de <strong>25%</strong>, o Milagre desperta automaticamente: <strong>+20% Dano</strong>, <strong>+15% Crítico</strong> e <strong>+15 Cosmo extra</strong> por ação.</p>
+                    </div>
+                `;
+            } else if (tab === 'armors') {
+                body.innerHTML = `
+                    <div class="guide-section-card">
+                        <h4>1. Patentes, Ressonância Elemental e do Signo</h4>
+                        <ul>
+                            <li><strong>CP Base Padronizado:</strong> Bronze (+40 CP), Prata (+160 CP) e Ouro (+420 CP), cada uma com um <strong>Buff Único de Combate</strong>.</li>
+                            <li><strong>Ressonância Elemental (+15% CP da Armadura):</strong> ativa ao equipar qualquer armadura do mesmo elemento do seu Signo (+10% dano de técnica e limite de 120 Cosmo).</li>
+                            <li><strong>Ressonância do Signo (+15% CP extra):</strong> ativa ao equipar a Armadura de Ouro correspondente ao seu Signo Guardião.</li>
+                        </ul>
+                    </div>
+                    <div class="guide-section-card">
+                        <h4>2. Salão das Armaduras (Bônus de Coleção)</h4>
+                        <p>Conquistar armaduras extras na Enciclopédia fortalece seu Cavaleiro permanentemente:</p>
+                        <ul>
+                            <li><strong>+2 CP permanente</strong> para cada armadura conquistada na coleção.</li>
+                            <li><strong>+1% de Dano Geral</strong> em combate a cada <strong>5 armaduras</strong> conquistadas.</li>
+                            <li><strong>Desafio Justo por Patente:</strong> após conquistar sua 1ª armadura de Bronze, Prata ou Ouro, todos os demais detentores daquela categoria escalam para ter pelo menos o seu <strong>CP atual</strong>, e você precisa estar vestindo uma armadura da mesma categoria para desafiá-los.</li>
+                        </ul>
+                    </div>
+                    <div class="guide-section-card">
+                        <h4>3. Oficina de Jamiel (Durabilidade & Aprimoramento)</h4>
+                        <p>A eficácia da armadura acompanha sua <strong>Durabilidade (0% a 100%)</strong> de forma proporcional. Use <strong>Pó Estelar</strong> para reparar (ou faça coletas seguras em Jamiel sem desgastar a armadura) e <strong>Oricalco</strong> para aprimorar até <strong>+5</strong> (+10% CP por nível).</p>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = `
+                    <div class="guide-section-card">
+                        <h4>1. Estrutura da Masmorra de Hades (112 Inimigos)</h4>
+                        <ul>
+                            <li><strong>Tier Bronze (60 Espectros):</strong> organizado em <strong>15 Ondas de 4 Espectros</strong>, com <strong>+30% de cura de HP</strong> entre cada adversário da onda.</li>
+                            <li><strong>Tier Prata (36 Espectros):</strong> liberado após vencer os 60 de Bronze e conquistar uma Armadura de Prata. Organizado em <strong>12 Ondas de 3 Espectros</strong>, com <strong>+25% de cura de HP</strong> entre lutas.</li>
+                            <li><strong>Tier Ouro (12) e Divino (4):</strong> combates individuais épicos contra os Juízes do Inferno, Pandora, Hypnos, Thanatos e Hades.</li>
+                        </ul>
+                    </div>
+                    <div class="guide-section-card">
+                        <h4>2. Progresso em Ondas e Derrotas</h4>
+                        <p>Cada espectro derrotado durante uma onda é <strong>salvo imediatamente</strong> com suas recompensas. Se você perder no meio da onda, ao tentar novamente retomará direto do primeiro espectro que ainda falta derrotar naquela onda!</p>
+                    </div>
+                    <div class="guide-section-card">
+                        <h4>3. Maldições das Sapuris e Marcos</h4>
+                        <p>Todo espectro impõe uma <strong>Maldição</strong> durante o combate (dreno de HP, peso na velocidade, selo de Cosmo, etc.). Concluir marcos na Guerra Santa libera pacotes de recursos e <strong>Títulos</strong> exibidos no topo do seu perfil.</p>
+                    </div>
+                `;
+            }
+        }
+
         /* ==========================================================================
            1. ÍCONES SVG INLINE (PÓ ESTELAR & ORICALCO)
            ========================================================================== */
@@ -1751,9 +2164,19 @@
 
             // Recompensas de Pó Estelar calibradas para que o reparo consuma parcela relevante
             const stardustReward = tier === 'Divino' ? 75 : tier === 'Ouro' ? 45 : tier === 'Prata' ? 22 : 9;
+            const skLow = skillName.toLowerCase();
+            let skillEffect = 'atkDown';
+            if (/(sono|gelo|gelid|olhar|petrif|grito|lamento|sonar|marionete|teia|corrente|pavor|pesadelo|canto|sopro frio|sopro gelado|frio)/.test(skLow)) {
+                skillEffect = 'stun';
+            } else if (/(machado|esmag|punho|pedra|granito|clava|chifre|chifrada|atropelo|fenda|tremor|sism|pisao|avalanche|muralha|destru|eclipse|excalibur|providencia|casco|investida|salto|pinca)/.test(skLow)) {
+                skillEffect = 'break';
+            } else {
+                skillEffect = ['atkDown', 'break', 'stun'][rank % 3];
+            }
+
             return {
                 id: `hades_${rank}`,
-                rank, name, star, sapuris, tier, starType, element, skillName, lore,
+                rank, name, star, sapuris, tier, starType, element, skillName, skillEffect, lore,
                 debuff,
                 power, stats,
                 hp: Math.round(145 + power * 2.5),
@@ -2352,6 +2775,8 @@
                 ownedCloths: {},
                 equippedClothId: null,
                 defeatedHades: {},
+                claimedMilestones: {},
+                activeTitle: '',
                 logs: [`Dia 1: ${name.trim() || 'Cavaleiro'} chegou ao Santuário sob o signo de ${sign.name} (${sign.element}) com 50 CP.`]
             };
         }
@@ -2370,6 +2795,8 @@
                         state = parsed;
                         if (!state.defeatedHades) state.defeatedHades = {};
                         if (!state.avatarId) state.avatarId = 'player_m1';
+                        if (!state.claimedMilestones) state.claimedMilestones = {};
+                        if (typeof state.activeTitle !== 'string') state.activeTitle = '';
                         return true;
                     }
                 }
@@ -2381,6 +2808,43 @@
         function getDestinyGoldCloth() { return CONSTELLATIONS.find(c => c.rank === 'Ouro' && c.name === state.signName) || CONSTELLATIONS.find(c => c.rank === 'Ouro'); }
         function hasAnyCloth() { return Object.keys(state.ownedCloths).length > 0; }
         function hasRankCloth(rank) { return Object.keys(state.ownedCloths).some(id => getClothById(id)?.rank === rank); }
+
+        function getEffectiveClothHolder(cloth) {
+            if (!cloth) return { power: 0, stats: { for: 0, cos: 0, vel: 0, res: 0, sen: 0 }, hp: 100, isScaled: false };
+            const alreadyHasTier = state ? hasRankCloth(cloth.rank) : false;
+            if (!alreadyHasTier) {
+                return { power: cloth.holderPower, stats: { ...cloth.holderStats }, hp: cloth.holderHp, isScaled: false };
+            }
+            const playerCP = getCPBreakdown().cpTotal;
+            const effPower = Math.max(cloth.holderPower, playerCP);
+            const isScaled = effPower > cloth.holderPower;
+            return {
+                power: effPower,
+                stats: isScaled ? distributeByElement(effPower, cloth.element) : { ...cloth.holderStats },
+                hp: isScaled ? Math.round(130 + effPower * 2.45) : cloth.holderHp,
+                isScaled
+            };
+        }
+
+        function canChallengeClothTier(rank) {
+            const unlocked = rank === 'Bronze'
+                || (rank === 'Prata' && getTierDefeatedCount('Bronze') >= 60)
+                || (rank === 'Ouro' && getTierDefeatedCount('Prata') >= 36);
+            if (!unlocked) return { ok: false, unlocked: false, reason: '🔒 Patente Bloqueada' };
+
+            const eqCloth = state.equippedClothId ? getClothById(state.equippedClothId) : null;
+            const eqRank = eqCloth ? eqCloth.rank : 'Aspirante';
+            const tierOrder = { Aspirante: 0, Bronze: 1, Prata: 2, Ouro: 3 };
+
+            if (hasRankCloth(rank)) {
+                if (eqRank !== rank) {
+                    return { ok: false, unlocked: true, reason: `Vista Armadura de ${rank}` };
+                }
+            } else if (tierOrder[eqRank] > tierOrder[rank]) {
+                return { ok: false, unlocked: true, reason: `Remova Armadura de ${eqRank}` };
+            }
+            return { ok: true, unlocked: true, reason: '' };
+        }
 
         function getCurrentRank() {
             if (state.equippedClothId) {
@@ -2416,12 +2880,24 @@
             return c ? (c.rank === 'Ouro' && c.name === state.signName) : false;
         }
 
+        function getCollectionBonus() {
+            const ownedCount = state ? Object.keys(state.ownedCloths || {}).length : 0;
+            return {
+                ownedCount,
+                cpBonus: ownedCount * 2,
+                dmgBonusPct: Math.floor(ownedCount / 5) * 0.01
+            };
+        }
+
         function getCPBreakdown() {
             const cpAttributes = Math.round(state.stats.for + state.stats.cos + state.stats.vel + state.stats.res + state.stats.sen);
+            const col = getCollectionBonus();
             if (!state.equippedClothId || !state.ownedCloths[state.equippedClothId]) {
                 return {
                     cpAttributes, cpClothBase: 0, cpClothUpgrade: 0, cpClothTotal: 0,
-                    cpResonance: 0, cpSignResonance: 0, cpTotal: cpAttributes,
+                    cpResonance: 0, cpSignResonance: 0, cpCollection: col.cpBonus,
+                    ownedCount: col.ownedCount, collectionDmgPct: col.dmgBonusPct,
+                    cpTotal: cpAttributes + col.cpBonus,
                     durFactor: 1, durability: 100, level: 0,
                     resonanceActive: false, signResonanceActive: false
                 };
@@ -2437,7 +2913,7 @@
             const signResonanceActive = (cloth.rank === 'Ouro' && cloth.name === state.signName);
             const cpResonance = resonanceActive ? Math.round(cpClothTotal * 0.15) : 0;
             const cpSignResonance = signResonanceActive ? Math.round(cpClothTotal * 0.15) : 0;
-            const cpTotal = cpAttributes + cpClothTotal + cpResonance + cpSignResonance;
+            const cpTotal = cpAttributes + cpClothTotal + cpResonance + cpSignResonance + col.cpBonus;
 
             return {
                 cpAttributes,
@@ -2446,6 +2922,9 @@
                 cpClothTotal,
                 cpResonance,
                 cpSignResonance,
+                cpCollection: col.cpBonus,
+                ownedCount: col.ownedCount,
+                collectionDmgPct: col.dmgBonusPct,
                 cpTotal,
                 durFactor,
                 durability: owned.durability,
@@ -2608,6 +3087,8 @@
            9. NAVEGAÇÃO & RENDERIZAÇÃO GERAL
            ========================================================================== */
         function switchTab(tab) {
+            currentTab = tab;
+            if (state) document.body.className = `rank-${getCurrentRank()} tab-${currentTab}`;
             ['sanctuary', 'armors', 'hades', 'encyclopedia', 'jamiel'].forEach(t => {
                 document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
                 document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
@@ -2622,7 +3103,12 @@
             if (!state) return;
             const rank = getCurrentRank();
             const cp = getCPBreakdown();
-            document.body.className = `rank-${rank}`;
+            document.body.className = `rank-${rank} tab-${currentTab}`;
+            const titleBadge = document.getElementById('hud-title-badge');
+            if (titleBadge) {
+                titleBadge.textContent = state.activeTitle || '';
+                titleBadge.classList.toggle('hidden', !state.activeTitle);
+            }
 
             document.getElementById('hud-name').textContent = state.name;
             document.getElementById('hud-rank').textContent = rank;
@@ -2721,6 +3207,12 @@
                     <span style="color:#cbd5e1;">Ressonância do Signo (${state.signName})</span>
                     <strong style="color:${cp.signResonanceActive ? '#fef08a' : '#64748b'};">
                         ${cp.signResonanceActive ? `+${cp.cpSignResonance} CP (Ativa)` : '0 CP (Inativa)'}
+                    </strong>
+                </div>
+                <div class="cp-row">
+                    <span style="color:#cbd5e1;">Salão das Armaduras (${cp.ownedCount}/88)</span>
+                    <strong style="color:${cp.cpCollection > 0 ? '#6ee7b7' : '#64748b'};">
+                        +${cp.cpCollection} CP${cp.collectionDmgPct > 0 ? ` • +${Math.round(cp.collectionDmgPct * 100)}% Dano` : ''}
                     </strong>
                 </div>
             `;
@@ -2877,6 +3369,7 @@
             const c = getClothById(sel.value);
             if (!c) return;
             const isSignMatch = (c.rank === 'Ouro' && c.name === state.signName);
+            const effH = getEffectiveClothHolder(c);
             previewEl.innerHTML = `
                 <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; padding:8px; border-radius:10px; background:rgba(5,8,20,0.65); border:1px solid rgba(148,163,184,0.16);">
                     <div class="sprite-pair">
@@ -2885,7 +3378,7 @@
                     </div>
                     <div style="min-width:0;">
                         <div style="font-size:12px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.holderName} de ${c.name}</div>
-                        <div style="font-size:11px; color:var(--gold);">${c.holderPower} CP • ${c.element}</div>
+                        <div style="font-size:11px; color:var(--gold);">${effH.power} CP${effH.isScaled ? ' (Escalado)' : ''} • ${c.element}</div>
                         <div style="font-size:10px; color:#6ee7b7;">★ ${c.clothBuff.label}${isSignMatch ? ' • ★ Signo' : ''}</div>
                     </div>
                 </div>
@@ -2917,10 +3410,12 @@
 
             document.getElementById('trials-grid').innerHTML = gates.map(g => {
                 const list = CONSTELLATIONS.filter(c => c.rank === g.rank).sort((a, b) => a.holderPower - b.holderPower);
+                const chk = canChallengeClothTier(g.rank);
                 const opts = list.map(c => {
                     const star = c.element === state.signElement ? ' ★' : '';
                     const own = state.ownedCloths[c.id] ? ' [Sua]' : '';
-                    return `<option value="${c.id}" ${c.id === g.defaultId ? 'selected' : ''}>${c.name} (${c.holderName} • ${c.holderPower} CP • ${c.element})${star}${own}</option>`;
+                    const effH = getEffectiveClothHolder(c);
+                    return `<option value="${c.id}" ${c.id === g.defaultId ? 'selected' : ''}>${c.name} (${c.holderName} • ${effH.power} CP • ${c.element})${star}${own}</option>`;
                 }).join('');
                 return `
                     <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
@@ -2938,8 +3433,8 @@
                         </div>
                         <div style="display:flex; gap:6px;">
                             <button onclick="openKnightCard(document.getElementById('select-trial-${g.rank}').value)" class="btn">Card</button>
-                            <button onclick="startClothTrial(document.getElementById('select-trial-${g.rank}').value)" ${g.unlocked ? '' : 'disabled'} class="btn" style="flex:1;">
-                                Desafiar Detentor
+                            <button onclick="startClothTrial(document.getElementById('select-trial-${g.rank}').value)" ${chk.ok ? '' : 'disabled'} class="btn" style="flex:1;">
+                                ${chk.ok ? 'Desafiar Detentor' : chk.reason}
                             </button>
                         </div>
                     </div>
@@ -3088,6 +3583,39 @@
                         </div>
                     </div>
                 `;
+            }
+
+            // Renderizar Marcos da Guerra Santa
+            const msGrid = document.getElementById('hades-milestones-grid');
+            const msBtn = document.getElementById('btn-toggle-milestones');
+            if (msGrid) {
+                let readyCount = 0;
+                msGrid.innerHTML = HADES_MILESTONES.map(ms => {
+                    const cur = getTierDefeatedCount(ms.tier);
+                    const claimed = !!(state.claimedMilestones && state.claimedMilestones[ms.id]);
+                    const ready = !claimed && cur >= ms.req;
+                    if (ready) readyCount++;
+                    return `
+                        <div class="milestone-card ${ready ? 'ms-ready' : claimed ? 'ms-claimed' : ''}">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                                    <strong style="font-size:12px; color:#fff;">${ms.label}</strong>
+                                    <span style="font-size:10px; font-weight:700; color:${claimed ? '#34d399' : ready ? '#fde047' : '#94a3b8'};">${Math.min(cur, ms.req)}/${ms.req}</span>
+                                </div>
+                                <div style="font-size:10px; color:#fde68a; margin-bottom:3px;">Título: <strong>${ms.title}</strong></div>
+                                <div style="font-size:10px; color:#7dd3fc;">${ICON_STARDUST} +${ms.stardust} • ${ICON_ORICHALCUM} +${ms.orichalcum}</div>
+                            </div>
+                            <button type="button" onclick="claimHadesMilestone('${ms.id}')" ${ready ? '' : 'disabled'} class="btn ${ready ? 'btn-gold' : ''}" style="padding:5px 8px; font-size:11px; width:100%;">
+                                ${claimed ? '✓ Resgatado' : ready ? '🎁 Resgatar Marco' : 'Em progresso'}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+                if (msBtn) {
+                    const baseLbl = milestonesDrawerOpen ? 'Ocultar Marcos' : 'Mostrar Marcos';
+                    msBtn.textContent = readyCount > 0 ? `${baseLbl} (${readyCount} pronto${readyCount > 1 ? 's' : ''}!)` : baseLbl;
+                    msBtn.classList.toggle('active-2x', readyCount > 0);
+                }
             }
 
             const tiers = [
@@ -3258,7 +3786,7 @@
                                 </div>
                                 <div style="min-width:0;">
                                     <strong style="font-size:13px;">${displayCharName} de ${c.name}</strong>
-                                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${owned ? `Ex-detentor: ${c.holderName} • ` : `Detentor: ${c.holderPower} CP • `}Armadura: +${c.baseBonusCP} CP</div>
+                                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${owned ? `Ex-detentor: ${c.holderName} • ` : `Detentor: ${getEffectiveClothHolder(c).power} CP • `}Armadura: +${c.baseBonusCP} CP</div>
                                 </div>
                             </div>
                             <div style="font-size:10px; color:#6ee7b7; margin-top:4px;">★ ${c.clothBuff.label}</div>
@@ -3313,7 +3841,8 @@
             const owned = state.ownedCloths[c.id];
             const isEq = state.equippedClothId === c.id;
             const res = c.element === state.signElement;
-            const unlocked = c.rank === 'Bronze' || (c.rank === 'Prata' && getTierDefeatedCount('Bronze') >= 60) || (c.rank === 'Ouro' && getTierDefeatedCount('Prata') >= 36);
+            const effH = getEffectiveClothHolder(c);
+            const chk = canChallengeClothTier(c.rank);
 
             document.getElementById('profile-modal-content').innerHTML = `
                 <div style="padding-right:32px;">
@@ -3351,15 +3880,15 @@
                     </div>
                     <p style="font-size:11px; color:#cbd5e1; margin-bottom:6px;">${getSkillEffectMeta(c.skillEffect).detail}</p>
                     <div style="font-size:11px; color:var(--text-muted);">
-                        <strong>Detentor Atual:</strong> ${c.holderPower} CP • HP ${c.holderHp}
+                        <strong>Detentor Atual:</strong> ${effH.power} CP${effH.isScaled ? ' (Escalado ao seu CP)' : ''} • HP ${effH.hp}
                     </div>
                 </div>
                 <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
                     ${owned ? `
                         <button onclick="equipCloth('${c.id}'); closeProfileModal();" ${isEq ? 'disabled' : ''} class="btn btn-gold">${isEq ? 'Equipada' : 'Equipar Armadura'}</button>
                     ` : `
-                        <button onclick="closeProfileModal(); startClothTrial('${c.id}');" ${unlocked ? '' : 'disabled'} class="btn">
-                            ${unlocked ? 'Desafiar ' + c.holderName : '🔒 Patente Bloqueada'}
+                        <button onclick="closeProfileModal(); startClothTrial('${c.id}');" ${chk.ok ? '' : 'disabled'} class="btn">
+                            ${chk.ok ? 'Desafiar ' + c.holderName : chk.reason}
                         </button>
                     `}
                 </div>
@@ -3394,6 +3923,7 @@
                         ${renderSpriteImg(getSpecterSkillSpriteUrl(e), e.skillName, 'sprite-skill-banner')}
                         <div>
                             <div style="font-size:12px; color:#d8b4fe; font-weight:700;">Técnica Especial: ${e.skillName}</div>
+                            <div style="font-size:11px; color:#fde68a; font-weight:600;">Efeito: ${getSkillEffectMeta(e.skillEffect).shortLabel}</div>
                             <div style="font-size:11px; color:#cbd5e1;"><strong>Poder:</strong> ${e.power} CP • <strong>HP:</strong> ${e.hp}</div>
                         </div>
                     </div>
@@ -3418,6 +3948,7 @@
             if (!state.ownedCloths[clothId]) return;
             state.equippedClothId = clothId;
             const c = getClothById(clothId);
+            SoundFX.forge();
             addLog(`Você vestiu a Armadura de ${c.name} (${c.rank}).`);
             saveGame(); renderAll();
             showToast(`Armadura de ${c.name} equipada!`, 'success');
@@ -3567,6 +4098,7 @@
             if (!owned || restorePct <= 0 || state.stardust < cost) return;
             state.stardust -= cost;
             owned.durability = Math.min(100, owned.durability + restorePct);
+            SoundFX.forge();
             addLog(`Mu reparou sua armadura em +${restorePct}% (agora ${owned.durability}%) por ${cost} Pó Estelar.`);
             saveGame(); renderAll();
             showToast(`Armadura reparada em +${restorePct}%!`, 'success');
@@ -3578,6 +4110,7 @@
             if (!owned || owned.level >= 5 || state.orichalcum < cost) return;
             state.orichalcum -= cost;
             owned.level += 1;
+            SoundFX.forge();
             addLog(`Armadura aprimorada para +${owned.level} em Jamiel (-${cost} Oricalco).`);
             saveGame(); renderAll();
             showToast(`Armadura aprimorada para +${owned.level}!`, 'success');
@@ -3656,7 +4189,7 @@
                 type: 'mission', title: `Desafio: ${m.name}`, subtitle: 'Treinamento do Santuário',
                 enemyName: m.name, enemyPower: m.power, enemyHp: Math.round(120 + m.power * 2.2),
                 enemyStats: distributeByElement(m.power, 'Terra'),
-                enemySkill: 'Golpe Poderoso', enemySkillSprite: '', enemySprite: '',
+                enemyElement: 'Terra', enemySkill: 'Golpe Poderoso', enemySkillEffect: 'break', enemySkillSprite: '', enemySprite: '',
                 debuff: null, enemyBuff: null, mission: m
             });
         }
@@ -3664,13 +4197,21 @@
         function startClothTrial(clothId) {
             const cloth = getClothById(clothId);
             if (!cloth) return;
+            const chk = canChallengeClothTier(cloth.rank);
+            if (!chk.ok) {
+                showToast(`Não é possível desafiar: ${chk.reason}.`, 'warn');
+                return;
+            }
+            const effH = getEffectiveClothHolder(cloth);
             initCombat({
                 type: 'trial', title: `Disputa de ${cloth.rank}: ${cloth.name}`,
-                subtitle: `Detentor Atual: ${cloth.holderName}`,
+                subtitle: `Detentor Atual: ${cloth.holderName}${effH.isScaled ? ' (Escalado ao seu CP)' : ''}`,
                 enemyName: `${cloth.holderName} de ${cloth.name}`,
-                enemyPower: cloth.holderPower, enemyHp: cloth.holderHp,
-                enemyStats: { ...cloth.holderStats },
+                enemyPower: effH.power, enemyHp: effH.hp,
+                enemyStats: { ...effH.stats },
+                enemyElement: cloth.element,
                 enemySkill: cloth.skillName,
+                enemySkillEffect: cloth.skillEffect,
                 enemySkillSprite: getKnightSkillSpriteUrl(cloth),
                 enemySprite: getKnightSpriteUrl(cloth),
                 debuff: null, enemyBuff: cloth.clothBuff, cloth
@@ -3693,7 +4234,9 @@
                 subtitle: `Luta ${firstIdx + 1}/${wave.members.length} • ${sp.star} • ${sp.sapuris}`,
                 enemyName: sp.name, enemyPower: sp.power, enemyHp: sp.hp,
                 enemyStats: { ...sp.stats },
+                enemyElement: sp.element,
                 enemySkill: sp.skillName,
+                enemySkillEffect: sp.skillEffect,
                 enemySkillSprite: getSpecterSkillSpriteUrl(sp),
                 enemySprite: getSpecterSpriteUrl(sp),
                 debuff: sp.debuff, enemyBuff: null, specter: sp,
@@ -3727,7 +4270,9 @@
                 subtitle: `${sp.star} • ${sp.sapuris}`,
                 enemyName: sp.name, enemyPower: sp.power, enemyHp: sp.hp,
                 enemyStats: { ...sp.stats },
+                enemyElement: sp.element,
                 enemySkill: sp.skillName,
+                enemySkillEffect: sp.skillEffect,
                 enemySkillSprite: getSpecterSkillSpriteUrl(sp),
                 enemySprite: getSpecterSpriteUrl(sp),
                 debuff: sp.debuff, enemyBuff: null, specter: sp
@@ -3789,9 +4334,13 @@
             const skillCost = 50 + (debuff?.skillCostAdd || 0);
             const playerSpriteUrl = getPlayerAvatarUrl();
             const skillSpriteUrl = eqCloth ? getKnightSkillSpriteUrl(eqCloth) : '';
+            const playerElement = eqCloth ? eqCloth.element : state.signElement;
+            const enemyElement = cfg.enemyElement || 'Terra';
 
             combatState = {
                 ...cfg,
+                playerElement,
+                enemyElement,
                 turn: 1,
                 finished: false,
                 animating: false,
@@ -3828,6 +4377,7 @@
                     buffDamage: false, defending: false, defendCooldown: 0,
                     defBreak: 0, atkDownTurns: 0, stunned: false,
                     justAppliedAtkDown: false, justAppliedDefBreak: false,
+                    skillEffect: cfg.enemySkillEffect || 'atkDown',
                     spriteUrl: cfg.enemySprite || '',
                     skillSpriteUrl: cfg.enemySkillSprite || ''
                 },
@@ -3904,6 +4454,19 @@
             updateCombatUI();
         }
 
+        function spawnFloatingText(targetIsPlayer, text, cls = 'flt-dmg', offsetY = 0) {
+            const layer = document.getElementById(targetIsPlayer ? 'float-layer-player' : 'float-layer-enemy');
+            if (!layer) return;
+            const el = document.createElement('div');
+            el.className = `float-pop ${cls}`;
+            el.textContent = text;
+            const jitterX = Math.round((Math.random() - 0.5) * 28);
+            el.style.left = `calc(50% + ${jitterX}px)`;
+            el.style.top = `calc(38% + ${offsetY}px)`;
+            layer.appendChild(el);
+            setTimeout(() => { if (el.parentNode) el.remove(); }, 1100);
+        }
+
         function triggerCardVisualFx(targetIsPlayer, fxClass) {
             const boxId = targetIsPlayer ? 'combat-player-box' : 'combat-enemy-box';
             const box = document.getElementById(boxId);
@@ -3955,17 +4518,25 @@
             renderStatBoxes('c-player-stats', p.stats, p.baseStats, p.buffDamage || isMiracle, p.defBreak > 0, p.atkDownTurns > 0);
             renderStatBoxes('c-enemy-stats', e.stats, e.baseStats, e.buffDamage, e.defBreak > 0, e.atkDownTurns > 0);
 
+            const pAdv = getElementMultiplier(combatState.playerElement, combatState.enemyElement) > 1;
+            const eAdv = getElementMultiplier(combatState.enemyElement, combatState.playerElement) > 1;
+
             // Status compactos estilo Pokémon no card do Jogador
             const pChips = [];
+            pChips.push(`<span class="status-chip el-${combatState.playerElement}">${combatState.playerElement}</span>`);
+            if (pAdv) pChips.push(`<span class="status-chip el-adv-pill">⚡ Vantagem +15%</span>`);
             if (p.buffDamage) pChips.push(`<span class="status-chip chip-buff">COSMO +30%</span>`);
             if (p.defending) pChips.push(`<span class="status-chip chip-buff">GUARDA</span>`);
             if (p.atkDownTurns > 0) pChips.push(`<span class="status-chip chip-debuff">ATK ↓ ${p.atkDownTurns}t</span>`);
             if (p.defBreak > 0) pChips.push(`<span class="status-chip chip-debuff">DEF ↓ ${p.defBreak}t</span>`);
+            if (p.stunned) pChips.push(`<span class="status-chip chip-debuff">ATORDOADO</span>`);
             if (combatState.debuff) pChips.push(`<span class="status-chip chip-curse">☠ ${combatState.debuff.name}</span>`);
             document.getElementById('c-player-badges').innerHTML = pChips.join('');
 
             // Status compactos estilo Pokémon no card do Adversário
             const eChips = [];
+            eChips.push(`<span class="status-chip el-${combatState.enemyElement}">${combatState.enemyElement}</span>`);
+            if (eAdv) eChips.push(`<span class="status-chip el-adv-pill">⚡ Vantagem +15%</span>`);
             if (e.buff) eChips.push(`<span class="status-chip chip-buff">★ ${e.buff.label}</span>`);
             if (e.buffDamage) eChips.push(`<span class="status-chip chip-buff">COSMO +30%</span>`);
             if (e.defending) eChips.push(`<span class="status-chip chip-buff">GUARDA</span>`);
@@ -4069,12 +4640,13 @@
             const banner = getActionBannerInfo(isPlayer, action);
             const beats = [];
 
-            if (!isPlayer && atk.stunned) {
+            if (atk.stunned) {
                 beats.push({
                     delay: 1050,
                     run: () => {
                         atk.stunned = false;
-                        triggerCardVisualFx(false, 'acting-glow');
+                        triggerCardVisualFx(isPlayer, 'acting-glow');
+                        spawnFloatingText(isPlayer, 'ATORDOADO!', 'flt-status');
                         combatState.logs.push(`${atkName} estava atordoado e perdeu o turno!`);
                         combatState.stageView = {
                             kickerLeft: `${atkName} — Imobilizado`,
@@ -4107,6 +4679,8 @@
                         const actualGain = atk.cosmo - prevCosmo;
                         if (!isPlayer) atk.defendCooldown = 2;
                         triggerCardVisualFx(isPlayer, 'dodge-flash');
+                        SoundFX.defend();
+                        spawnFloatingText(isPlayer, 'GUARDA!', 'flt-dodge');
                         const tags = [{ cls: 'fx-mitigated', text: 'Guarda (-55% Dano / +15% Esquiva)' }];
                         if (actualGain > 0) tags.push({ cls: 'fx-cosmo', text: `+${actualGain} Cosmo` });
                         combatState.logs.push(`${atkName} assumiu Postura Defensiva (-55% dano, +15% esquiva, +${actualGain} Cosmo).`);
@@ -4135,6 +4709,8 @@
                         const actualGain = atk.cosmo - prevCosmo;
                         atk.buffDamage = true;
                         triggerCardVisualFx(isPlayer, 'cosmo-flash');
+                        SoundFX.burn();
+                        spawnFloatingText(isPlayer, `+${actualGain} COSMO`, 'flt-status');
                         const tags = [{ cls: 'fx-cosmo', text: `+${actualGain} Cosmo` }, { cls: 'fx-status', text: 'Próximo Golpe +30%' }];
                         combatState.logs.push(`${atkName} concentrou o Cosmo! (+${actualGain} Cosmo e +30% dano no próximo turno).`);
                         combatState.stageView = {
@@ -4188,6 +4764,8 @@
                     if (Math.random() * 100 < dodgeChance) {
                         atk.buffDamage = false;
                         triggerCardVisualFx(!isPlayer, 'dodge-flash');
+                        SoundFX.dodge();
+                        spawnFloatingText(!isPlayer, 'ESQUIVOU!', 'flt-dodge');
                         combatState.logs.push(`💨 ${defName} ESQUIVOU do golpe de ${atkName}!`);
                         combatState.stageView = {
                             kickerLeft: `${atkName} — ${moveName}`,
@@ -4201,9 +4779,26 @@
                         return;
                     }
 
-                    const defPen = (atkBuff?.type === 'defPen' ? atkBuff.val : 0) + (!isPlayer ? 0 : (def.defBreak > 0 ? 0.25 : 0));
+                    const defPen = (atkBuff?.type === 'defPen' ? atkBuff.val : 0) + (def.defBreak > 0 ? 0.25 : 0);
                     let dmg = estimateDamage(atk.stats, def.stats, isSkill, defPen, atk.atkDownTurns > 0);
                     dmg *= (0.95 + Math.random() * 0.10) * actionMult;
+
+                    // Vantagem Elemental (+15%)
+                    const atkEl = isPlayer ? combatState.playerElement : combatState.enemyElement;
+                    const defEl = isPlayer ? combatState.enemyElement : combatState.playerElement;
+                    const elMult = getElementMultiplier(atkEl, defEl);
+                    const hasElAdv = elMult > 1;
+                    dmg *= elMult;
+
+                    // Sinergia de Status + Técnica Especial (+20% Combo Devastador)
+                    const hasStatusCombo = isSkill && (def.defBreak > 0 || def.atkDownTurns > 0 || def.stunned);
+                    if (hasStatusCombo) dmg *= 1.20;
+
+                    // Bônus de Coleção ("Salão das Armaduras") para o jogador
+                    if (isPlayer) {
+                        const colDmg = getCollectionBonus().dmgBonusPct;
+                        if (colDmg > 0) dmg *= (1 + colDmg);
+                    }
 
                     if (atk.buffDamage) dmg *= 1.30;
                     if (isMiracle) dmg *= 1.20;
@@ -4226,8 +4821,16 @@
                     atk.buffDamage = false;
 
                     triggerCardVisualFx(!isPlayer, 'hit-flash');
+                    if (isCrit) SoundFX.crit();
+                    else if (isSkill) SoundFX.skill();
+                    else SoundFX.hit();
+
+                    spawnFloatingText(!isPlayer, `-${dmg}${isCrit ? ' CRIT!' : ''}`, isCrit ? 'flt-crit' : 'flt-dmg');
+                    if (hasStatusCombo) spawnFloatingText(!isPlayer, 'COMBO +20%!', 'flt-combo', -20);
 
                     const tags = [{ cls: 'fx-dmg', text: `-${dmg} HP em ${defName}${isCrit ? ' (CRÍTICO!)' : ''}` }];
+                    if (hasElAdv) tags.push({ cls: 'fx-status', text: '⚡ Vantagem Elemental (+15%)' });
+                    if (hasStatusCombo) tags.push({ cls: 'fx-status', text: '🔥 Combo de Status (+20%)' });
                     if (wasReduced) tags.push({ cls: 'fx-mitigated', text: 'Dano Mitigado' });
 
                     let healTxt = '';
@@ -4235,24 +4838,30 @@
                         const heal = Math.max(2, Math.round(dmg * atkBuff.val));
                         atk.hp = Math.min(atk.maxHp, atk.hp + heal);
                         healTxt = ` (+${heal} HP drenado)`;
+                        spawnFloatingText(isPlayer, `+${heal} HP`, 'flt-heal');
                         tags.push({ cls: 'fx-cosmo', text: `+${heal} HP Drenado` });
                     }
 
                     let extra = '';
-                    if (isSkill && isPlayer) {
-                        if (atk.skillEffect === 'break') {
+                    if (isSkill) {
+                        const effCode = atk.skillEffect;
+                        const stunRate = isPlayer ? 0.40 : 0.30;
+                        if (effCode === 'break') {
                             def.defBreak = 2;
                             def.justAppliedDefBreak = true;
                             extra = ' Defesa quebrada por 2 turnos!';
+                            spawnFloatingText(!isPlayer, 'DEF ↓', 'flt-status', 16);
                             tags.push({ cls: 'fx-status', text: 'Defesa Quebrada (2t)' });
-                        } else if (atk.skillEffect === 'stun' && Math.random() < 0.40) {
+                        } else if (effCode === 'stun' && Math.random() < stunRate) {
                             def.stunned = true;
                             extra = ' Atordoado!';
+                            spawnFloatingText(!isPlayer, 'ATORDOADO!', 'flt-status', 16);
                             tags.push({ cls: 'fx-status', text: 'Atordoado!' });
-                        } else if (atk.skillEffect === 'atkDown') {
+                        } else if (effCode === 'atkDown') {
                             def.atkDownTurns = 2;
                             def.justAppliedAtkDown = true;
                             extra = ' Ataque reduzido (-25% ATK) por 2 turnos!';
+                            spawnFloatingText(!isPlayer, 'ATK ↓', 'flt-status', 16);
                             tags.push({ cls: 'fx-status', text: 'ATK -25% (2t)' });
                         }
                     }
@@ -4262,9 +4871,9 @@
                         combatState.player.durability = state.ownedCloths[state.equippedClothId].durability;
                     }
 
-                    combatState.logs.push(`${isSkill ? '⚡ ' : ''}${atkName} usou ${moveName} causando ${dmg} de dano${isCrit ? ' (CRÍTICO!)' : ''}${def.defending ? ' (Defendido!)' : ''}${healTxt}.${extra}`);
+                    combatState.logs.push(`${isSkill ? '⚡ ' : ''}${atkName} usou ${moveName} causando ${dmg} de dano${isCrit ? ' (CRÍTICO!)' : ''}${hasElAdv ? ' [Vantagem Elemental]' : ''}${hasStatusCombo ? ' [Combo +20%]' : ''}${def.defending ? ' (Defendido!)' : ''}${healTxt}.${extra}`);
 
-                    const impactMsg = `${moveName} acertou ${defName} causando ${dmg} de dano!${isCrit ? ' Golpe crítico!' : ''}${extra}`;
+                    const impactMsg = `${moveName} acertou ${defName} causando ${dmg} de dano!${isCrit ? ' Golpe crítico!' : ''}${hasStatusCombo ? ' Combo devastador!' : ''}${extra}`;
                     combatState.stageView = {
                         kickerLeft: `${atkName} — ${moveName}`,
                         kickerRight: `Turno ${combatState.turn}`,
@@ -4301,6 +4910,7 @@
                     const drain = Math.max(3, Math.round(p.maxHp * db.hpDrainPct));
                     p.hp -= drain;
                     triggerCardVisualFx(true, 'hit-flash');
+                    spawnFloatingText(true, `-${drain} HP`, 'flt-dmg');
                     combatState.logs.push(`☠ ${db.name}: Você perdeu ${drain} HP pela maldição!`);
                     notes.push(`${db.name} drenou ${drain} HP`);
                     tags.push({ cls: 'fx-dmg', text: `-${drain} HP (Maldição)` });
@@ -4489,9 +5099,11 @@
             wd.currentIndex = nextIdx;
             combatState.specter = nextSp;
             combatState.enemyName = nextSp.name;
+            combatState.enemyElement = nextSp.element;
             combatState.enemyPower = nextSp.power;
             combatState.enemyHp = nextSp.hp;
             combatState.enemySkill = nextSp.skillName;
+            combatState.enemySkillEffect = nextSp.skillEffect;
             combatState.enemySkillSprite = getSpecterSkillSpriteUrl(nextSp);
             combatState.enemySprite = getSpecterSpriteUrl(nextSp);
             combatState.debuff = nextSp.debuff;
@@ -4503,6 +5115,7 @@
             const hpBefore = p.hp;
             p.hp = Math.min(p.maxHp, p.hp + healAmount);
             const actualHeal = p.hp - hpBefore;
+            if (actualHeal > 0) { SoundFX.heal(); spawnFloatingText(true, `+${actualHeal} HP`, 'flt-heal'); }
 
             // Recalcula atributos efetivos do jogador para o novo adversário (considerando maldição da nova Sapuris)
             const baseStats = getTotalStats();
@@ -4541,6 +5154,7 @@
                 stunned: false,
                 justAppliedAtkDown: false,
                 justAppliedDefBreak: false,
+                skillEffect: nextSp.skillEffect || 'atkDown',
                 spriteUrl: getSpecterSpriteUrl(nextSp),
                 skillSpriteUrl: getSpecterSkillSpriteUrl(nextSp)
             };
@@ -4600,7 +5214,7 @@
                 combatState.player.durability = state.ownedCloths[state.equippedClothId].durability;
             }
 
-            if (victory) {
+            if (victory) { SoundFX.victory();
                 if (combatState.type === 'mission') {
                     const m = combatState.mission;
                     const dust = randInt(m.stardust[0], m.stardust[1]);
@@ -4707,6 +5321,7 @@
                     }
                 }
             } else {
+                SoundFX.defeat();
                 combatState.logs.push(`💀 Você foi derrotado por ${combatState.enemyName}. Treine seu Cosmo e retorne!`);
                 addLog(`Derrotado por ${combatState.enemyName}.`);
                 combatState.stageView = {
@@ -4741,6 +5356,7 @@
            15. INICIALIZAÇÃO
            ========================================================================== */
         window.onload = function () {
+            SoundFX.init();
             if (loadGame()) {
                 document.getElementById('game-app').classList.remove('hidden');
                 renderAll();
