@@ -76,6 +76,183 @@
            FEEDBACK VISUAL DE COMBATE ESTILO POKÉMON & SPRITES DO GITHUB
            ===================================================================== */
         
+        /* =====================================================================
+           BATALHA ESTILO POKÉMON EMERALD (STAGE LIMPO + TEXT BOX ANIMADO)
+           ===================================================================== */
+        .battle-topbar-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-mini-toggle {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(15, 23, 42, 0.9);
+            color: #cbd5e1;
+            transition: all 0.18s ease;
+        }
+        .btn-mini-toggle:hover {
+            border-color: var(--gold);
+            color: #fff;
+        }
+        .btn-mini-toggle.active-2x {
+            border-color: var(--gold);
+            background: rgba(245, 197, 66, 0.22);
+            color: #fde047;
+            box-shadow: 0 0 10px rgba(245, 197, 66, 0.3);
+        }
+        .btn-mini-toggle.active-drawer {
+            border-color: var(--cyan);
+            background: rgba(56, 189, 248, 0.18);
+            color: #7dd3fc;
+        }
+        .combat-card-clean {
+            position: relative;
+            overflow: hidden;
+            padding: 13px 14px;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .combat-card-clean.acting-glow {
+            border-color: rgba(245, 197, 66, 0.85) !important;
+            box-shadow: 0 0 20px rgba(245, 197, 66, 0.28);
+            transform: translateY(-2px);
+        }
+        .combat-card-clean.hit-flash {
+            animation: hitShake 0.42s ease;
+            border-color: rgba(244, 63, 94, 0.9) !important;
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.35);
+        }
+        .combat-card-clean.dodge-flash {
+            animation: dodgeSlide 0.42s ease;
+            border-color: rgba(56, 189, 248, 0.9) !important;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+        }
+        .combat-card-clean.cosmo-flash {
+            border-color: rgba(168, 85, 247, 0.9) !important;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.38);
+        }
+        @keyframes dodgeSlide {
+            0%, 100% { transform: translateX(0); opacity: 1; }
+            35% { transform: translateX(10px); opacity: 0.55; }
+            70% { transform: translateX(-6px); opacity: 0.85; }
+        }
+        .bar-fill-smooth {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .status-chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 8px;
+            min-height: 20px;
+        }
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .chip-buff   { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .chip-debuff { background: rgba(244, 63, 94, 0.20); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.55); }
+        .chip-curse  { background: rgba(147, 51, 234, 0.24); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.55); }
+
+        /* Gaveta Recolhível de Atributos */
+        .attributes-drawer {
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(8, 13, 28, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        /* Caixa de Animação & Narração Estilo Pokémon Emerald */
+        .emerald-battle-box {
+            background: linear-gradient(180deg, rgba(13, 22, 44, 0.97), rgba(7, 12, 26, 0.99));
+            border: 2px solid rgba(245, 197, 66, 0.65);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.9), 0 8px 24px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            user-select: none;
+            transition: border-color 0.2s ease;
+        }
+        .emerald-battle-box:hover {
+            border-color: #fde047;
+        }
+        .emerald-stage-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .emerald-action-banner {
+            width: 112px;
+            height: 63px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid rgba(245, 197, 66, 0.55);
+            background: rgba(5, 8, 20, 0.95);
+            flex-shrink: 0;
+            box-shadow: 0 0 14px rgba(245, 197, 66, 0.22);
+        }
+        .emerald-action-banner.square-mode {
+            width: 63px;
+            height: 63px;
+        }
+        .emerald-text-area {
+            flex: 1;
+            min-width: 0;
+        }
+        .emerald-actor-kicker {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+        .emerald-main-msg {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #f8fafc;
+            line-height: 1.4;
+            min-height: 20px;
+        }
+        .emerald-sub-fx {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            min-height: 20px;
+        }
+        .emerald-cursor {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 11px;
+            animation: blinkCursor 0.9s infinite;
+            margin-left: 4px;
+        }
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
         .combat-action-btn {
             display: flex !important;
             flex-direction: row !important;
@@ -820,104 +997,128 @@
     </div>
 
     <!-- =======================================================================
-         MODAL DE COMBATE TÁTICO REPAGINADO
-         Ordem: 1) Cards Topo (HP/Cosmo/Atributos/Buffs/Debuffs) -> 2) Ações -> 3) Log Rodapé
+         MODAL DE COMBATE TÁTICO (DINÂMICA POKÉMON EMERALD)
+         1) Cards Limpos (HP / Cosmo / Status) + Gaveta Atributos
+         2) Palco de Animação & Caixa de Mensagem (com Banner da Ação dos 2 lados)
+         3) Grade de 4 Comandos (oculta durante animação)
          ======================================================================= -->
     <div id="combat-modal" class="modal-backdrop hidden">
-        <div class="panel modal-box" style="max-width: 820px;">
+        <div class="panel modal-box" style="max-width: 780px;">
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid rgba(148,163,184,0.16);">
                 <div>
                     <div id="combat-subtitle" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-weight: 700;">Combate Tático</div>
                     <h2 id="combat-title" class="font-epic" style="font-size: 18px; color: #fff;">Arena</h2>
                 </div>
-                <div style="display: flex; align-items: center; gap: 8px;">
+                <div class="battle-topbar-controls">
                     <span id="combat-speed-badge" class="badge" style="background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4);">Prioridade VEL</span>
                     <span id="combat-turn-badge" class="badge" style="background: #1e293b; color: #cbd5e1;">Turno 1</span>
+                    <button type="button" id="btn-toggle-speed" onclick="toggleCombatSpeed()" class="btn-mini-toggle" title="Alternar velocidade das animações (1x / 2x)">⏩ 1x</button>
+                    <button type="button" id="btn-toggle-stats" onclick="toggleCombatStatsDrawer()" class="btn-mini-toggle" title="Mostrar ou ocultar atributos detalhados">📊 Atributos</button>
+                    <button type="button" id="btn-toggle-log" onclick="toggleCombatLogDrawer()" class="btn-mini-toggle" title="Ver histórico completo do combate">📜 Log</button>
                 </div>
             </div>
 
             <!-- Banner Milagre do 7º Sentido -->
-            <div id="miracle-banner" class="hidden" style="margin-bottom: 10px; padding: 7px 12px; border-radius: 10px; background: rgba(245,197,66,0.16); border: 1px solid rgba(245,197,66,0.65); text-align: center; font-size: 12px; font-weight: 700; color: #fde047;">
+            <div id="miracle-banner" class="hidden" style="margin-bottom: 10px; padding: 6px 12px; border-radius: 10px; background: rgba(245,197,66,0.16); border: 1px solid rgba(245,197,66,0.65); text-align: center; font-size: 11px; font-weight: 700; color: #fde047;">
                 ★ MILAGRE DO 7º SENTIDO ATIVO! (+20% Dano, +15% Crítico e +15 Cosmo/turno)
             </div>
 
-            <!-- 1) TOPO: CARDS LADO A LADO (JOGADOR VS ADVERSÁRIO) -->
+            <!-- 1) TOPO: CARDS LIMPOS DOS COMBATENTES (HP, COSMO E CHIPS DE STATUS) -->
             <div class="grid-2" style="margin-bottom: 12px;">
                 <!-- Card Jogador -->
-                <div id="combat-player-box" class="card combat-card-relative">
+                <div id="combat-player-box" class="card combat-card-clean">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
-                        <div style="display: flex; align-items: center; gap: 9px;">
+                        <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
                             <img id="c-player-sprite" class="sprite-avatar hidden" alt="Sprite Jogador">
-                            <div>
-                                <strong id="c-player-name" style="font-size: 14px; color: #fff;">Você</strong>
-                                <div id="c-player-sub" style="font-size: 10px; color: var(--text-muted);"></div>
+                            <div style="min-width: 0;">
+                                <strong id="c-player-name" style="font-size: 14px; color: #fff; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Você</strong>
+                                <div id="c-player-sub" style="font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
                             </div>
                         </div>
-                        <span id="c-player-dur" style="font-size: 11px; color: #7dd3fc; font-weight: 600;"></span>
+                        <span id="c-player-dur" style="font-size: 11px; color: #7dd3fc; font-weight: 600; white-space: nowrap;"></span>
                     </div>
                     <div style="margin-bottom: 7px;">
                         <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 2px;">
                             <span style="color: var(--text-muted);">HP</span>
                             <strong id="c-player-hp-text" style="color: #6ee7b7;">100/100</strong>
                         </div>
-                        <div class="bar-track"><div id="c-player-hp-bar" class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #10b981, #4ade80);"></div></div>
+                        <div class="bar-track"><div id="c-player-hp-bar" class="bar-fill-smooth" style="width: 100%; background: linear-gradient(90deg, #10b981, #4ade80);"></div></div>
                     </div>
                     <div>
                         <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 2px;">
                             <span style="color: var(--text-muted);">Cosmo</span>
                             <strong id="c-player-cosmo-text" style="color: #7dd3fc;">0/100</strong>
                         </div>
-                        <div class="bar-track"><div id="c-player-cosmo-bar" class="bar-fill" style="width: 0%; background: linear-gradient(90deg, #0284c7, #38bdf8);"></div></div>
+                        <div class="bar-track"><div id="c-player-cosmo-bar" class="bar-fill-smooth" style="width: 0%; background: linear-gradient(90deg, #0284c7, #38bdf8);"></div></div>
                     </div>
-                    <!-- 5 Atributos Efetivos -->
-                    <div id="c-player-stats" class="combat-stats-grid"></div>
-                    <!-- Feedback Visual Estilo Pokémon -->
-                    <div id="c-player-fx" class="turn-fx-strip"></div>
-                    <!-- Buffs & Debuffs Ativos -->
-                    <div id="c-player-badges" class="combat-badges-wrap"></div>
+                    <!-- Apenas Status Ativos Discretos (Buffs / Debuffs / Maldições) -->
+                    <div id="c-player-badges" class="status-chip-row"></div>
                 </div>
 
                 <!-- Card Adversário -->
-                <div id="combat-enemy-box" class="card combat-card-relative" style="border-color: rgba(244,63,94,0.35);">
+                <div id="combat-enemy-box" class="card combat-card-clean" style="border-color: rgba(244,63,94,0.35);">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
-                        <div style="display: flex; align-items: center; gap: 9px;">
+                        <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
                             <img id="c-enemy-sprite" class="sprite-avatar hidden" alt="Sprite Adversário">
-                            <div>
-                                <strong id="c-enemy-name" style="font-size: 14px; color: #fecdd3;">Oponente</strong>
-                                <div id="c-enemy-sub" style="font-size: 10px; color: var(--text-muted);"></div>
+                            <div style="min-width: 0;">
+                                <strong id="c-enemy-name" style="font-size: 14px; color: #fecdd3; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Oponente</strong>
+                                <div id="c-enemy-sub" style="font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
                             </div>
                         </div>
-                        <span id="c-enemy-cp-tag" style="font-size: 11px; color: var(--gold); font-weight: 700;"></span>
+                        <span id="c-enemy-cp-tag" style="font-size: 11px; color: var(--gold); font-weight: 700; white-space: nowrap;"></span>
                     </div>
                     <div style="margin-bottom: 7px;">
                         <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 2px;">
                             <span style="color: var(--text-muted);">HP</span>
                             <strong id="c-enemy-hp-text" style="color: #fda4af;">100/100</strong>
                         </div>
-                        <div class="bar-track"><div id="c-enemy-hp-bar" class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #e11d48, #fb7185);"></div></div>
+                        <div class="bar-track"><div id="c-enemy-hp-bar" class="bar-fill-smooth" style="width: 100%; background: linear-gradient(90deg, #e11d48, #fb7185);"></div></div>
                     </div>
                     <div>
                         <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 2px;">
                             <span style="color: var(--text-muted);">Cosmo</span>
                             <strong id="c-enemy-cosmo-text" style="color: #d8b4fe;">0/100</strong>
                         </div>
-                        <div class="bar-track"><div id="c-enemy-cosmo-bar" class="bar-fill" style="width: 0%; background: linear-gradient(90deg, #9333ea, #e879f9);"></div></div>
+                        <div class="bar-track"><div id="c-enemy-cosmo-bar" class="bar-fill-smooth" style="width: 0%; background: linear-gradient(90deg, #9333ea, #e879f9);"></div></div>
                     </div>
-                    <!-- 5 Atributos Efetivos do Inimigo -->
-                    <div id="c-enemy-stats" class="combat-stats-grid"></div>
-                    <!-- Feedback Visual Estilo Pokémon -->
-                    <div id="c-enemy-fx" class="turn-fx-strip"></div>
-                    <!-- Buffs / Maldições / Status do Inimigo -->
-                    <div id="c-enemy-badges" class="combat-badges-wrap"></div>
+                    <!-- Apenas Status Ativos Discretos do Adversário -->
+                    <div id="c-enemy-badges" class="status-chip-row"></div>
                 </div>
             </div>
 
-            <!-- 2) MEIO: ETAPA DE PRIORIDADE & BOTÕES DE AÇÃO DO JOGADOR -->
-            <div id="combat-step-banner" class="step-banner hidden">
-                <span id="combat-step-text" style="color: #e0f2fe; font-weight: 600;">Executando etapa de prioridade...</span>
-                <button onclick="advancePendingCombatStep()" id="btn-next-step" class="btn btn-gold" style="padding: 6px 12px; font-size: 11px;">Próxima Ação ▶</button>
+            <!-- GAVETA RECOLHÍVEL DE ATRIBUTOS (OCULTA POR PADRÃO) -->
+            <div id="combat-stats-drawer" class="attributes-drawer hidden">
+                <div class="grid-2" style="gap: 12px;">
+                    <div>
+                        <div style="font-size: 10px; text-transform: uppercase; color: #7dd3fc; font-weight: 700; margin-bottom: 4px;">Atributos Efetivos — Você</div>
+                        <div id="c-player-stats" class="combat-stats-grid" style="margin-top: 0; padding-top: 0; border-top: none;"></div>
+                    </div>
+                    <div>
+                        <div style="font-size: 10px; text-transform: uppercase; color: #fda4af; font-weight: 700; margin-bottom: 4px;">Atributos Efetivos — Adversário</div>
+                        <div id="c-enemy-stats" class="combat-stats-grid" style="margin-top: 0; padding-top: 0; border-top: none;"></div>
+                    </div>
+                </div>
             </div>
-            <div id="combat-actions" class="grid-2" style="gap: 10px; margin-bottom: 12px;">
+
+            <!-- 2) CAIXA DE ANIMAÇÃO & NARRAÇÃO ESTILO POKÉMON EMERALD -->
+            <div id="emerald-battle-box" class="emerald-battle-box" onclick="fastForwardCombatBeat()" title="Clique para acelerar a mensagem atual">
+                <div class="emerald-stage-row">
+                    <img id="emerald-action-img" src="./assets/skills/burn_cosmo.webp" alt="Ação" class="emerald-action-banner hidden" onerror="this.classList.add('hidden')">
+                    <div class="emerald-text-area">
+                        <div class="emerald-actor-kicker">
+                            <span id="emerald-kicker-left">Aguardando Comando</span>
+                            <span id="emerald-kicker-right" style="color: var(--text-muted);"></span>
+                        </div>
+                        <div class="emerald-main-msg">
+                            <span id="emerald-msg-text">O que você fará neste turno?</span><span id="emerald-cursor" class="emerald-cursor">▼</span>
+                        </div>
+                        <div id="emerald-fx-row" class="emerald-sub-fx"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3) GRADE DE 4 COMANDOS (VISÍVEL APENAS NA VEZ DO JOGADOR) -->
+            <div id="combat-actions" class="grid-2" style="gap: 10px;">
                 <button onclick="combatAction('attack')" class="btn combat-action-btn">
                     <img id="c-action-img-attack" src="./assets/skills/physical_attack.webp" alt="Atacar" class="combat-action-thumb" onerror="this.style.display='none'">
                     <div class="combat-action-body">
@@ -960,14 +1161,14 @@
                 </button>
             </div>
 
-            <div id="combat-finish-wrap" class="hidden" style="text-align: center; margin-bottom: 12px;">
+            <div id="combat-finish-wrap" class="hidden" style="text-align: center; margin-top: 8px;">
                 <button onclick="closeCombatModal()" class="btn btn-gold" style="padding: 11px 26px; font-size: 13px;">Retornar ao Santuário</button>
             </div>
 
-            <!-- 3) FINAL DA PÁGINA: LOG DE BATALHA -->
-            <div>
-                <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 4px; font-weight: 700;">Registro de Combate</div>
-                <div id="combat-log" class="card scroll-box" style="height: 125px; font-size: 12px; background: rgba(5,8,20,0.92);"></div>
+            <!-- GAVETA RECOLHÍVEL DO LOG COMPLETO DE BATALHA -->
+            <div id="combat-log-drawer" class="hidden" style="margin-top: 12px;">
+                <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 4px; font-weight: 700;">Histórico Completo do Combate</div>
+                <div id="combat-log" class="card scroll-box" style="height: 120px; font-size: 12px; background: rgba(5,8,20,0.94);"></div>
             </div>
         </div>
     </div>
@@ -3122,8 +3323,43 @@
         }
 
         /* ==========================================================================
-           14. COMBATE TÁTICO: PRIORIDADE VELOCIDADE, ATK DOWN, PASSOS & FEEDBACK FX
+           14. COMBATE TÁTICO ESTILO POKÉMON EMERALD (AUTO-SEQUÊNCIA + 1X/2X + GAVETAS)
            ========================================================================== */
+        let combatSpeedMult = 1; // 1 = normal, 2 = 2x
+        let combatStatsDrawerOpen = false;
+        let combatLogDrawerOpen = false;
+
+        function toggleCombatSpeed() {
+            combatSpeedMult = combatSpeedMult === 1 ? 2 : 1;
+            const btn = document.getElementById('btn-toggle-speed');
+            if (btn) {
+                btn.textContent = combatSpeedMult === 2 ? '⏩ 2x' : '⏩ 1x';
+                btn.classList.toggle('active-2x', combatSpeedMult === 2);
+            }
+        }
+
+        function toggleCombatStatsDrawer() {
+            combatStatsDrawerOpen = !combatStatsDrawerOpen;
+            const drawer = document.getElementById('combat-stats-drawer');
+            const btn = document.getElementById('btn-toggle-stats');
+            if (drawer) drawer.classList.toggle('hidden', !combatStatsDrawerOpen);
+            if (btn) btn.classList.toggle('active-drawer', combatStatsDrawerOpen);
+        }
+
+        function toggleCombatLogDrawer() {
+            combatLogDrawerOpen = !combatLogDrawerOpen;
+            const drawer = document.getElementById('combat-log-drawer');
+            const btn = document.getElementById('btn-toggle-log');
+            if (drawer) drawer.classList.toggle('hidden', !combatLogDrawerOpen);
+            if (btn) {
+                btn.classList.toggle('active-drawer', combatLogDrawerOpen);
+                if (combatLogDrawerOpen) {
+                    const logEl = document.getElementById('combat-log');
+                    if (logEl) logEl.scrollTop = logEl.scrollHeight;
+                }
+            }
+        }
+
         function startSanctuaryChallenge(id) {
             const m = SANCTUARY_CHALLENGES.find(x => x.id === id);
             if (!m || state.vigor < m.vigor) return;
@@ -3133,7 +3369,7 @@
                 type: 'mission', title: `Desafio: ${m.name}`, subtitle: 'Treinamento do Santuário',
                 enemyName: m.name, enemyPower: m.power, enemyHp: Math.round(120 + m.power * 2.2),
                 enemyStats: distributeByElement(m.power, 'Terra'),
-                enemySkill: 'Golpe Poderoso', enemySprite: '',
+                enemySkill: 'Golpe Poderoso', enemySkillSprite: '', enemySprite: '',
                 debuff: null, enemyBuff: null, mission: m
             });
         }
@@ -3147,7 +3383,9 @@
                 enemyName: `${cloth.holderName} de ${cloth.name}`,
                 enemyPower: cloth.holderPower, enemyHp: cloth.holderHp,
                 enemyStats: { ...cloth.holderStats },
-                enemySkill: cloth.skillName, enemySprite: getKnightSpriteUrl(cloth),
+                enemySkill: cloth.skillName,
+                enemySkillSprite: getKnightSkillSpriteUrl(cloth),
+                enemySprite: getKnightSpriteUrl(cloth),
                 debuff: null, enemyBuff: cloth.clothBuff, cloth
             });
         }
@@ -3162,12 +3400,42 @@
                 subtitle: `${sp.star} • ${sp.sapuris}`,
                 enemyName: sp.name, enemyPower: sp.power, enemyHp: sp.hp,
                 enemyStats: { ...sp.stats },
-                enemySkill: sp.skillName, enemySprite: getSpecterSpriteUrl(sp),
+                enemySkill: sp.skillName,
+                enemySkillSprite: getSpecterSkillSpriteUrl(sp),
+                enemySprite: getSpecterSpriteUrl(sp),
                 debuff: sp.debuff, enemyBuff: null, specter: sp
             });
         }
 
+        function getActionBannerInfo(isPlayer, action) {
+            const base = `${GITHUB_ASSETS.baseUrl}${GITHUB_ASSETS.skillsDir}`;
+            const ext = GITHUB_ASSETS.ext;
+            if (action === 'attack') {
+                return { url: `${base}physical_attack${ext}`, isSquare: true };
+            }
+            if (action === 'burn') {
+                return { url: `${base}burn_cosmo${ext}`, isSquare: true };
+            }
+            if (action === 'defend') {
+                return { url: `${base}defend_dodge${ext}`, isSquare: true };
+            }
+            if (action === 'skill') {
+                if (isPlayer) {
+                    const url = combatState.player.skillSpriteUrl || `${base}pegasus${ext}`;
+                    return { url, isSquare: false };
+                } else {
+                    const url = combatState.enemy.skillSpriteUrl || `${base}dark_meteor${ext}`;
+                    return { url, isSquare: false };
+                }
+            }
+            return { url: '', isSquare: true };
+        }
+
         function initCombat(cfg) {
+            if (combatState && combatState.beatTimer) {
+                clearTimeout(combatState.beatTimer);
+            }
+
             const baseStats = getTotalStats();
             const effStats = { ...baseStats };
             const debuff = cfg.debuff;
@@ -3196,9 +3464,24 @@
             const skillSpriteUrl = eqCloth ? getKnightSkillSpriteUrl(eqCloth) : '';
 
             combatState = {
-                ...cfg, turn: 1, finished: false, resActive, signResActive, skillCost,
-                pendingQueue: [],
-                awaitingStep: false,
+                ...cfg,
+                turn: 1,
+                finished: false,
+                animating: false,
+                beatQueue: [],
+                beatTimer: null,
+                resActive,
+                signResActive,
+                skillCost,
+                stageView: {
+                    kickerLeft: 'Início do Combate',
+                    kickerRight: `Turno 1`,
+                    msg: `Um ${cfg.enemyName} (${cfg.enemyPower} CP) surgiu! Escolha sua ação.`,
+                    bannerUrl: '',
+                    bannerSquare: true,
+                    fxTags: [],
+                    showCursor: true
+                },
                 player: {
                     hp: maxHp, maxHp, cosmo: 25, maxCosmo,
                     baseStats, stats: effStats, clothBuff,
@@ -3206,7 +3489,6 @@
                     buffDamage: false, defending: false,
                     atkDownTurns: 0, defBreak: 0, stunned: false,
                     spriteUrl: playerSpriteUrl,
-                    fx: [],
                     skillName: eqCloth ? eqCloth.skillName : 'Meteoro Básico',
                     skillEffect: eqCloth ? eqCloth.skillEffect : 'atkDown',
                     skillSpriteUrl
@@ -3218,17 +3500,20 @@
                     buffDamage: false, defending: false, defendCooldown: 0,
                     defBreak: 0, atkDownTurns: 0, stunned: false,
                     spriteUrl: cfg.enemySprite || '',
-                    fx: []
+                    skillSpriteUrl: cfg.enemySkillSprite || ''
                 },
                 logs: [`O confronto contra ${cfg.enemyName} (${cfg.enemyPower} CP) começou!`]
             };
-            if (debuff) combatState.logs.push(`☠ Maldição ativa: ${debuff.name} (${debuff.desc}).`);
+            if (debuff) {
+                combatState.logs.push(`☠ Maldição ativa: ${debuff.name} (${debuff.desc}).`);
+                combatState.stageView.msg = `☠ Maldição: ${debuff.name} (${debuff.desc}). Escolha sua ação!`;
+            }
 
             const pMeta = getSkillEffectMeta(combatState.player.skillEffect);
             document.getElementById('combat-title').textContent = cfg.title;
             document.getElementById('combat-subtitle').textContent = cfg.subtitle;
             document.getElementById('c-player-name').textContent = state.name;
-            document.getElementById('c-player-sub').textContent = `Técnica: ${pMeta.shortLabel}`;
+            document.getElementById('c-player-sub').textContent = `Técnica: ${pMeta.title}`;
             document.getElementById('c-enemy-name').textContent = cfg.enemyName;
             document.getElementById('c-enemy-sub').textContent = `Técnica: ${cfg.enemySkill}`;
             document.getElementById('c-enemy-cp-tag').textContent = `${cfg.enemyPower} CP`;
@@ -3275,25 +3560,28 @@
                 eImg.classList.add('hidden');
             }
 
-            document.getElementById('combat-step-banner').classList.add('hidden');
+            // Sincronizar estado dos botões de toggle
+            const spdBtn = document.getElementById('btn-toggle-speed');
+            if (spdBtn) {
+                spdBtn.textContent = combatSpeedMult === 2 ? '⏩ 2x' : '⏩ 1x';
+                spdBtn.classList.toggle('active-2x', combatSpeedMult === 2);
+            }
+            document.getElementById('combat-stats-drawer').classList.toggle('hidden', !combatStatsDrawerOpen);
+            document.getElementById('combat-log-drawer').classList.toggle('hidden', !combatLogDrawerOpen);
+
             document.getElementById('combat-actions').classList.remove('hidden');
             document.getElementById('combat-finish-wrap').classList.add('hidden');
             document.getElementById('combat-modal').classList.remove('hidden');
             updateCombatUI();
         }
 
-        function pushCombatFx(targetIsPlayer, cls, text) {
-            const actor = targetIsPlayer ? combatState.player : combatState.enemy;
-            actor.fx.push({ cls, text });
+        function triggerCardVisualFx(targetIsPlayer, fxClass) {
             const boxId = targetIsPlayer ? 'combat-player-box' : 'combat-enemy-box';
             const box = document.getElementById(boxId);
-            if (box) {
-                box.classList.remove('hit-flash', 'dodge-flash', 'cosmo-flash');
-                void box.offsetWidth;
-                if (cls === 'fx-dmg') box.classList.add('hit-flash');
-                else if (cls === 'fx-dodge') box.classList.add('dodge-flash');
-                else if (cls === 'fx-cosmo') box.classList.add('cosmo-flash');
-            }
+            if (!box || !fxClass) return;
+            box.classList.remove('acting-glow', 'hit-flash', 'dodge-flash', 'cosmo-flash');
+            void box.offsetWidth;
+            box.classList.add(fxClass);
         }
 
         function renderStatBoxes(containerId, effStats, baseStats, extraBuffFor = false, extraDebuffRes = false, atkDownActive = false) {
@@ -3311,20 +3599,16 @@
             }).join('');
         }
 
-        function renderFxStrip(containerId, fxList) {
-            document.getElementById(containerId).innerHTML = (fxList || [])
-                .map(item => `<span class="fx-tag ${item.cls}">${item.text}</span>`)
-                .join('');
-        }
-
         function updateCombatUI() {
+            if (!combatState) return;
             const p = combatState.player;
             const e = combatState.enemy;
+            const sv = combatState.stageView;
             const isMiracle = p.hp > 0 && (p.hp / p.maxHp) < 0.25;
             const playerFaster = p.stats.vel >= e.stats.vel;
 
             document.getElementById('combat-turn-badge').textContent = `Turno ${combatState.turn}`;
-            document.getElementById('combat-speed-badge').textContent = playerFaster ? '⚡ Prioridade: Você (VEL)' : '⚡ Prioridade: Inimigo (VEL)';
+            document.getElementById('combat-speed-badge').textContent = playerFaster ? '⚡ Prioridade: Você' : '⚡ Prioridade: Inimigo';
             document.getElementById('miracle-banner').classList.toggle('hidden', !isMiracle);
             document.getElementById('combat-player-box').classList.toggle('miracle-active', isMiracle);
 
@@ -3342,40 +3626,57 @@
             renderStatBoxes('c-player-stats', p.stats, p.baseStats, p.buffDamage || isMiracle, p.defBreak > 0, p.atkDownTurns > 0);
             renderStatBoxes('c-enemy-stats', e.stats, e.baseStats, e.buffDamage, e.defBreak > 0, e.atkDownTurns > 0);
 
-            renderFxStrip('c-player-fx', p.fx);
-            renderFxStrip('c-enemy-fx', e.fx);
+            // Status compactos estilo Pokémon no card do Jogador
+            const pChips = [];
+            if (p.buffDamage) pChips.push(`<span class="status-chip chip-buff">COSMO +30%</span>`);
+            if (p.defending) pChips.push(`<span class="status-chip chip-buff">GUARDA</span>`);
+            if (p.atkDownTurns > 0) pChips.push(`<span class="status-chip chip-debuff">ATK ↓ ${p.atkDownTurns}t</span>`);
+            if (p.defBreak > 0) pChips.push(`<span class="status-chip chip-debuff">DEF ↓ ${p.defBreak}t</span>`);
+            if (combatState.debuff) pChips.push(`<span class="status-chip chip-curse">☠ ${combatState.debuff.name}</span>`);
+            document.getElementById('c-player-badges').innerHTML = pChips.join('');
 
-            const pBadges = [];
-            if (p.clothBuff) pBadges.push(`<span class="badge buff-badge">★ ${p.clothBuff.label}</span>`);
-            if (combatState.resActive) pBadges.push(`<span class="badge resonance-badge">Ressonância Elemental (+10% Téc.)</span>`);
-            if (combatState.signResActive) pBadges.push(`<span class="badge sign-resonance-badge">★ Ressonância do Signo (+10% Téc.)</span>`);
-            if (p.buffDamage) pBadges.push(`<span class="badge buff-badge">Cosmo Elevado (+30%)</span>`);
-            if (p.defending) pBadges.push(`<span class="badge buff-badge">Defendendo (-55% Dano / +15% Esquiva)</span>`);
-            if (p.atkDownTurns > 0) pBadges.push(`<span class="badge debuff-badge">Ataque Reduzido (-25% ATK • ${p.atkDownTurns}t)</span>`);
-            if (p.defBreak > 0) pBadges.push(`<span class="badge debuff-badge">Defesa Quebrada (${p.defBreak}t)</span>`);
-            if (combatState.debuff) pBadges.push(`<span class="badge debuff-badge">☠ ${combatState.debuff.name}: ${combatState.debuff.desc}</span>`);
-            document.getElementById('c-player-badges').innerHTML = pBadges.join('');
+            // Status compactos estilo Pokémon no card do Adversário
+            const eChips = [];
+            if (e.buff) eChips.push(`<span class="status-chip chip-buff">★ ${e.buff.label}</span>`);
+            if (e.buffDamage) eChips.push(`<span class="status-chip chip-buff">COSMO +30%</span>`);
+            if (e.defending) eChips.push(`<span class="status-chip chip-buff">GUARDA</span>`);
+            if (e.atkDownTurns > 0) eChips.push(`<span class="status-chip chip-debuff">ATK ↓ ${e.atkDownTurns}t</span>`);
+            if (e.defBreak > 0) eChips.push(`<span class="status-chip chip-debuff">DEF ↓ ${e.defBreak}t</span>`);
+            if (e.stunned) eChips.push(`<span class="status-chip chip-debuff">ATORDOADO</span>`);
+            document.getElementById('c-enemy-badges').innerHTML = eChips.join('');
 
-            const eBadges = [];
-            if (e.buff) eBadges.push(`<span class="badge buff-badge">★ ${e.buff.label}</span>`);
-            if (e.buffDamage) eBadges.push(`<span class="badge buff-badge">Cosmo Elevado (+30%)</span>`);
-            if (e.defending) eBadges.push(`<span class="badge buff-badge">Defendendo (-55% Dano / +15% Esquiva)</span>`);
-            if (e.atkDownTurns > 0) eBadges.push(`<span class="badge debuff-badge">Ataque Reduzido (-25% ATK • ${e.atkDownTurns}t)</span>`);
-            if (e.defBreak > 0) eBadges.push(`<span class="badge debuff-badge">Defesa Quebrada (${e.defBreak}t)</span>`);
-            if (e.stunned) eBadges.push(`<span class="badge debuff-badge">Atordoado</span>`);
-            document.getElementById('c-enemy-badges').innerHTML = eBadges.join('');
+            // Atualizar Caixa de Animação & Mensagem Estilo Pokémon Emerald
+            document.getElementById('emerald-kicker-left').textContent = sv.kickerLeft || '';
+            document.getElementById('emerald-kicker-right').textContent = sv.kickerRight || '';
+            document.getElementById('emerald-msg-text').textContent = sv.msg || '';
+            document.getElementById('emerald-cursor').classList.toggle('hidden', !sv.showCursor);
 
-            const stepBanner = document.getElementById('combat-step-banner');
-            const actionsWrap = document.getElementById('combat-actions');
-            if (combatState.finished) {
-                stepBanner.classList.add('hidden');
-                actionsWrap.classList.add('hidden');
-            } else if (combatState.awaitingStep) {
-                stepBanner.classList.remove('hidden');
-                actionsWrap.classList.add('hidden');
+            const bannerEl = document.getElementById('emerald-action-banner');
+            if (sv.bannerUrl) {
+                bannerEl.src = sv.bannerUrl;
+                bannerEl.classList.remove('hidden');
+                bannerEl.classList.toggle('square-mode', !!sv.bannerSquare);
+                bannerEl.onerror = () => bannerEl.classList.add('hidden');
             } else {
-                stepBanner.classList.add('hidden');
+                bannerEl.classList.add('hidden');
+            }
+
+            document.getElementById('emerald-fx-row').innerHTML = (sv.fxTags || [])
+                .map(t => `<span class="fx-tag ${t.cls}">${t.text}</span>`)
+                .join('');
+
+            // Visibilidade dos comandos: oculta durante a animação dos ataques (estilo Pokémon)
+            const actionsWrap = document.getElementById('combat-actions');
+            const finishWrap = document.getElementById('combat-finish-wrap');
+            if (combatState.finished) {
+                actionsWrap.classList.add('hidden');
+                finishWrap.classList.remove('hidden');
+            } else if (combatState.animating) {
+                actionsWrap.classList.add('hidden');
+                finishWrap.classList.add('hidden');
+            } else {
                 actionsWrap.classList.remove('hidden');
+                finishWrap.classList.add('hidden');
                 document.getElementById('btn-combat-skill').disabled = p.cosmo < combatState.skillCost;
             }
 
@@ -3427,18 +3728,35 @@
             return 'attack';
         }
 
-        function executeActorTurn(isPlayer, action) {
+        // Resolve a ação de um combatente e retorna lista de "beats" animados estilo Pokémon
+        function buildActorBeats(isPlayer, action) {
             const atk = isPlayer ? combatState.player : combatState.enemy;
             const def = isPlayer ? combatState.enemy : combatState.player;
             const atkName = isPlayer ? state.name : combatState.enemyName;
             const defName = isPlayer ? combatState.enemyName : state.name;
             const db = combatState.debuff;
+            const banner = getActionBannerInfo(isPlayer, action);
+            const beats = [];
 
             if (!isPlayer && atk.stunned) {
-                atk.stunned = false;
-                pushCombatFx(false, 'fx-status', 'Perdeu Turno (Atordoado)');
-                combatState.logs.push(`${atkName} estava atordoado e perdeu o turno!`);
-                return;
+                beats.push({
+                    delay: 1050,
+                    run: () => {
+                        atk.stunned = false;
+                        triggerCardVisualFx(false, 'acting-glow');
+                        combatState.logs.push(`${atkName} estava atordoado e perdeu o turno!`);
+                        combatState.stageView = {
+                            kickerLeft: `${atkName} — Imobilizado`,
+                            kickerRight: `Turno ${combatState.turn}`,
+                            msg: `${atkName} está atordoado e não conseguiu se mover!`,
+                            bannerUrl: '',
+                            bannerSquare: true,
+                            fxTags: [{ cls: 'fx-status', text: 'Atordoado (Perdeu a vez)' }],
+                            showCursor: true
+                        };
+                    }
+                });
+                return beats;
             }
 
             const isMiracle = isPlayer && (atk.hp / atk.maxHp) < 0.25;
@@ -3447,139 +3765,220 @@
             const cosmoGenMult = (isPlayer && db?.cosmoGenPen) ? (1 - db.cosmoGenPen) : 1;
             const sleepTurn = isPlayer && db?.sleepEvery && (combatState.turn % db.sleepEvery === 0);
             const actionMult = sleepTurn ? 0.55 : 1;
-            if (sleepTurn) combatState.logs.push(`☠ ${db.name}: O sono profundo reduziu a eficácia da sua ação!`);
 
             if (action === 'defend') {
-                const prevCosmo = atk.cosmo;
-                const gain = Math.round(15 * cosmoGenMult) + (isMiracle ? 15 : 0);
-                atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
-                const actualGain = atk.cosmo - prevCosmo;
-                if (!isPlayer) atk.defendCooldown = 2;
-                if (actualGain > 0) pushCombatFx(isPlayer, 'fx-cosmo', `+${actualGain} Cosmo`);
-                pushCombatFx(isPlayer, 'fx-mitigated', 'Postura Defensiva');
-                combatState.logs.push(`${atkName} assumiu Postura Defensiva (-55% dano, +15% esquiva, +${actualGain} Cosmo).`);
-                return;
+                beats.push({
+                    delay: 1100,
+                    run: () => {
+                        const prevCosmo = atk.cosmo;
+                        const gain = Math.round(15 * cosmoGenMult) + (isMiracle ? 15 : 0);
+                        atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
+                        const actualGain = atk.cosmo - prevCosmo;
+                        if (!isPlayer) atk.defendCooldown = 2;
+                        triggerCardVisualFx(isPlayer, 'dodge-flash');
+                        const tags = [{ cls: 'fx-mitigated', text: 'Guarda (-55% Dano / +15% Esquiva)' }];
+                        if (actualGain > 0) tags.push({ cls: 'fx-cosmo', text: `+${actualGain} Cosmo` });
+                        combatState.logs.push(`${atkName} assumiu Postura Defensiva (-55% dano, +15% esquiva, +${actualGain} Cosmo).`);
+                        combatState.stageView = {
+                            kickerLeft: `${atkName} — Defender / Esquivar`,
+                            kickerRight: `Turno ${combatState.turn}`,
+                            msg: `${atkName} assumiu postura defensiva e elevou sua guarda!`,
+                            bannerUrl: banner.url,
+                            bannerSquare: banner.isSquare,
+                            fxTags: tags,
+                            showCursor: true
+                        };
+                    }
+                });
+                return beats;
             }
 
             if (action === 'burn') {
-                const prevCosmo = atk.cosmo;
-                const baseGain = isPlayer ? 40 : 35;
-                const gain = Math.round(baseGain * cosmoGenMult) + (isMiracle ? 15 : 0);
-                atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
-                const actualGain = atk.cosmo - prevCosmo;
-                atk.buffDamage = true;
-                if (actualGain > 0) pushCombatFx(isPlayer, 'fx-cosmo', `+${actualGain} Cosmo`);
-                combatState.logs.push(`${atkName} concentrou o Cosmo! (+${actualGain} Cosmo e +30% dano no próximo turno).`);
-                return;
+                beats.push({
+                    delay: 1100,
+                    run: () => {
+                        const prevCosmo = atk.cosmo;
+                        const baseGain = isPlayer ? 40 : 35;
+                        const gain = Math.round(baseGain * cosmoGenMult) + (isMiracle ? 15 : 0);
+                        atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
+                        const actualGain = atk.cosmo - prevCosmo;
+                        atk.buffDamage = true;
+                        triggerCardVisualFx(isPlayer, 'cosmo-flash');
+                        const tags = [{ cls: 'fx-cosmo', text: `+${actualGain} Cosmo` }, { cls: 'fx-status', text: 'Próximo Golpe +30%' }];
+                        combatState.logs.push(`${atkName} concentrou o Cosmo! (+${actualGain} Cosmo e +30% dano no próximo turno).`);
+                        combatState.stageView = {
+                            kickerLeft: `${atkName} — Queimar o Cosmo`,
+                            kickerRight: `Turno ${combatState.turn}`,
+                            msg: `${atkName} queimou seu Cosmo intensamente!`,
+                            bannerUrl: banner.url,
+                            bannerSquare: banner.isSquare,
+                            fxTags: tags,
+                            showCursor: true
+                        };
+                    }
+                });
+                return beats;
             }
 
+            // Ataque Físico ou Técnica Especial (2 tempos: anúncio do golpe -> impacto/esquiva + HP)
             const isSkill = action === 'skill';
-            if (isSkill) {
-                const cost = isPlayer ? combatState.skillCost : 50;
-                atk.cosmo = Math.max(0, atk.cosmo - cost);
-                pushCombatFx(isPlayer, 'fx-cosmo', `-${cost} Cosmo`);
-            } else {
-                const prevCosmo = atk.cosmo;
-                const gain = Math.round(25 * cosmoGenMult) + (isMiracle ? 15 : 0);
-                atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
-                const actualGain = atk.cosmo - prevCosmo;
-                if (actualGain > 0) pushCombatFx(isPlayer, 'fx-cosmo', `+${actualGain} Cosmo`);
-            }
-
-            const dodgeChance = calcDodgeChance(def.stats.vel, atk.stats.vel, defBuff?.type === 'dodge' ? defBuff.val : 0, def.defending);
-            if (Math.random() * 100 < dodgeChance) {
-                atk.buffDamage = false;
-                pushCombatFx(!isPlayer, 'fx-dodge', 'Esquivou!');
-                combatState.logs.push(`💨 ${defName} ESQUIVOU do golpe de ${atkName}!`);
-                return;
-            }
-
-            const defPen = (atkBuff?.type === 'defPen' ? atkBuff.val : 0) + (!isPlayer ? 0 : (def.defBreak > 0 ? 0.25 : 0));
-            let dmg = estimateDamage(atk.stats, def.stats, isSkill, defPen, atk.atkDownTurns > 0);
-            dmg *= (0.95 + Math.random() * 0.10) * actionMult;
-
-            if (atk.buffDamage) dmg *= 1.30;
-            if (isMiracle) dmg *= 1.20;
-            if (isSkill && isPlayer && combatState.resActive) dmg *= 1.10;
-            if (isSkill && isPlayer && combatState.signResActive) dmg *= 1.10;
-            if (isSkill && atkBuff?.type === 'skillDmg') dmg *= (1 + atkBuff.val);
-            if (!isSkill && atkBuff?.type === 'physDmg') dmg *= (1 + atkBuff.val);
-            if (!isSkill && isPlayer && db?.physDmgPen) dmg *= (1 - db.physDmgPen);
-
-            const critChance = calcCritChance(atk.stats.sen, atkBuff?.type === 'critChance' ? atkBuff.val : 0, isMiracle);
-            const isCrit = Math.random() < critChance;
-            if (isCrit) dmg *= (1.6 + (atkBuff?.type === 'critDmg' ? atkBuff.val : 0));
-
-            let wasReduced = false;
-            if (defBuff?.type === 'dmgReduce') { dmg *= (1 - defBuff.val); wasReduced = true; }
-            if (def.defending) { dmg *= 0.45; wasReduced = true; }
-
-            dmg = Math.max(5, Math.round(dmg));
-            def.hp -= dmg;
-            atk.buffDamage = false;
-
-            pushCombatFx(!isPlayer, 'fx-dmg', `-${dmg} HP${isCrit ? ' CRIT' : ''}`);
-            if (wasReduced) {
-                pushCombatFx(!isPlayer, 'fx-mitigated', 'Dano Reduzido');
-            }
-
-            let healTxt = '';
-            if (atkBuff?.type === 'lifesteal') {
-                const heal = Math.max(2, Math.round(dmg * atkBuff.val));
-                atk.hp = Math.min(atk.maxHp, atk.hp + heal);
-                healTxt = ` (+${heal} HP drenado)`;
-            }
-
-            let extra = '';
-            if (isSkill && isPlayer) {
-                if (atk.skillEffect === 'break') {
-                    def.defBreak = 2;
-                    extra = ' Defesa quebrada por 2 turnos!';
-                    pushCombatFx(!isPlayer, 'fx-status', 'Defesa Quebrada (2t)');
-                } else if (atk.skillEffect === 'stun' && Math.random() < 0.40) {
-                    def.stunned = true;
-                    extra = ' Atordoado!';
-                    pushCombatFx(!isPlayer, 'fx-status', 'Atordoado!');
-                } else if (atk.skillEffect === 'atkDown') {
-                    def.atkDownTurns = 2;
-                    extra = ' Ataque reduzido (-25% ATK) por 2 turnos!';
-                    pushCombatFx(!isPlayer, 'fx-status', 'ATK -25% (2t)');
-                }
-            }
-
-            if (!isPlayer && db?.extraWear && state.equippedClothId && state.ownedCloths[state.equippedClothId]) {
-                state.ownedCloths[state.equippedClothId].durability = Math.max(0, state.ownedCloths[state.equippedClothId].durability - db.extraWear);
-                combatState.player.durability = state.ownedCloths[state.equippedClothId].durability;
-            }
-
             const moveName = isSkill ? (isPlayer ? atk.skillName : combatState.enemySkill) : 'Ataque Físico';
-            combatState.logs.push(`${isSkill ? '⚡ ' : ''}${atkName} usou ${moveName} causando ${dmg} de dano${isCrit ? ' (CRÍTICO!)' : ''}${def.defending ? ' (Defendido!)' : ''}${healTxt}.${extra}`);
+
+            beats.push({
+                delay: 800,
+                run: () => {
+                    if (isSkill) {
+                        const cost = isPlayer ? combatState.skillCost : 50;
+                        atk.cosmo = Math.max(0, atk.cosmo - cost);
+                    } else {
+                        const gain = Math.round(25 * cosmoGenMult) + (isMiracle ? 15 : 0);
+                        atk.cosmo = Math.min(atk.maxCosmo, atk.cosmo + gain);
+                    }
+                    triggerCardVisualFx(isPlayer, 'acting-glow');
+                    combatState.stageView = {
+                        kickerLeft: `${atkName} — ${isSkill ? 'Técnica Especial' : 'Golpe Físico'}`,
+                        kickerRight: `Turno ${combatState.turn}`,
+                        msg: `${atkName} usou ${moveName}!`,
+                        bannerUrl: banner.url,
+                        bannerSquare: banner.isSquare,
+                        fxTags: [],
+                        showCursor: false
+                    };
+                }
+            });
+
+            beats.push({
+                delay: 1150,
+                run: () => {
+                    if (sleepTurn) {
+                        combatState.logs.push(`☠ ${db.name}: O sono profundo reduziu a eficácia da sua ação!`);
+                    }
+                    const dodgeChance = calcDodgeChance(def.stats.vel, atk.stats.vel, defBuff?.type === 'dodge' ? defBuff.val : 0, def.defending);
+                    if (Math.random() * 100 < dodgeChance) {
+                        atk.buffDamage = false;
+                        triggerCardVisualFx(!isPlayer, 'dodge-flash');
+                        combatState.logs.push(`💨 ${defName} ESQUIVOU do golpe de ${atkName}!`);
+                        combatState.stageView = {
+                            kickerLeft: `${atkName} — ${moveName}`,
+                            kickerRight: `Turno ${combatState.turn}`,
+                            msg: `${defName} esquivou do golpe com agilidade!`,
+                            bannerUrl: banner.url,
+                            bannerSquare: banner.isSquare,
+                            fxTags: [{ cls: 'fx-dodge', text: `💨 ${defName} Esquivou!` }],
+                            showCursor: true
+                        };
+                        return;
+                    }
+
+                    const defPen = (atkBuff?.type === 'defPen' ? atkBuff.val : 0) + (!isPlayer ? 0 : (def.defBreak > 0 ? 0.25 : 0));
+                    let dmg = estimateDamage(atk.stats, def.stats, isSkill, defPen, atk.atkDownTurns > 0);
+                    dmg *= (0.95 + Math.random() * 0.10) * actionMult;
+
+                    if (atk.buffDamage) dmg *= 1.30;
+                    if (isMiracle) dmg *= 1.20;
+                    if (isSkill && isPlayer && combatState.resActive) dmg *= 1.10;
+                    if (isSkill && isPlayer && combatState.signResActive) dmg *= 1.10;
+                    if (isSkill && atkBuff?.type === 'skillDmg') dmg *= (1 + atkBuff.val);
+                    if (!isSkill && atkBuff?.type === 'physDmg') dmg *= (1 + atkBuff.val);
+                    if (!isSkill && isPlayer && db?.physDmgPen) dmg *= (1 - db.physDmgPen);
+
+                    const critChance = calcCritChance(atk.stats.sen, atkBuff?.type === 'critChance' ? atkBuff.val : 0, isMiracle);
+                    const isCrit = Math.random() < critChance;
+                    if (isCrit) dmg *= (1.6 + (atkBuff?.type === 'critDmg' ? atkBuff.val : 0));
+
+                    let wasReduced = false;
+                    if (defBuff?.type === 'dmgReduce') { dmg *= (1 - defBuff.val); wasReduced = true; }
+                    if (def.defending) { dmg *= 0.45; wasReduced = true; }
+
+                    dmg = Math.max(5, Math.round(dmg));
+                    def.hp -= dmg;
+                    atk.buffDamage = false;
+
+                    triggerCardVisualFx(!isPlayer, 'hit-flash');
+
+                    const tags = [{ cls: 'fx-dmg', text: `-${dmg} HP em ${defName}${isCrit ? ' (CRÍTICO!)' : ''}` }];
+                    if (wasReduced) tags.push({ cls: 'fx-mitigated', text: 'Dano Mitigado' });
+
+                    let healTxt = '';
+                    if (atkBuff?.type === 'lifesteal') {
+                        const heal = Math.max(2, Math.round(dmg * atkBuff.val));
+                        atk.hp = Math.min(atk.maxHp, atk.hp + heal);
+                        healTxt = ` (+${heal} HP drenado)`;
+                        tags.push({ cls: 'fx-cosmo', text: `+${heal} HP Drenado` });
+                    }
+
+                    let extra = '';
+                    if (isSkill && isPlayer) {
+                        if (atk.skillEffect === 'break') {
+                            def.defBreak = 2;
+                            extra = ' Defesa quebrada por 2 turnos!';
+                            tags.push({ cls: 'fx-status', text: 'Defesa Quebrada (2t)' });
+                        } else if (atk.skillEffect === 'stun' && Math.random() < 0.40) {
+                            def.stunned = true;
+                            extra = ' Atordoado!';
+                            tags.push({ cls: 'fx-status', text: 'Atordoado!' });
+                        } else if (atk.skillEffect === 'atkDown') {
+                            def.atkDownTurns = 2;
+                            extra = ' Ataque reduzido (-25% ATK) por 2 turnos!';
+                            tags.push({ cls: 'fx-status', text: 'ATK -25% (2t)' });
+                        }
+                    }
+
+                    if (!isPlayer && db?.extraWear && state.equippedClothId && state.ownedCloths[state.equippedClothId]) {
+                        state.ownedCloths[state.equippedClothId].durability = Math.max(0, state.ownedCloths[state.equippedClothId].durability - db.extraWear);
+                        combatState.player.durability = state.ownedCloths[state.equippedClothId].durability;
+                    }
+
+                    combatState.logs.push(`${isSkill ? '⚡ ' : ''}${atkName} usou ${moveName} causando ${dmg} de dano${isCrit ? ' (CRÍTICO!)' : ''}${def.defending ? ' (Defendido!)' : ''}${healTxt}.${extra}`);
+
+                    const impactMsg = `${moveName} acertou ${defName} causando ${dmg} de dano!${isCrit ? ' Golpe crítico!' : ''}${extra}`;
+                    combatState.stageView = {
+                        kickerLeft: `${atkName} — ${moveName}`,
+                        kickerRight: `Turno ${combatState.turn}`,
+                        msg: impactMsg,
+                        bannerUrl: banner.url,
+                        bannerSquare: banner.isSquare,
+                        fxTags: tags,
+                        showCursor: true
+                    };
+                }
+            });
+
+            return beats;
         }
 
-        function finishTurnEndEffects() {
+        function applyTurnEndEffectsAndGetSummary() {
             const p = combatState.player;
             const e = combatState.enemy;
             const db = combatState.debuff;
+            const notes = [];
+            const tags = [];
 
             if (p.clothBuff?.type === 'cosmoRegen') {
                 const prev = p.cosmo;
                 p.cosmo = Math.min(p.maxCosmo, p.cosmo + p.clothBuff.val);
                 const diff = p.cosmo - prev;
-                if (diff > 0) pushCombatFx(true, 'fx-cosmo', `+${diff} Cosmo (Armadura)`);
+                if (diff > 0) {
+                    notes.push(`+${diff} Cosmo da armadura`);
+                    tags.push({ cls: 'fx-cosmo', text: `+${diff} Cosmo` });
+                }
             }
             if (db && p.hp > 0) {
                 if (db.hpDrainPct) {
                     const drain = Math.max(3, Math.round(p.maxHp * db.hpDrainPct));
                     p.hp -= drain;
-                    pushCombatFx(true, 'fx-dmg', `-${drain} HP (Maldição)`);
+                    triggerCardVisualFx(true, 'hit-flash');
                     combatState.logs.push(`☠ ${db.name}: Você perdeu ${drain} HP pela maldição!`);
+                    notes.push(`${db.name} drenou ${drain} HP`);
+                    tags.push({ cls: 'fx-dmg', text: `-${drain} HP (Maldição)` });
                 }
                 if (db.cosmoDrain) {
                     const lost = Math.min(p.cosmo, db.cosmoDrain);
                     p.cosmo -= lost;
                     if (lost > 0) {
-                        pushCombatFx(true, 'fx-cosmo', `-${lost} Cosmo (Maldição)`);
                         combatState.logs.push(`☠ ${db.name}: Drenou ${lost} de Cosmo!`);
+                        notes.push(`-${lost} Cosmo`);
+                        tags.push({ cls: 'fx-cosmo', text: `-${lost} Cosmo` });
                     }
                 }
             }
@@ -3589,45 +3988,66 @@
             if (p.atkDownTurns > 0) p.atkDownTurns -= 1;
             if (e.atkDownTurns > 0) e.atkDownTurns -= 1;
             if (e.defendCooldown > 0) e.defendCooldown -= 1;
-            combatState.turn += 1;
 
-            if (p.hp <= 0) { endCombat(false); return; }
-            updateCombatUI();
+            return { notes, tags };
         }
 
-        function advancePendingCombatStep() {
+        function runNextBeat() {
             if (!combatState || combatState.finished) return;
-            const p = combatState.player;
-            const e = combatState.enemy;
 
-            if (combatState.pendingQueue.length > 0) {
-                const step = combatState.pendingQueue.shift();
-                executeActorTurn(step.isPlayer, step.action);
-                if (e.hp <= 0) { combatState.pendingQueue = []; combatState.awaitingStep = false; endCombat(true); return; }
-                if (p.hp <= 0) { combatState.pendingQueue = []; combatState.awaitingStep = false; endCombat(false); return; }
-
-                if (combatState.pendingQueue.length > 0) {
-                    const nextActorLabel = combatState.pendingQueue[0].isPlayer ? state.name : combatState.enemyName;
-                    document.getElementById('combat-step-text').textContent = `Aguardando próxima ação: ${nextActorLabel}`;
-                    combatState.awaitingStep = true;
-                    updateCombatUI();
-                    return;
-                }
+            if (combatState.beatQueue.length === 0) {
+                combatState.animating = false;
+                updateCombatUI();
+                return;
             }
 
-            combatState.awaitingStep = false;
-            finishTurnEndEffects();
+            const beat = combatState.beatQueue.shift();
+            beat.run();
+
+            // Checar nocaute imediatamente após a etapa
+            if (combatState.enemy.hp <= 0) {
+                combatState.beatQueue = [];
+                combatState.animating = false;
+                endCombat(true);
+                return;
+            }
+            if (combatState.player.hp <= 0) {
+                combatState.beatQueue = [];
+                combatState.animating = false;
+                endCombat(false);
+                return;
+            }
+
+            updateCombatUI();
+
+            if (combatState.beatQueue.length > 0) {
+                const waitMs = Math.max(260, Math.round((beat.delay || 950) / combatSpeedMult));
+                combatState.beatTimer = setTimeout(() => {
+                    combatState.beatTimer = null;
+                    runNextBeat();
+                }, waitMs);
+            } else {
+                combatState.animating = false;
+                updateCombatUI();
+            }
+        }
+
+        // Permite clicar na caixa de mensagem estilo Pokémon Emerald para pular o timer do beat atual
+        function fastForwardCombatBeat() {
+            if (!combatState || combatState.finished || !combatState.animating) return;
+            if (combatState.beatTimer) {
+                clearTimeout(combatState.beatTimer);
+                combatState.beatTimer = null;
+                runNextBeat();
+            }
         }
 
         function combatAction(playerAction) {
-            if (!combatState || combatState.finished || combatState.awaitingStep) return;
+            if (!combatState || combatState.finished || combatState.animating) return;
             const p = combatState.player;
             const e = combatState.enemy;
 
             if (playerAction === 'skill' && p.cosmo < combatState.skillCost) return;
-
-            p.fx = [];
-            e.fx = [];
 
             const enemyAction = decideEnemyAction();
             p.defending = (playerAction === 'defend');
@@ -3637,24 +4057,47 @@
                 ? [{ isPlayer: true, action: playerAction }, { isPlayer: false, action: enemyAction }]
                 : [{ isPlayer: false, action: enemyAction }, { isPlayer: true, action: playerAction }];
 
-            const firstStep = order[0];
-            combatState.pendingQueue = [order[1]];
-            combatState.awaitingStep = true;
+            const queue = [];
 
-            executeActorTurn(firstStep.isPlayer, firstStep.action);
-            if (e.hp <= 0) { combatState.pendingQueue = []; combatState.awaitingStep = false; endCombat(true); return; }
-            if (p.hp <= 0) { combatState.pendingQueue = []; combatState.awaitingStep = false; endCombat(false); return; }
+            // 1º Combatente
+            queue.push(...buildActorBeats(order[0].isPlayer, order[0].action));
 
-            const secondName = order[1].isPlayer ? state.name : combatState.enemyName;
-            document.getElementById('combat-step-text').textContent = `1ª etapa concluída. Próxima ação por prioridade: ${secondName}`;
-            updateCombatUI();
+            // 2º Combatente (também exibe o banner da ação e a animação completa)
+            queue.push(...buildActorBeats(order[1].isPlayer, order[1].action));
+
+            // Encerramento do Turno -> devolve os 4 comandos ao jogador
+            queue.push({
+                delay: 400,
+                run: () => {
+                    const endFx = applyTurnEndEffectsAndGetSummary();
+                    if (combatState.player.hp <= 0) return;
+                    combatState.turn += 1;
+                    const extraNote = endFx.notes.length > 0 ? ` (${endFx.notes.join(' • ')})` : '';
+                    combatState.stageView = {
+                        kickerLeft: 'Sua Vez',
+                        kickerRight: `Turno ${combatState.turn}`,
+                        msg: `Turno ${combatState.turn}${extraNote}. Escolha sua próxima ação!`,
+                        bannerUrl: '',
+                        bannerSquare: true,
+                        fxTags: endFx.tags,
+                        showCursor: true
+                    };
+                }
+            });
+
+            combatState.beatQueue = queue;
+            combatState.animating = true;
+            runNextBeat();
         }
 
         function endCombat(victory) {
+            if (combatState.beatTimer) {
+                clearTimeout(combatState.beatTimer);
+                combatState.beatTimer = null;
+            }
             combatState.finished = true;
-            combatState.awaitingStep = false;
-            combatState.pendingQueue = [];
-            document.getElementById('combat-step-banner').classList.add('hidden');
+            combatState.animating = false;
+            combatState.beatQueue = [];
             document.getElementById('combat-actions').classList.add('hidden');
             document.getElementById('combat-finish-wrap').classList.remove('hidden');
 
@@ -3677,6 +4120,15 @@
                     const oriMsg = droppedOri > 0 ? `+${droppedOri} Oricalco` : 'Sem drop de Oricalco';
                     const msg = `VITÓRIA! +${dust} Pó Estelar, ${oriMsg} e +${m.statGain} ${k.toUpperCase()}.`;
                     combatState.logs.push(`🏆 ${msg}`); addLog(`Venceu ${m.name}: ${msg}`);
+                    combatState.stageView = {
+                        kickerLeft: 'Vitória no Santuário',
+                        kickerRight: `Turno ${combatState.turn}`,
+                        msg: `${combatState.enemyName} foi derrotado!`,
+                        bannerUrl: '',
+                        bannerSquare: true,
+                        fxTags: [{ cls: 'fx-cosmo', text: `+${dust} Pó Estelar` }, { cls: 'fx-status', text: `+${m.statGain} ${k.toUpperCase()}` }],
+                        showCursor: false
+                    };
                 } else if (combatState.type === 'trial') {
                     const cloth = combatState.cloth;
                     const wasFirst = !hasAnyCloth();
@@ -3694,6 +4146,15 @@
                         state.orichalcum += 3;
                         combatState.logs.push(`🏆 VITÓRIA! Venceu ${cloth.holderName} novamente (+3 Oricalco).`);
                     }
+                    combatState.stageView = {
+                        kickerLeft: 'Disputa Concluída',
+                        kickerRight: `Turno ${combatState.turn}`,
+                        msg: `Você superou ${combatState.enemyName} e conquistou a Armadura de ${cloth.name}!`,
+                        bannerUrl: getClothSpriteUrl(cloth),
+                        bannerSquare: true,
+                        fxTags: [{ cls: 'fx-status', text: `👑 Armadura de ${cloth.name}` }],
+                        showCursor: false
+                    };
                 } else if (combatState.type === 'hades') {
                     const sp = combatState.specter;
                     const firstTime = !state.defeatedHades[sp.id];
@@ -3709,6 +4170,18 @@
                     const msg = `VITÓRIA! +${sp.rewards.stardust} Pó Estelar, +${sp.rewards.orichalcum} Oricalco${statMsg}.`;
                     combatState.logs.push(`⚔️ ${msg}`);
                     addLog(`Derrotou ${sp.name} (Rank #${sp.rank}): ${msg}`);
+                    combatState.stageView = {
+                        kickerLeft: `Rank #${sp.rank} Derrotado`,
+                        kickerRight: `Turno ${combatState.turn}`,
+                        msg: `${sp.name} tombou perante o seu Cosmo!`,
+                        bannerUrl: '',
+                        bannerSquare: true,
+                        fxTags: [
+                            { cls: 'fx-cosmo', text: `+${sp.rewards.stardust} Pó Estelar` },
+                            { cls: 'fx-status', text: `+${sp.rewards.orichalcum} Oricalco` }
+                        ],
+                        showCursor: false
+                    };
                     if (sp.rank === 1 && firstTime) {
                         combatState.celebration = {
                             kicker: 'VITÓRIA NA GUERRA SANTA!',
@@ -3720,11 +4193,24 @@
             } else {
                 combatState.logs.push(`💀 Você foi derrotado por ${combatState.enemyName}. Treine seu Cosmo e retorne!`);
                 addLog(`Derrotado por ${combatState.enemyName}.`);
+                combatState.stageView = {
+                    kickerLeft: 'Derrota',
+                    kickerRight: `Turno ${combatState.turn}`,
+                    msg: `Seu Cosmo se esgotou diante de ${combatState.enemyName}. Treine e retorne!`,
+                    bannerUrl: '',
+                    bannerSquare: true,
+                    fxTags: [{ cls: 'fx-dmg', text: 'HP Esgotado' }],
+                    showCursor: false
+                };
             }
             saveGame(); renderAll(); updateCombatUI();
         }
 
         function closeCombatModal() {
+            if (combatState && combatState.beatTimer) {
+                clearTimeout(combatState.beatTimer);
+                combatState.beatTimer = null;
+            }
             document.getElementById('combat-modal').classList.add('hidden');
             if (combatState && combatState.celebration) {
                 document.getElementById('celeb-kicker').textContent = combatState.celebration.kicker;
