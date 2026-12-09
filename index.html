@@ -3063,11 +3063,13 @@
                     if (encFilter1 === 'Conquistadas' && !state.ownedCloths[c.id]) return false;
                     if (['Ouro','Prata','Bronze'].includes(encFilter1) && c.rank !== encFilter1) return false;
                     if (encFilter2 !== 'Todos' && c.element !== encFilter2) return false;
-                    if (q && !c.name.toLowerCase().includes(q) && !c.holderName.toLowerCase().includes(q)) return false;
+                    if (q && !c.name.toLowerCase().includes(q) && !c.holderName.toLowerCase().includes(q) && !state.name.toLowerCase().includes(q)) return false;
                     return true;
                 });
                 grid.innerHTML = list.map(c => {
                     const owned = !!state.ownedCloths[c.id];
+                    const displayCharName = owned ? state.name : c.holderName;
+                    const displayCharImg = owned ? getPlayerAvatarUrl() : getKnightSpriteUrl(c);
                     return `
                         <div onclick="openKnightCard('${c.id}')" class="card" style="cursor:pointer;">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
@@ -3076,12 +3078,12 @@
                             </div>
                             <div style="display:flex; align-items:center; gap:8px; margin:6px 0;">
                                 <div class="sprite-pair">
-                                    ${renderSpriteImg(getKnightSpriteUrl(c), c.holderName, 'sprite-thumb')}
+                                    ${renderSpriteImg(displayCharImg, displayCharName, 'sprite-thumb')}
                                     ${renderSpriteImg(getClothSpriteUrl(c), c.name, 'sprite-thumb')}
                                 </div>
                                 <div style="min-width:0;">
-                                    <strong style="font-size:13px;">${c.holderName} de ${c.name}</strong>
-                                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Detentor: ${c.holderPower} CP • Armadura: +${c.baseBonusCP} CP</div>
+                                    <strong style="font-size:13px;">${displayCharName} de ${c.name}</strong>
+                                    <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${owned ? `Ex-detentor: ${c.holderName} • ` : `Detentor: ${c.holderPower} CP • `}Armadura: +${c.baseBonusCP} CP</div>
                                 </div>
                             </div>
                             <div style="font-size:10px; color:#6ee7b7; margin-top:4px;">★ ${c.clothBuff.label}</div>
@@ -3178,10 +3180,13 @@
                     </div>
                 </div>
                 <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-                    ${owned ? `<button onclick="equipCloth('${c.id}'); closeProfileModal();" ${isEq ? 'disabled' : ''} class="btn btn-gold">${isEq ? 'Equipada' : 'Equipar Armadura'}</button>` : ''}
-                    <button onclick="closeProfileModal(); startClothTrial('${c.id}');" ${unlocked ? '' : 'disabled'} class="btn">
-                        ${unlocked ? 'Desafiar ' + c.holderName : '🔒 Patente Bloqueada'}
-                    </button>
+                    ${owned ? `
+                        <button onclick="equipCloth('${c.id}'); closeProfileModal();" ${isEq ? 'disabled' : ''} class="btn btn-gold">${isEq ? 'Equipada' : 'Equipar Armadura'}</button>
+                    ` : `
+                        <button onclick="closeProfileModal(); startClothTrial('${c.id}');" ${unlocked ? '' : 'disabled'} class="btn">
+                            ${unlocked ? 'Desafiar ' + c.holderName : '🔒 Patente Bloqueada'}
+                        </button>
+                    `}
                 </div>
             `;
             document.getElementById('profile-modal').classList.remove('hidden');
