@@ -1410,7 +1410,7 @@
                 ['Pégaso', 'Fogo', 'Seiya', 'O Cavaleiro dos Milagres', 'Meteoro de Pégaso', 'atkDown', 'Jamais desiste diante de oponentes mais fortes, elevando seu Cosmo ao infinito.', 9],
                 ['Leão Menor', 'Fogo', 'Ban', 'O Rugido Flamejante', 'Ataque Explosivo do Leão', 'break', 'Desfere investidas incandescentes de pura força física.', 6],
                 ['Fornalha', 'Fogo', 'Hephaestus', 'O Ferreiro Cósmico', 'Brasa Ardente', 'break', 'Eleva a temperatura de seus punhos até derreter armaduras.', 4],
-                ['Coroa Austral', 'Fogo', 'Helios', 'Guardião da Coroa do Sul', 'Anel Solar', 'break', 'Irradia chamas douradas ao redor do corpo.', 3],
+                ['Coroa Austral', 'Fogo', 'Helios', 'Guardião da Coroa do Sul', 'Anel Solar', 'stun', 'Irradia chamas douradas ao redor do corpo.', 3],
                 ['Cão Menor', 'Fogo', 'Procyon', 'A Chama Precursora', 'Avanço Flamejante', 'atkDown', 'Lança-se em combate envolto em faíscas.', 2],
                 ['Cruz do Sul', 'Fogo', 'Kruz', 'O Cruzado Estelar', 'Cruzeiro Ardente', 'break', 'Traça uma cruz de fogo no ar.', 2],
                 ['Índio', 'Fogo', 'Aresios', 'O Lanceiro Flamejante', 'Lança de Fogo', 'break', 'Concentra chamas em sua palma.', 1],
@@ -3600,6 +3600,7 @@
                     durability: eqOwned ? eqOwned.durability : null,
                     buffDamage: false, defending: false,
                     atkDownTurns: 0, defBreak: 0, stunned: false,
+                    justAppliedAtkDown: false, justAppliedDefBreak: false,
                     spriteUrl: playerSpriteUrl,
                     skillName: eqCloth ? eqCloth.skillName : 'Meteoro Básico',
                     skillEffect: eqCloth ? eqCloth.skillEffect : 'atkDown',
@@ -3611,6 +3612,7 @@
                     buff: cfg.enemyBuff,
                     buffDamage: false, defending: false, defendCooldown: 0,
                     defBreak: 0, atkDownTurns: 0, stunned: false,
+                    justAppliedAtkDown: false, justAppliedDefBreak: false,
                     spriteUrl: cfg.enemySprite || '',
                     skillSpriteUrl: cfg.enemySkillSprite || ''
                 },
@@ -4025,6 +4027,7 @@
                     if (isSkill && isPlayer) {
                         if (atk.skillEffect === 'break') {
                             def.defBreak = 2;
+                            def.justAppliedDefBreak = true;
                             extra = ' Defesa quebrada por 2 turnos!';
                             tags.push({ cls: 'fx-status', text: 'Defesa Quebrada (2t)' });
                         } else if (atk.skillEffect === 'stun' && Math.random() < 0.40) {
@@ -4033,6 +4036,7 @@
                             tags.push({ cls: 'fx-status', text: 'Atordoado!' });
                         } else if (atk.skillEffect === 'atkDown') {
                             def.atkDownTurns = 2;
+                            def.justAppliedAtkDown = true;
                             extra = ' Ataque reduzido (-25% ATK) por 2 turnos!';
                             tags.push({ cls: 'fx-status', text: 'ATK -25% (2t)' });
                         }
@@ -4097,10 +4101,29 @@
                 }
             }
 
-            if (p.defBreak > 0) p.defBreak -= 1;
-            if (e.defBreak > 0) e.defBreak -= 1;
-            if (p.atkDownTurns > 0) p.atkDownTurns -= 1;
-            if (e.atkDownTurns > 0) e.atkDownTurns -= 1;
+            if (p.justAppliedDefBreak) {
+                p.justAppliedDefBreak = false;
+            } else if (p.defBreak > 0) {
+                p.defBreak -= 1;
+            }
+
+            if (e.justAppliedDefBreak) {
+                e.justAppliedDefBreak = false;
+            } else if (e.defBreak > 0) {
+                e.defBreak -= 1;
+            }
+
+            if (p.justAppliedAtkDown) {
+                p.justAppliedAtkDown = false;
+            } else if (p.atkDownTurns > 0) {
+                p.atkDownTurns -= 1;
+            }
+
+            if (e.justAppliedAtkDown) {
+                e.justAppliedAtkDown = false;
+            } else if (e.atkDownTurns > 0) {
+                e.atkDownTurns -= 1;
+            }
             if (e.defendCooldown > 0) e.defendCooldown -= 1;
             p.defending = false;
             e.defending = false;
